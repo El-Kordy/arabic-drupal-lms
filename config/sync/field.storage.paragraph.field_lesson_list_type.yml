@@ -1,0 +1,29 @@
+uuid: 6f9778a1-4482-405c-829d-5989ed854774
+langcode: en
+status: true
+dependencies:
+  module:
+    - options
+    - paragraphs
+_core:
+  default_config_hash: B2c3KnubpeTbjmzZ8r5TirIm4U-vxfecxVtfN8mAqrg
+id: paragraph.field_lesson_list_type
+field_name: field_lesson_list_type
+entity_type: paragraph
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: ul
+      label: Bullets
+    -
+      value: ol
+      label: Numbers
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

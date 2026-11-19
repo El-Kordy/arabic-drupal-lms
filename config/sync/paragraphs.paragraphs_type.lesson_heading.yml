@@ -1,0 +1,23 @@
+uuid: 1c9578e2-403b-4fd5-a2b7-0dafd98f0887
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_browser
+    - paragraphs_selection
+third_party_settings:
+  paragraphs_selection:
+    fields:
+      -
+        id: paragraph.lesson_section.field_lesson_section_content
+        weight: -49
+  paragraphs_browser:
+    image_path: 'anu-lms://assets/heading.png'
+_core:
+  default_config_hash: aomGQlhpkQK08NiHd1NRNgEFBTE52uI4lDJfq2VFkm8
+id: lesson_heading
+label: 'Block: Heading'
+icon_uuid: null
+icon_default: null
+description: 'Content heading of a various size (h2-h4).'
+behavior_plugins: {  }

@@ -1,0 +1,13 @@
+uuid: 06a516d4-dcc3-4405-99c1-21d1a2e3a9eb
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: W2MbMgxAOXvaPBCYIWZqd0rvqCvyFbtlxHTTG0zOfuQ
+name: 'Courses page'
+type: courses_landing_page
+description: 'The page for displaying and filtering courses.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

@@ -1,0 +1,22 @@
+uuid: b769d88e-fd32-40e6-be9f-70db6d56f276
+langcode: ar
+status: false
+dependencies:
+  module:
+    - drupical
+active_version: 7f0d7c64a7196c20
+versioned_properties:
+  active:
+    settings:
+      default_settings:
+        id: events_block
+        label: 'Events Feed'
+        label_display: '0'
+        provider: drupical
+    fallback_metadata:
+      slot_definitions: null
+label: 'Events Feed'
+id: block.events_block
+provider: drupical
+source: block
+source_local_id: events_block

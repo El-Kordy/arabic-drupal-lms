@@ -1,0 +1,12 @@
+uuid: d4de2d4f-0ced-4cb7-986b-77cf934c2e1c
+langcode: ar
+status: true
+dependencies:
+  module:
+    - canvas
+    - trash
+id: canvas_page_purge_action
+label: 'Permanently delete page'
+type: canvas_page
+plugin: 'entity:purge_action:canvas_page'
+configuration: {  }

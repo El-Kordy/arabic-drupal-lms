@@ -1,0 +1,23 @@
+uuid: 2c80b684-ddab-4ce2-b6ef-f38c59a29820
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.course_category.field_course_category
+    - paragraphs.paragraphs_type.course_category
+_core:
+  default_config_hash: fVSvIj5S4cRrEkMOckP0eUt6-kUqmWZVFmhrObJJuF0
+id: paragraph.course_category.default
+targetEntityType: paragraph
+bundle: course_category
+mode: default
+content:
+  field_course_category:
+    type: options_select
+    weight: 0
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

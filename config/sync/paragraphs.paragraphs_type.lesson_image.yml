@@ -1,0 +1,23 @@
+uuid: 8805b42c-e2c0-4834-a6e5-52a088c86908
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_browser
+    - paragraphs_selection
+third_party_settings:
+  paragraphs_selection:
+    fields:
+      -
+        id: paragraph.lesson_section.field_lesson_section_content
+        weight: -46
+  paragraphs_browser:
+    image_path: 'anu-lms://assets/image.png'
+_core:
+  default_config_hash: xnOCAteFK_pdeU9bXTISAudu3geCjfSc8Gz268MBo40
+id: lesson_image
+label: 'Block: Image'
+icon_uuid: null
+icon_default: null
+description: 'Block with image & caption.'
+behavior_plugins: {  }

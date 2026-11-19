@@ -1,0 +1,11 @@
+uuid: 351af689-e7fd-4479-9496-cd6987802c5b
+langcode: ar
+status: true
+dependencies:
+  config:
+    - canvas.component.block.events_block
+name: Drupical
+configEntityTypeId: component
+weight: 0
+items:
+  - block.events_block

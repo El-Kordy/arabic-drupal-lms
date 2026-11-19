@@ -1,0 +1,17 @@
+uuid: a7022986-338c-49cb-a59f-3933001da5bb
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: P8rHkXB76Q9eo3aD913-o1d-m9E65l_phzXV5Kq-AM8
+name: image_wide_with_caption
+label: '[ANU LMS] Paragraph: Image with caption (full width)'
+effects:
+  fc24796a-148e-4454-9d0d-fb46e1953ca3:
+    uuid: fc24796a-148e-4454-9d0d-fb46e1953ca3
+    id: image_scale
+    weight: 1
+    data:
+      width: 1400
+      height: null
+      upscale: false

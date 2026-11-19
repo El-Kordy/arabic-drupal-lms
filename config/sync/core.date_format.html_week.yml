@@ -1,0 +1,10 @@
+uuid: 8e07a1a9-72f7-4b7d-99b0-8a6bef330f34
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: wKD4WsoV_wFgv2vgI4mcAAFSIzrye17ykzdwrnApkfY
+id: html_week
+label: 'HTML Week'
+locked: true
+pattern: Y-\WW

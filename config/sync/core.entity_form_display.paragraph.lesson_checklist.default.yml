@@ -1,0 +1,31 @@
+uuid: 29b9f822-4d24-446d-ae35-2488ea75c750
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.lesson_checklist.field_checklist_items
+    - paragraphs.paragraphs_type.lesson_checklist
+  module:
+    - paragraphs
+_core:
+  default_config_hash: OSvgytSwRN8p2iJxbugfdluLTLrI0qIRDp6PmcGsZ28
+id: paragraph.lesson_checklist.default
+targetEntityType: paragraph
+bundle: lesson_checklist
+mode: default
+content:
+  field_checklist_items:
+    type: entity_reference_paragraphs
+    weight: 0
+    region: content
+    settings:
+      title: Paragraph
+      title_plural: Paragraphs
+      edit_mode: open
+      add_mode: dropdown
+      form_display_mode: default
+      default_paragraph_type: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

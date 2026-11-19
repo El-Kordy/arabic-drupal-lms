@@ -1,0 +1,11 @@
+uuid: 242054c1-ab07-4bf6-bc60-70d2a4649b14
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: 4KucZa3CNCm1dXW30B9sFZeywRIIAoSkdN73lPES5nk
+name: 'Course label'
+vid: course_label
+description: ''
+weight: 0
+new_revision: false

@@ -1,0 +1,63 @@
+uuid: 8156b265-073e-4013-8674-818858a5740e
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.course
+    - node.type.courses_landing_page
+    - node.type.module_lesson
+    - node.type.page
+  module:
+    - content_moderation
+_core:
+  default_config_hash: jgHGSmFwMs65r6dnL-g6tY3pvKMBmMgU1sDTnOu7Wsc
+id: basic_editorial
+label: Basic
+type: content_moderation
+type_settings:
+  states:
+    draft:
+      label: Draft
+      weight: -1
+      published: false
+      default_revision: false
+    published:
+      label: Published
+      weight: 0
+      published: true
+      default_revision: true
+    unpublished:
+      label: Unpublished
+      weight: 1
+      published: false
+      default_revision: true
+  transitions:
+    create_new_draft:
+      label: 'Create new draft'
+      from:
+        - unpublished
+        - draft
+        - published
+      to: draft
+      weight: -1
+    publish:
+      label: Publish
+      from:
+        - draft
+        - published
+        - unpublished
+      to: published
+      weight: 0
+    unpublish:
+      label: Unpublish
+      from:
+        - published
+      to: unpublished
+      weight: 1
+  entity_types:
+    node:
+      - course
+      - courses_landing_page
+      - module_lesson
+      - page
+  default_moderation_state: draft

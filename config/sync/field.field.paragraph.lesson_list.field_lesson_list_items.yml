@@ -1,0 +1,26 @@
+uuid: b026f0df-f0e8-47c5-90a0-2f22de37e3a3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_lesson_list_items
+    - paragraphs.paragraphs_type.lesson_list
+  module:
+    - allowed_formats
+    - text
+_core:
+  default_config_hash: zxNHM9Kwql4KIuwE7fIlmGZ12kjXMXgcfwOwpHFYVEY
+id: paragraph.lesson_list.field_lesson_list_items
+field_name: field_lesson_list_items
+entity_type: paragraph
+bundle: lesson_list
+label: Items
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - minimal_html
+field_type: text_long

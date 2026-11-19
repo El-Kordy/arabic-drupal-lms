@@ -1,0 +1,17 @@
+uuid: a1d3d7ff-17a7-4db5-8342-f94b4aa82f07
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: a6_bra7aGhvNYw-0kX_5jOEIwiQuXhT5VvPCC1ydnAo
+name: course_preview
+label: '[ANU LMS] Course preview'
+effects:
+  9e98152a-7b37-411b-aa94-fa81dc80649e:
+    uuid: 9e98152a-7b37-411b-aa94-fa81dc80649e
+    id: image_scale
+    weight: 1
+    data:
+      width: 400
+      height: 225
+      upscale: false

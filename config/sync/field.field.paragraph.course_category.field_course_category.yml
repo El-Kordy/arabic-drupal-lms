@@ -1,0 +1,31 @@
+uuid: 0f41779c-d113-4a7c-b6fb-026ade780b41
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_course_category
+    - paragraphs.paragraphs_type.course_category
+    - taxonomy.vocabulary.course_category
+_core:
+  default_config_hash: 9mwfNvTKFRjHSK_AQF3RwEjQV4_1QedxmhJ7Jg5DN4M
+id: paragraph.course_category.field_course_category
+field_name: field_course_category
+entity_type: paragraph
+bundle: course_category
+label: Category
+description: 'Courses from selected category will be presented on the page.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      course_category: course_category
+    sort:
+      field: name
+      direction: asc
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,32 @@
+uuid: a456122b-6b48-41ea-9b08-6fc0eebcb050
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.lesson_heading.field_lesson_heading_size
+    - field.field.paragraph.lesson_heading.field_lesson_heading_value
+    - paragraphs.paragraphs_type.lesson_heading
+_core:
+  default_config_hash: fj_e_hMTr4IflQ6jzm51x-XoFVdIbYyzRF4RobGQbLs
+id: paragraph.lesson_heading.default
+targetEntityType: paragraph
+bundle: lesson_heading
+mode: default
+content:
+  field_lesson_heading_size:
+    type: options_select
+    weight: 1
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_lesson_heading_value:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

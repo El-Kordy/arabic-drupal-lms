@@ -1,0 +1,17 @@
+uuid: 48f48891-6cf0-4682-bfb5-2516c16a29e3
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: qMu6pZHo-eUUGZUHbaqABhFk5adaj2Ji7a0wutlmbYI
+name: image_bullet_list_large
+label: '[ANU LMS] Paragraph: Image bullet list (large)'
+effects:
+  7f8f3337-d705-4456-8a41-e1d0ff98e4fe:
+    uuid: 7f8f3337-d705-4456-8a41-e1d0ff98e4fe
+    id: image_scale
+    weight: 1
+    data:
+      width: 120
+      height: 120
+      upscale: false

@@ -1,0 +1,74 @@
+--- a/src/Form/ParagraphsBrowserForm.php
++++ b/src/Form/ParagraphsBrowserForm.php
+@@ -12,6 +12,7 @@
+ use Drupal\Core\Ajax\CloseModalDialogCommand;
+ use Drupal\Core\Cache\CacheableMetadata;
+ use Drupal\Core\Entity\EntityFieldManager;
++use Drupal\Core\Entity\EntityReferenceSelection\SelectionPluginManagerInterface;
+ use Drupal\Core\Entity\EntityTypeBundleInfoInterface;
+ use Drupal\Core\Entity\EntityTypeManagerInterface;
+ use Drupal\Core\Extension\ModuleHandlerInterface;
+@@ -20,6 +21,7 @@
+ use Drupal\Core\Form\FormStateInterface;
+ use Drupal\Core\Session\AccountInterface;
+ use Drupal\field\Entity\FieldConfig;
++use Drupal\paragraphs\Plugin\EntityReferenceSelection\ParagraphSelection;
+ use Drupal\paragraphs_browser\Ajax\AddParagraphTypeCommand;
+ use Symfony\Component\DependencyInjection\ContainerInterface;
+ 
+@@ -75,7 +77,13 @@
+    */
+   protected $entityFieldManager;
+ 
++  
+   /**
++   * @var \Drupal\Core\Entity\EntityReferenceSelection\SelectionPluginManagerInterface
++   */
++  protected $selectionPluginManager;
++
++/**
+    * Constructs a new ParagraphsBrowserForm object.
+    *
+    * @param \Drupal\Core\Entity\EntityTypeManagerInterface $entity_type_manager
+@@ -91,13 +99,14 @@
+    * @param \Drupal\Core\File\FileUrlGeneratorInterface|null $file_url_generator
+    *   The file URL generator.
+    */
+-  public function __construct(EntityTypeManagerInterface $entity_type_manager, EntityTypeBundleInfoInterface $entity_type_bundle_info, ModuleHandlerInterface $module_handler, AccountInterface $current_user, EntityFieldManager $entity_field_manager, ?FileUrlGeneratorInterface $file_url_generator = NULL) {
++  public function __construct(EntityTypeManagerInterface $entity_type_manager, EntityTypeBundleInfoInterface $entity_type_bundle_info, ModuleHandlerInterface $module_handler, AccountInterface $current_user, EntityFieldManager $entity_field_manager, SelectionPluginManagerInterface $selection_plugin_manager, ?FileUrlGeneratorInterface $file_url_generator = NULL) {
+     $this->entityTypeManager = $entity_type_manager;
+     $this->entityTypeBundleInfo = $entity_type_bundle_info;
+     $this->moduleHandler = $module_handler;
+     $this->currentUser = $current_user;
+     $this->entityFieldManager = $entity_field_manager;
+-    $this->fileUrlGenerator = $file_url_generator;
++        $this->selectionPluginManager = $selection_plugin_manager;
++$this->fileUrlGenerator = $file_url_generator;
+   }
+ 
+   /**
+@@ -110,7 +119,8 @@
+       $container->get('module_handler'),
+       $container->get('current_user'),
+       $container->get('entity_field.manager'),
+-      $container->get('file_url_generator')
++            $container->get('plugin.manager.entity_reference_selection'),
++$container->get('file_url_generator')
+     );
+   }
+ 
+@@ -138,7 +148,13 @@
+       array_keys($handler_settings['target_bundles']) : [];
+     $paragraph_type_storage = $this->entityTypeManager
+       ->getStorage('paragraphs_type');
+-    $all_paragraph_types = array_keys($this->entityTypeBundleInfo->getBundleInfo('paragraph'));
++        if ($field_definition) {
++      $handler = $this->selectionPluginManager->getSelectionHandler($field_definition);
++      if ($handler instanceof ParagraphSelection) {
++        $target_bundles = array_keys($handler->getSortedAllowedTypes());
++      }
++    }
++$all_paragraph_types = array_keys($this->entityTypeBundleInfo->getBundleInfo('paragraph'));
+ 
+     if (empty($target_bundles)) {
+ 

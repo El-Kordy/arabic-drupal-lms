@@ -1,0 +1,15 @@
+uuid: e3ce36ac-9d11-45f9-a7ee-57ebf90a104c
+langcode: ar
+status: true
+dependencies:
+  config:
+    - canvas.component.block.local_actions_block
+    - canvas.component.block.local_tasks_block
+    - canvas.component.block.page_title_block
+name: core
+configEntityTypeId: component
+weight: 0
+items:
+  - block.local_actions_block
+  - block.local_tasks_block
+  - block.page_title_block

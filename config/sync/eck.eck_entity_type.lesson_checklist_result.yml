@@ -1,0 +1,14 @@
+uuid: 02ad0215-0d6d-4033-bae2-03f5e7b1201e
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: nab3Iq515AlmliJ1IFoo-lqIfK9OOzpD_QwUivPOeTI
+id: lesson_checklist_result
+label: 'Checklist result'
+description: null
+uid: true
+created: true
+changed: true
+title: false
+standalone_url: null

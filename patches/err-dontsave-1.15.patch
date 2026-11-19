@@ -1,0 +1,25 @@
+diff --git a/src/Plugin/Field/FieldType/EntityReferenceRevisionsItem.php b/src/Plugin/Field/FieldType/EntityReferenceRevisionsItem.php
+--- a/src/Plugin/Field/FieldType/EntityReferenceRevisionsItem.php
++++ b/src/Plugin/Field/FieldType/EntityReferenceRevisionsItem.php
+@@ -276,5 +276,10 @@
+     if (!$has_new) {
+       // Create a new revision if it is a composite entity in a host with a new
+       // revision.
++
++      // Don't process if dontSave param passed.
++      if (isset($this->entity->dontSave) && $this->entity->dontSave) {
++        return;
++      }
+       $host = $this->getEntity();
+       $needs_save = $this->entity instanceof EntityNeedsSaveInterface && $this->entity->needsSave();
+@@ -350,6 +355,10 @@
+     if (!$this->entity || !$this->entity->getEntityType()->get('entity_revision_parent_type_field') || !$this->entity->getEntityType()->get('entity_revision_parent_id_field')) {
+       return;
+     }
+ 
++    // Don't process if dontSave param passed.
++    if (isset($this->entity->dontSave) && $this->entity->dontSave) {
++      return;
++    }
+     $entity = $this->entity;
+     $parent_entity = $this->getEntity();

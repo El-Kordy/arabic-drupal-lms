@@ -1,0 +1,21 @@
+uuid: 2cd4ee40-4ea9-4610-85f0-1e31131a1171
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_resource_description
+    - paragraphs.paragraphs_type.lesson_resource
+_core:
+  default_config_hash: hZJ_mIMsIQEIKPge0RYxrfE37IA5NtANP8Tdoj7cf7s
+id: paragraph.lesson_resource.field_resource_description
+field_name: field_resource_description
+entity_type: paragraph
+bundle: lesson_resource
+label: Description
+description: 'Optional text to describe the resource in more detail.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

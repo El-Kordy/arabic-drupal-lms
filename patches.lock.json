@@ -1,0 +1,51 @@
+{
+    "_hash": "ae4cb31906c59a5c536c767df87b594539ebb75370f14f02f72db12b596a1d0a",
+    "patches": {
+        "drupal/entity_reference_revisions": [
+            {
+                "package": "drupal/entity_reference_revisions",
+                "description": "Do not resave field item (#3431223 rerolled for 1.15.0)",
+                "url": "patches/err-dontsave-1.15.patch",
+                "sha256": "2a0eed95c2bd47a9a722b6d40c12121f54b3360296f74e42fac4be168df7f083",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/core": [
+            {
+                "package": "drupal/core",
+                "description": "Make exposed filter values available as tokens for text areas",
+                "url": "https://www.drupal.org/files/issues/2022-10-30/2761273-50.patch",
+                "sha256": "d580283144a7822874f001d674abfe9d97b43fc849baf926ef65bf9745cb04b0",
+                "depth": 2,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ],
+        "drupal/paragraphs_browser": [
+            {
+                "package": "drupal/paragraphs_browser",
+                "description": "#3275985 FIx fieldsets overlapping when using Gin admin theme",
+                "url": "https://www.drupal.org/files/issues/2023-11-06/fieldset-overlap-gin-theme-3275985-13.patch",
+                "sha256": "a69f09f6735c7355f7ed368eeef667dede45b4d2779083ab4a8bce8ecf0acbb3",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            },
+            {
+                "package": "drupal/paragraphs_browser",
+                "description": "#3307156 Support custom paragraph bundle filtering widgets (rerolled for 1.5.0)",
+                "url": "patches/pb-3307156-1.5.patch",
+                "sha256": "b2386c7fbd0ddb89737feec76883ff492347c967a6cf767ba7f0a39ed4c23d3d",
+                "depth": 1,
+                "extra": {
+                    "provenance": "root"
+                }
+            }
+        ]
+    }
+}

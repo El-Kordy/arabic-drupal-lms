@@ -1,0 +1,26 @@
+uuid: aa15a00e-528c-4da3-8dd7-b2d9dcc6639c
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_course_description
+    - node.type.course
+  module:
+    - allowed_formats
+    - text
+_core:
+  default_config_hash: Cbo-KsVsuSXFuzzxdVC2lmIp-y6WjwFYVM1-B_IcEjA
+id: node.course.field_course_description
+field_name: field_course_description
+entity_type: node
+bundle: course
+label: Description
+description: "High level overview of the course's content."
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats:
+    - minimal_html
+field_type: text_long

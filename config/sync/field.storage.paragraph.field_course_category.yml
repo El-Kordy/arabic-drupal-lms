@@ -1,0 +1,22 @@
+uuid: 21dd281f-06e2-44f3-8061-b92aa2397e6f
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+    - taxonomy
+_core:
+  default_config_hash: 0UdLiDYv4V447_jnBvUQnK9QNCv3p2LK8zuPci6zTqc
+id: paragraph.field_course_category
+field_name: field_course_category
+entity_type: paragraph
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

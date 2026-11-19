@@ -1,0 +1,23 @@
+uuid: cda0b8f4-5708-4903-a2d8-279b505c7b6d
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_browser
+    - paragraphs_selection
+third_party_settings:
+  paragraphs_selection:
+    fields:
+      -
+        id: paragraph.lesson_section.field_lesson_section_content
+        weight: -53
+  paragraphs_browser:
+    image_path: 'anu-lms://assets/checklist.png'
+_core:
+  default_config_hash: YHs4av05mvpyCgUfwMvqBWVDmY8S2ydKqGl16Sq6_WQ
+id: lesson_checklist
+label: 'Block: Checklist'
+icon_uuid: null
+icon_default: null
+description: 'Clickable items list. Stores individual result for each user.'
+behavior_plugins: {  }

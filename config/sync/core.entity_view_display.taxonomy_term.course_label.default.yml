@@ -1,0 +1,32 @@
+uuid: 5aa9026a-e369-45df-896d-a265c4f14fe3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.taxonomy_term.course_label.field_course_label_color
+    - taxonomy.vocabulary.course_label
+  module:
+    - options
+    - text
+_core:
+  default_config_hash: gmZw00qjwT_13xho9Dho_4PZ6-AXNTVc_bTNOnXqHds
+id: taxonomy_term.course_label.default
+targetEntityType: taxonomy_term
+bundle: course_label
+mode: default
+content:
+  description:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  field_course_label_color:
+    type: list_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

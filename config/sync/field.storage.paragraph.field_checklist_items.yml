@@ -1,0 +1,22 @@
+uuid: 08560164-d98a-4d59-9d59-da6cb940bf25
+langcode: en
+status: true
+dependencies:
+  module:
+    - entity_reference_revisions
+    - paragraphs
+_core:
+  default_config_hash: dKCmacvY7Uts9Nlt08XDA9q1IrbesRpx6NSJfwOgRHc
+id: paragraph.field_checklist_items
+field_name: field_checklist_items
+entity_type: paragraph
+type: entity_reference_revisions
+settings:
+  target_type: paragraph
+module: entity_reference_revisions
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

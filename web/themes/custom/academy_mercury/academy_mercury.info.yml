@@ -1,0 +1,13 @@
+name: Academy Mercury (RTL)
+type: theme
+description: 'Arabic RTL child theme for Mercury with Tajawal typography, logical CSS, and LTR code blocks.'
+base theme: mercury
+core_version_requirement: ^11
+regions:
+  content: Content
+  header: Header
+  footer: Footer
+libraries:
+  - academy_mercury/global
+ckeditor5-stylesheets:
+  - css/ckeditor5.css

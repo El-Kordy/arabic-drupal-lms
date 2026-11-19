@@ -1,0 +1,10 @@
+uuid: 79f11d6c-b45b-4c8f-be00-11e83e594622
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: zb5fw3XvVMA3iaOX1CO7qm1YLv0IzThvz3HQvDcsLA8
+id: styling
+label: Styling
+description: ''
+weight: 5

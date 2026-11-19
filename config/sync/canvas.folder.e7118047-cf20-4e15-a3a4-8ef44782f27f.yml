@@ -1,0 +1,21 @@
+uuid: e7118047-cf20-4e15-a3a4-8ef44782f27f
+langcode: ar
+status: true
+dependencies:
+  config:
+    - canvas.component.block.project_browser_block.drupal_core
+    - canvas.component.block.project_browser_block.drupalorg_jsonapi
+    - canvas.component.block.project_browser_block.eca_guide_library
+    - canvas.component.block.project_browser_block.local_modules
+    - canvas.component.block.project_browser_block.recipes
+    - canvas.component.block.project_browser_block.recommended
+name: 'Project Browser'
+configEntityTypeId: component
+weight: 0
+items:
+  - block.project_browser_block.drupal_core
+  - block.project_browser_block.drupalorg_jsonapi
+  - block.project_browser_block.eca_guide_library
+  - block.project_browser_block.local_modules
+  - block.project_browser_block.recipes
+  - block.project_browser_block.recommended

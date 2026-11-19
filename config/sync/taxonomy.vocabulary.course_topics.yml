@@ -1,0 +1,11 @@
+uuid: e0de5f3a-3439-4bcb-aba0-0d7a70356bfe
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: N7xnaoUORNNRZxjC1AXMuidLS3WfYKJCJkCXhSgeTqM
+name: 'Course topics'
+vid: course_topics
+description: ''
+weight: 0
+new_revision: false

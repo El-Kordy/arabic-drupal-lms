@@ -1,0 +1,49 @@
+services:
+  drupal:
+    build: .
+    image: lms-drupal-cms:2
+    container_name: lms_drupal
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HTTP_PORT}:80"
+    environment:
+      DRUPAL_DB_TYPE: mysql
+      DRUPAL_DB_HOST: mariadb
+      DRUPAL_DB_PORT: 3306
+      DRUPAL_DB_NAME: ${MYSQL_DATABASE}
+      DRUPAL_DB_USER: ${MYSQL_USER}
+      DRUPAL_DB_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - drupal_data:/opt/drupal
+      - ./web/themes/custom:/opt/drupal/web/themes/custom
+      - ./web/modules/custom:/opt/drupal/web/modules/custom
+      - ./config/sync:/opt/drupal/config/sync
+      - ./patches:/opt/drupal/patches
+    depends_on:
+      - mariadb
+      - redis
+
+  mariadb:
+    image: mariadb:10.11
+    container_name: lms_mariadb
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD}
+    volumes:
+      - mariadb_data:/var/lib/mysql
+
+  redis:
+    image: redis:7-alpine
+    container_name: lms_redis
+    restart: unless-stopped
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+
+volumes:
+  drupal_data:
+  mariadb_data:
+  redis_data:

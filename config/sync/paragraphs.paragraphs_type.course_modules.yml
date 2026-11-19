@@ -1,0 +1,12 @@
+uuid: 0c84c366-9b4a-4df1-afd3-4f96f8ead406
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: '-3B1lG2jUX4WBml_FEOQkgrp-aTUiQJXvssmwrjG4FA'
+id: course_modules
+label: 'Course module'
+icon_uuid: null
+icon_default: null
+description: 'Single unit containing lessons and optionally a final quiz.'
+behavior_plugins: {  }

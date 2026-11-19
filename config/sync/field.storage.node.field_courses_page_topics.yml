@@ -1,0 +1,22 @@
+uuid: 1415c5b1-20f1-4a46-b1b7-be92b14f7e12
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+    - taxonomy
+_core:
+  default_config_hash: nWYzW4Be4BC101nAZPRnZpwcBdYT1V7BcZZ4KTNkYao
+id: node.field_courses_page_topics
+field_name: field_courses_page_topics
+entity_type: node
+type: entity_reference
+settings:
+  target_type: taxonomy_term
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

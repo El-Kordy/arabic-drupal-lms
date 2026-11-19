@@ -1,0 +1,12 @@
+uuid: 9ae90737-d33f-460b-a6e1-36e5da484731
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: arU02qr6rYEd4_p11KFyQZfzf9bAtE_DDAERAOVzwI0
+id: lesson_section
+label: Page
+icon_uuid: null
+icon_default: null
+description: 'Partition of lesson into pages.'
+behavior_plugins: {  }

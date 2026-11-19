@@ -1,0 +1,13 @@
+uuid: a2397a3a-7d76-4e28-a59a-4ff2e614a8f5
+langcode: en
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: a5aDfPaZXIoaANWRvrS5Qk2Dra3DoAZ7cDOM1aCPv6U
+name: Course
+type: course
+description: 'A set of modules on a particular subject.'
+help: ''
+new_revision: true
+preview_mode: 0
+display_submitted: false

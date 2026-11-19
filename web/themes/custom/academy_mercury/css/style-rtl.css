@@ -1,0 +1,55 @@
+/* Arabic RTL Frontend Typography & Logical Layout Rules (Academy Mercury) */
+:root {
+  --font-sans: 'Tajawal', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Tajawal', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+html[dir="rtl"],
+html[dir="rtl"] body {
+  direction: rtl;
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  text-align: start;
+}
+
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4 {
+  text-wrap: balance;
+  letter-spacing: 0;
+}
+
+/* Force all code snippets, blocks, and CLI output strictly Left-to-Right */
+pre,
+code,
+kbd,
+samp,
+.font-mono,
+pre code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+pre {
+  overflow-x: auto;
+  padding-inline: 1rem;
+  padding-block: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+/* Logical spacing helpers for Anu LMS & Mercury components */
+[dir="rtl"] ul,
+[dir="rtl"] ol {
+  padding-inline-start: 1.5rem;
+  padding-inline-end: 0;
+}
+
+[dir="rtl"] blockquote {
+  border-inline-start: 3px solid currentColor;
+  border-inline-end: 0;
+  padding-inline-start: 1rem;
+  margin-inline: 0;
+}

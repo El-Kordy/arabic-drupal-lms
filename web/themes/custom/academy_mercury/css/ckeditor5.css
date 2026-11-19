@@ -1,0 +1,15 @@
+/* CKEditor 5 Authoring Parity for Arabic RTL Lessons & Code Blocks */
+.ck-content {
+  direction: rtl;
+  text-align: right;
+  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  line-height: 1.8;
+}
+
+.ck-content pre,
+.ck-content code {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: left;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+}

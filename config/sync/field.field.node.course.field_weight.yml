@@ -1,0 +1,26 @@
+uuid: 71aba1d4-5b9c-43b3-933d-601e93b0f597
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_weight
+    - node.type.course
+  module:
+    - weight
+_core:
+  default_config_hash: YXi7i5R1IdXO7o_1DdvlOKs9ZMYk_jQOJT3Z3jF1HBc
+id: node.course.field_weight
+field_name: field_weight
+entity_type: node
+bundle: course
+label: Weight
+description: ''
+required: false
+translatable: false
+default_value:
+  -
+    value: '0'
+default_value_callback: ''
+settings:
+  range: '20'
+field_type: weight

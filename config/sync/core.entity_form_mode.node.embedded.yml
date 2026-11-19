@@ -1,0 +1,13 @@
+uuid: 7d22c957-4a1f-4cca-992f-badc073259eb
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: CL4x9A2SIBDOWeaJIovcJ2iHyyWRidCRvlOpIuWyiBw
+id: node.embedded
+label: Embedded
+description: null
+targetEntityType: node
+cache: true

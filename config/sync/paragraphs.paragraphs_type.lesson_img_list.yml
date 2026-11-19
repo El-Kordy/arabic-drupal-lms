@@ -1,0 +1,23 @@
+uuid: 64d5dabe-7208-4a66-aa03-25f39f4d9227
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs_browser
+    - paragraphs_selection
+third_party_settings:
+  paragraphs_selection:
+    fields:
+      -
+        id: paragraph.lesson_section.field_lesson_section_content
+        weight: -43
+  paragraphs_browser:
+    image_path: 'anu-lms://assets/list-with-thumbnails.png'
+_core:
+  default_config_hash: '-q-MC-C96X54AKcBS1ywe_AYRk9Ri8ztzYlUnFPfFmo'
+id: lesson_img_list
+label: 'Block: List (thumbnails)'
+icon_uuid: null
+icon_default: null
+description: 'Highlighted list with thumbnails as bullets.'
+behavior_plugins: {  }

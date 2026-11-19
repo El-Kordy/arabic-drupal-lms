@@ -1,0 +1,23 @@
+# Secrets & local env
+.env
+.env.*
+!.env.example
+
+# Drupal sensitive runtime & user files
+web/sites/*/files/
+web/sites/default/settings.php
+web/sites/default/services.yml
+web/sites/default/redis.services.yml
+
+# Heavy Composer/contrib trees (kept inside drupal_data Docker volume)
+/vendor/
+/web/core/
+/web/modules/contrib/
+/web/themes/contrib/
+/web/libraries/
+/recipes/
+
+# Local dumps & temporary files
+*.sql
+*.tar.gz
+*.log

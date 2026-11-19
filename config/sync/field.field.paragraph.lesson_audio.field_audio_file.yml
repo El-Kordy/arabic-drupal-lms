@@ -1,0 +1,29 @@
+uuid: 0b0c171a-fc8d-4959-892d-fdc247861beb
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.paragraph.field_audio_file
+    - paragraphs.paragraphs_type.lesson_audio
+  module:
+    - file
+_core:
+  default_config_hash: d58xaHg1Rn3R5Yp4KUURVWHYLrZbmOaTw59j1J-uYg4
+id: paragraph.lesson_audio.field_audio_file
+field_name: field_audio_file
+entity_type: paragraph
+bundle: lesson_audio
+label: 'Audio file'
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:file'
+  handler_settings: {  }
+  file_directory: 'audio/[date:custom:Y]-[date:custom:m]'
+  file_extensions: 'mp3 wav acc'
+  max_filesize: ''
+  description_field: false
+field_type: file

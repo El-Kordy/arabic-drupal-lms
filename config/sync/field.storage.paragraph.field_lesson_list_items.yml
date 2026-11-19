@@ -1,0 +1,21 @@
+uuid: 10436522-e1f4-4421-a497-4ad531ccaa36
+langcode: en
+status: true
+dependencies:
+  module:
+    - paragraphs
+_core:
+  default_config_hash: cg55A8R9nUqnXJHW3y8JNpYlF9PmaKe5RABB3DRBXfg
+id: paragraph.field_lesson_list_items
+field_name: field_lesson_list_items
+entity_type: paragraph
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: -1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

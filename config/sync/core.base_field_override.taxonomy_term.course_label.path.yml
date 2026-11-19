@@ -1,0 +1,22 @@
+uuid: 72cc0d86-f166-469d-8d1d-79d5538f7cfb
+langcode: en
+status: true
+dependencies:
+  config:
+    - taxonomy.vocabulary.course_label
+  module:
+    - path
+_core:
+  default_config_hash: QML9Ddf4N3RXDhGDao7DrsnoFX_InsSOezoKotpxcVs
+id: taxonomy_term.course_label.path
+field_name: path
+entity_type: taxonomy_term
+bundle: course_label
+label: 'URL alias'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: path
