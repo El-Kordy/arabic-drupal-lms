@@ -1,0 +1,25 @@
+uuid: 5ffe54b8-e4c1-4302-a31f-7acdcc8d3750
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.paragraph.preview
+    - field.field.paragraph.single_multi_choice_item.field_single_multi_choice_right
+    - field.field.paragraph.single_multi_choice_item.field_single_multi_choice_value
+    - paragraphs.paragraphs_type.single_multi_choice_item
+_core:
+  default_config_hash: euDOhZ9URtvaIiBCz1654CieD1Z2ApHsLpJPi0Ck2bg
+id: paragraph.single_multi_choice_item.preview
+targetEntityType: paragraph
+bundle: single_multi_choice_item
+mode: preview
+content:
+  field_single_multi_choice_value:
+    type: basic_string
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_single_multi_choice_right: true

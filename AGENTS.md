@@ -46,3 +46,18 @@ DDEV project config lives in `.ddev/config.yaml`. Use `.ddev/config.local.yaml` 
 
 - https://docs.ddev.com/en/stable/
 - https://www.drupal.org/docs/administering-a-drupal-site/configuration-management/workflow-using-drush
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs live in the GitHub Issues for `El-Kordy/arabic-drupal-lms`, via the `gh` CLI. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five canonical triage roles use their default label strings. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the repo root plus `docs/adr/`. See `docs/agents/domain.md`.
+

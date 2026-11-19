@@ -1,0 +1,24 @@
+uuid: 5ea317d1-df6a-4238-93a5-8775a42d8918
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.question_multi_choice.field_question
+    - paragraphs.paragraphs_type.question_multi_choice
+_core:
+  default_config_hash: oYk6SRzrNoMr3sDAwewEFtgo3s8AT_lUF8pLDsHWnZM
+id: paragraph.question_multi_choice.default
+targetEntityType: paragraph
+bundle: question_multi_choice
+mode: default
+content:
+  field_question:
+    type: entity_reference_label
+    label: hidden
+    settings:
+      link: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  search_api_excerpt: true

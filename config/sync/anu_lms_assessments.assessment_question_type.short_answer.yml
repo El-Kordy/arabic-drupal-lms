@@ -1,0 +1,8 @@
+uuid: 0cb0635a-c4b9-4bf3-a608-995f0171ad37
+langcode: en-gb
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: tqFZ0b41oj02PRuL31C-Obd_i76YE2JIfQ7Vv9gZqHg
+id: short_answer
+label: 'Short answer'

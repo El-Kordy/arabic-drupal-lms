@@ -1,0 +1,31 @@
+uuid: 80589b22-24df-484f-b81c-e6d06276ef7c
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.question_scale.field_question
+    - paragraphs.paragraphs_type.question_scale
+  module:
+    - inline_entity_form
+_core:
+  default_config_hash: MA7T6i_3JZYNI63c7d8yF3PbEkhvEphSNiY30UxwSIs
+id: paragraph.question_scale.default
+targetEntityType: paragraph
+bundle: question_scale
+mode: default
+content:
+  field_question:
+    type: inline_entity_form_simple
+    weight: 0
+    region: content
+    settings:
+      form_mode: default
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true

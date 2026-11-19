@@ -1,0 +1,21 @@
+uuid: 858572f3-b4d3-4f51-80db-84041ea4b00e
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - anu_lms_assessments
+_core:
+  default_config_hash: OXF36m8Llp7pgEuNcb9F5uR7QbfL7GleK5Vm8-Yymso
+id: assessment_question_result.field_question_response_long
+field_name: field_question_response_long
+entity_type: assessment_question_result
+type: string_long
+settings:
+  case_sensitive: false
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

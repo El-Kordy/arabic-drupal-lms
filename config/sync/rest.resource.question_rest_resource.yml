@@ -1,0 +1,20 @@
+uuid: 62bce30e-d75d-4a9c-8ce1-13eabbb3d40e
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - anu_lms_assessments
+    - serialization
+    - user
+_core:
+  default_config_hash: 0S5UuXC818D8UGLpgZeINriF12IWuTQDej_e3Nps1ag
+id: question_rest_resource
+plugin_id: question_rest_resource
+granularity: resource
+configuration:
+  methods:
+    - POST
+  formats:
+    - json
+  authentication:
+    - cookie

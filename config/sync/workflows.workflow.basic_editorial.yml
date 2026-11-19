@@ -5,6 +5,7 @@ dependencies:
   config:
     - node.type.course
     - node.type.courses_landing_page
+    - node.type.module_assessment
     - node.type.module_lesson
     - node.type.page
   module:
@@ -58,6 +59,7 @@ type_settings:
     node:
       - course
       - courses_landing_page
+      - module_assessment
       - module_lesson
       - page
   default_moderation_state: draft

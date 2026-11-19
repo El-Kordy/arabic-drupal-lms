@@ -1,0 +1,33 @@
+uuid: c69e2db6-99de-4a56-a85c-ac5ed49bb79c
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - anu_lms_assessments.assessment_question_type.short_answer
+    - core.entity_view_mode.assessment_question.embedded
+    - field.field.assessment_question.short_answer.field_correct_answer
+_core:
+  default_config_hash: BUK8lY-Zd8wBdByS-HdsvQ_oryE5eZCqu11jSQic1Qc
+id: assessment_question.short_answer.embedded
+targetEntityType: assessment_question
+bundle: short_answer
+mode: embedded
+content:
+  name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  question:
+    type: string
+    label: inline
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -4
+    region: content
+hidden:
+  field_correct_answer: true

@@ -1,0 +1,13 @@
+uuid: ea08ddd8-0e64-499d-b9cc-8a389f2836bf
+langcode: en-gb
+status: true
+dependencies:
+  module:
+    - anu_lms_assessments
+_core:
+  default_config_hash: wW_G_SYY17Cz5STPFlqKVvp8S6RXrjIsixc2KMUMFdo
+id: assessment_question.embedded
+label: Embedded
+description: null
+targetEntityType: assessment_question
+cache: true

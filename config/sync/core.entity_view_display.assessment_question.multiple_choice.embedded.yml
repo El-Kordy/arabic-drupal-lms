@@ -1,0 +1,25 @@
+uuid: 4d75348e-dba9-4cdd-adc3-06f224a540a9
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - anu_lms_assessments.assessment_question_type.multiple_choice
+    - core.entity_view_mode.assessment_question.embedded
+    - field.field.assessment_question.multiple_choice.field_options
+_core:
+  default_config_hash: aWqMmfbtGm5EWHn1zapfw3QXZMmZvMnIqgFsVdtq0_o
+id: assessment_question.multiple_choice.embedded
+targetEntityType: assessment_question
+bundle: multiple_choice
+mode: embedded
+content:
+  name:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_options: true

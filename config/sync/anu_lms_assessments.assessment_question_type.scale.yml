@@ -1,0 +1,8 @@
+uuid: ad904fca-cb6d-47e2-933e-ffdbbe9e2fea
+langcode: en-gb
+status: true
+dependencies: {  }
+_core:
+  default_config_hash: NiyfJFKvE1BQZSociyM3yCXBR15sEgrKTABMmgqU8C0
+id: scale
+label: Scale

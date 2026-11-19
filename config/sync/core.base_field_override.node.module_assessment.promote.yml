@@ -1,0 +1,24 @@
+uuid: ab68459b-fceb-47cc-9af6-b207fbb77878
+langcode: en
+status: true
+dependencies:
+  config:
+    - node.type.module_assessment
+_core:
+  default_config_hash: XEQVz39wiS2lKWRxXOYNblGHYhPt3a0lH2oFj9Uq_Ug
+id: node.module_assessment.promote
+field_name: promote
+entity_type: node
+bundle: module_assessment
+label: 'Promoted to front page'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: false
+default_value_callback: ''
+settings:
+  on_label: 'On'
+  off_label: 'Off'
+field_type: boolean

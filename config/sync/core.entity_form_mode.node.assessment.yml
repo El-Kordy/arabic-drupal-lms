@@ -1,0 +1,13 @@
+uuid: f540c595-3639-45d4-b209-fc36dc977dbc
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: 1URE2O889xSnU5ohySTjQWF6m2YWtjTyETJcV2TAwmM
+id: node.assessment
+label: Assessment
+description: null
+targetEntityType: node
+cache: true

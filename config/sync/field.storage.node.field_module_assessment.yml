@@ -1,0 +1,21 @@
+uuid: 25a76059-8522-4a2c-a498-2e3ba997ac08
+langcode: en
+status: true
+dependencies:
+  module:
+    - node
+_core:
+  default_config_hash: uQQ1t9rGZEKnnt9vj94pQClbvqseU3CunTaWHM1Q2Yk
+id: node.field_module_assessment
+field_name: field_module_assessment
+entity_type: node
+type: entity_reference
+settings:
+  target_type: node
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

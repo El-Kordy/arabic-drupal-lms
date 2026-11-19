@@ -1,0 +1,47 @@
+uuid: 63d68b38-8321-48de-b9f4-a51eb699bfce
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - anu_lms_assessments.assessment_question_type.scale
+    - field.field.assessment_question.scale.field_scale
+    - field.field.assessment_question.scale.field_scale_correct
+  module:
+    - range
+_core:
+  default_config_hash: 7za0YGHeNgdmaneuP5yMHEFc245FNZFr0YfLjymRwE4
+id: assessment_question.scale.default
+targetEntityType: assessment_question
+bundle: scale
+mode: default
+content:
+  field_scale:
+    type: range_integer
+    label: above
+    settings:
+      range_separator: '-'
+      thousand_separator: ''
+      range_combine: true
+      from_prefix_suffix: false
+      to_prefix_suffix: false
+    third_party_settings: {  }
+    weight: -3
+    region: content
+  field_scale_correct:
+    type: number_integer
+    label: above
+    settings:
+      thousand_separator: ''
+      prefix_suffix: true
+    third_party_settings: {  }
+    weight: -2
+    region: content
+  name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+    third_party_settings: {  }
+    weight: -4
+    region: content
+hidden: {  }

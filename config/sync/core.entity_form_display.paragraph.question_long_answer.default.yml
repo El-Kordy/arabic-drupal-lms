@@ -1,0 +1,31 @@
+uuid: 54d93448-1946-49d7-a549-dd4b47d9f559
+langcode: en-gb
+status: true
+dependencies:
+  config:
+    - field.field.paragraph.question_long_answer.field_question
+    - paragraphs.paragraphs_type.question_long_answer
+  module:
+    - inline_entity_form
+_core:
+  default_config_hash: '-d7bMvQvXgQhc5Zzkf0VN0DiQxhc7rEM9-yvXA57abQ'
+id: paragraph.question_long_answer.default
+targetEntityType: paragraph
+bundle: question_long_answer
+mode: default
+content:
+  field_question:
+    type: inline_entity_form_simple
+    weight: 0
+    region: content
+    settings:
+      form_mode: default
+      override_labels: false
+      label_singular: ''
+      label_plural: ''
+      collapsible: false
+      collapsed: false
+    third_party_settings: {  }
+hidden:
+  created: true
+  status: true
