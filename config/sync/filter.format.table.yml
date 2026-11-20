@@ -1,0 +1,23 @@
+uuid: 1cac34f5-11d2-47ce-ad9c-757e879e12bb
+langcode: ar
+status: true
+dependencies: {  }
+name: Table
+format: table
+weight: 0
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<br> <p> <a href hreflang target> <em> <strong> <code> <ul type> <ol start type> <li> <table> <thead> <tbody> <tfoot> <tr> <th rowspan colspan scope> <td rowspan colspan> <caption>'
+      filter_html_help: false
+      filter_html_nofollow: false
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }

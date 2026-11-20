@@ -16,6 +16,8 @@ settings:
       - heading
       - bold
       - italic
+      - code
+      - codeBlock
       - blockQuote
       - link
       - bulletedList
@@ -36,6 +38,32 @@ settings:
         - justify
         - left
         - right
+    ckeditor5_codeBlock:
+      languages:
+        -
+          label: 'Plain text'
+          language: plaintext
+        -
+          label: 'Bash / Linux'
+          language: bash
+        -
+          label: Python
+          language: python
+        -
+          label: JavaScript
+          language: javascript
+        -
+          label: HTML
+          language: html
+        -
+          label: CSS
+          language: css
+        -
+          label: SQL
+          language: sql
+        -
+          label: YAML
+          language: yaml
     ckeditor5_heading:
       enabled_headings:
         - heading2

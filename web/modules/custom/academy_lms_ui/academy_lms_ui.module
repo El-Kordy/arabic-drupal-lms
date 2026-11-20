@@ -1,0 +1,32 @@
+<?php
+
+/**
+ * @file
+ * Overrides Anu LMS JS bundles with Academy Command Center UI components.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_library_info_alter().
+ */
+function academy_lms_ui_library_info_alter(array &$libraries, string $extension): void {
+  if ($extension !== 'anu_lms') {
+    return;
+  }
+
+  $old_js_path = 'js/dist';
+  $new_js_path = '/' . \Drupal::service('extension.list.module')->getPath('academy_lms_ui') . '/js/dist';
+
+  foreach ($libraries as $library_name => $library) {
+    if (!empty($library['js'])) {
+      foreach ($library['js'] as $js_file_path => $options) {
+        if (str_starts_with($js_file_path, $old_js_path)) {
+          $replaced = str_replace($old_js_path, $new_js_path, $js_file_path);
+          $libraries[$library_name]['js'][$replaced] = $options;
+          unset($libraries[$library_name]['js'][$js_file_path]);
+        }
+      }
+    }
+  }
+}

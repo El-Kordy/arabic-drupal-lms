@@ -1,0 +1,123 @@
+<?php
+
+declare(strict_types=1);
+
+use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\node\NodeInterface;
+
+/**
+ * Helper to identify Anu LMS bundles.
+ */
+function _academy_mercury_get_lms_bundle(): ?string {
+  $node = \Drupal::routeMatch()->getParameter('node');
+  if ($node instanceof NodeInterface) {
+    $bundle = $node->bundle();
+    if (in_array($bundle, ['course', 'module_lesson', 'module_assessment', 'courses_landing_page'], TRUE)) {
+      return $bundle;
+    }
+  }
+  return NULL;
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function academy_mercury_preprocess_html(array &$variables): void {
+  $bundle = _academy_mercury_get_lms_bundle();
+  if ($bundle) {
+    $variables['attributes']['class'][] = 'academy-lms-page';
+    $variables['attributes']['class'][] = 'academy-lms-bundle--' . str_replace('_', '-', $bundle);
+    $variables['html_attributes']->setAttribute('dir', 'rtl');
+  }
+}
+
+/**
+ * Implements hook_theme_suggestions_page_alter().
+ */
+function academy_mercury_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
+  $bundle = _academy_mercury_get_lms_bundle();
+  if (!$bundle) {
+    return;
+  }
+  if ($bundle === 'courses_landing_page') {
+    $suggestions[] = 'page__courses_landing';
+  }
+  else {
+    $suggestions[] = 'page__lms_player';
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function academy_mercury_preprocess_page(array &$variables): void {
+  $bundle = _academy_mercury_get_lms_bundle();
+  if (!$bundle) {
+    return;
+  }
+
+  $site_name = \Drupal::config('system.site')->get('name') ?: 'أكاديمية البرمجة';
+  $current_path = \Drupal::service('path.current')->getPath();
+  $current_alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
+
+  // Load Drupal's real Main Navigation menu links.
+  $links = [];
+  $seen_urls = [];
+  try {
+    $menu_tree = \Drupal::menuTree();
+    $params = (new MenuTreeParameters())->setMaxDepth(1)->onlyEnabledLinks();
+    $tree = $menu_tree->load('main', $params);
+    $manipulators = [
+      ['callable' => 'menu.default_tree_manipulators:checkAccess'],
+      ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
+    ];
+    $tree = $menu_tree->transform($tree, $manipulators);
+    foreach ($tree as $element) {
+      $link = $element->link;
+      if (!$link->isEnabled()) {
+        continue;
+      }
+      $url = $link->getUrlObject()->toString();
+      $title = (string) $link->getTitle();
+      if ($url === '/' || $url === '/home' || strtolower($title) === 'home') {
+        $url = '/';
+        $title = 'الرئيسية';
+      }
+      if (!empty($seen_urls[$url])) {
+        continue;
+      }
+      $links[] = [
+        'title' => $title,
+        'url' => $url,
+      ];
+      $seen_urls[$url] = TRUE;
+    }
+  }
+  catch (\Throwable $e) {
+    // Fallback below if menu loading fails.
+  }
+
+  if (empty($seen_urls['/'])) {
+    array_unshift($links, ['title' => 'الرئيسية', 'url' => '/']);
+  }
+  if (empty($seen_urls['/courses'])) {
+    $links[] = ['title' => 'كتالوج الكورسات', 'url' => '/courses'];
+  }
+
+  $account = \Drupal::currentUser();
+  $variables['#attached']['drupalSettings']['academyNav'] = [
+    'siteName' => $site_name,
+    'currentPath' => $current_alias,
+    'links' => $links,
+    'user' => [
+      'isAuthenticated' => $account->isAuthenticated(),
+      'name' => $account->isAuthenticated() ? $account->getDisplayName() : '',
+      'isAdmin' => $account->hasPermission('access administration pages'),
+      'loginUrl' => '/user/login',
+      'registerUrl' => '/user/register',
+      'logoutUrl' => '/user/logout',
+      'accountUrl' => '/user',
+      'adminUrl' => '/admin/content',
+    ],
+  ];
+}

@@ -1,0 +1,7 @@
+name: Academy LMS UI (Command Center)
+type: module
+description: 'Overrides Anu LMS React components with the Academy Command Center RTL layout, module accordions, circular progress rings, and completion checkmarks.'
+package: Academy
+core_version_requirement: ^11
+dependencies:
+  - anu_lms:anu_lms

@@ -1,55 +1,902 @@
-/* Arabic RTL Frontend Typography & Logical Layout Rules (Academy Mercury) */
+/* ============================================================================
+   Academy Mercury — Command Center Design System & Anu LMS Shell (Mobile-First)
+   ============================================================================ */
 :root {
+  --bg-canvas: #F4F5F5;
+  --bg-surface: #FFFFFF;
+  --border-card: #E2E8F0;
+  --border-divider: #ECECEC;
+  --divider-width: 2px;
+  --table-bg-subtle: #F2F2F2;
+  --btn-primary-bg: #F2F2F2;
+  --btn-primary-fill: #18181B;
+  --btn-primary-size: 14px;
+  --accent-blue: #2563EB;
+  --accent-emerald: #059669;
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --academy-code-bg: #0F172A;
+  --academy-code-fg: #E2E8F0;
+  --sidebar-width: 360px;
+  --topbar-height: 64px;
   --font-sans: 'Tajawal', system-ui, -apple-system, sans-serif;
-  --font-serif: 'Tajawal', Georgia, serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
+/* ----------------------------------------------------------------------------
+   1. FULL-WIDTH OUTER SHELL (Remove Mercury/MUI auto margins, max-width, padding-inline)
+   ---------------------------------------------------------------------------- */
 html[dir="rtl"],
-html[dir="rtl"] body {
+html[dir="rtl"] body.academy-lms-page {
   direction: rtl;
-  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
+  background-color: var(--bg-canvas) !important;
+  color: var(--text-primary);
+  margin: 0;
+  overflow-x: hidden;
+}
+
+body.academy-lms-page .dialog-off-canvas-main-canvas,
+body.academy-lms-page .academy-lms-root,
+body.academy-lms-page .academy-lms-root .region,
+body.academy-lms-page .academy-lms-root .block,
+body.academy-lms-page .academy-lms-root .container,
+body.academy-lms-page .academy-lms-root [class*="mx-auto"],
+body.academy-lms-page .academy-lms-root article,
+body.academy-lms-page .academy-lms-root .node,
+body.academy-lms-page .academy-lms-root .node__content,
+body.academy-lms-page #anu-application,
+body.academy-lms-page #anu-application > div,
+body.academy-lms-page #anu-application .MuiContainer-root {
+  max-width: 100% !important;
+  width: 100% !important;
+  margin-inline: 0 !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box;
+}
+
+body.academy-lms-page #anu-application,
+body.academy-lms-page #anu-application * {
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+body.academy-lms-page #anu-application pre,
+body.academy-lms-page #anu-application code {
+  font-family: var(--font-mono) !important;
+}
+
+/* ----------------------------------------------------------------------------
+   2. COMMAND CENTER .btn-sweep (Glitch-free wipe animation)
+   ---------------------------------------------------------------------------- */
+.btn-sweep {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 10px;
+  border: 0 !important;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--text-primary) !important;
+  font-size: var(--btn-primary-size);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none !important;
+  cursor: pointer;
+  transition: color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.btn-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--btn-primary-fill);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.btn-sweep:hover,
+.btn-sweep:focus-visible,
+.btn-sweep:active {
+  color: #FFFFFF !important;
+}
+
+.btn-sweep:hover::before,
+.btn-sweep:focus-visible::before,
+.btn-sweep:active::before {
+  transform: scaleX(1);
+}
+
+/* ----------------------------------------------------------------------------
+   3. MOBILE-FIRST RTL SHELL (Base = Mobile Drawer from RIGHT | >=1024px = 360px Sidebar)
+   ---------------------------------------------------------------------------- */
+.academy-cc-shell {
+  display: flex;
+  flex-direction: row;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 100vh;
+  background-color: var(--bg-canvas);
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.academy-cc-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(2px);
+}
+
+.academy-cc-sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  inset-inline-start: 0;
+  z-index: 60;
+  width: min(var(--sidebar-width), 88vw);
+  background-color: var(--bg-surface);
+  border-inline-end: var(--divider-width) solid var(--border-divider);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow: -8px 0 30px rgba(15, 23, 42, 0.12);
+}
+
+.academy-cc-sidebar.is-open {
+  transform: translateX(0);
+}
+
+.academy-sidebar-header {
+  height: var(--topbar-height);
+  min-height: var(--topbar-height);
+  padding: 0 18px;
+  border-bottom: var(--divider-width) solid var(--border-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.academy-sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.academy-brand-badge,
+.academy-navbar-logo {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background-color: #18181B;
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.academy-sidebar-course-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.academy-sidebar-close-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.academy-sidebar-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 16px;
+}
+
+.academy-nav-modules {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.academy-module-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.academy-module-trigger {
+  width: 100%;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+  cursor: pointer;
+  color: var(--text-primary);
+}
+
+.academy-module-ring {
+  position: relative;
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.academy-module-ring-label {
+  position: absolute;
+  font-size: 9px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.academy-module-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.academy-module-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.35;
+}
+
+.academy-module-count {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.academy-module-chevron {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: transform 220ms ease;
+}
+
+.academy-module-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.academy-nav-items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 4px 12px 12px;
+}
+
+/* Sidebar Lesson Button — exact glitch-free .btn-sweep */
+.academy-nav-item {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 0 !important;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--text-primary) !important;
+  transition: color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.academy-nav-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--btn-primary-fill);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.academy-nav-item:not(.is-locked):hover,
+.academy-nav-item:not(.is-locked):focus-visible,
+.academy-nav-item:not(.is-locked):active {
+  color: #FFFFFF !important;
+}
+
+.academy-nav-item:not(.is-locked):hover::before,
+.academy-nav-item:not(.is-locked):focus-visible::before,
+.academy-nav-item:not(.is-locked):active::before {
+  transform: scaleX(1);
+}
+
+.academy-nav-item.is-current {
+  box-shadow: inset -3px 0 0 var(--accent-blue);
+}
+
+.academy-nav-item.is-current .academy-nav-item-title {
+  font-weight: 700;
+}
+
+.academy-nav-item.is-locked {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.academy-check-btn {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0 !important;
+  border-radius: 999px;
+  background: transparent !important;
+  color: inherit !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.academy-check-btn:disabled {
+  cursor: not-allowed;
+}
+
+.academy-nav-item-link {
+  position: relative;
+  z-index: 1;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  padding: 10px 0;
+  background: transparent !important;
+  color: inherit !important;
+  text-decoration: none !important;
+  outline: none !important;
+  transition: none !important;
+}
+
+.academy-nav-item-title {
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: inherit !important;
+}
+
+/* Sidebar Pinned Progress Footer */
+.academy-sidebar-footer {
+  padding: 14px 18px 16px;
+  border-top: var(--divider-width) solid var(--border-divider);
+  background: var(--bg-surface);
+}
+
+.academy-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  margin-bottom: 8px;
+}
+
+.academy-progress-label {
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.academy-progress-numbers {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+.academy-progress-track {
+  width: 100%;
+  height: 7px;
+  border-radius: 999px;
+  background-color: #E2E8F0;
+  overflow: hidden;
+}
+
+.academy-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background-color: var(--accent-blue);
+  transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.academy-progress-module {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ----------------------------------------------------------------------------
+   4. MAIN COLUMN + WEBSITE TOP NAVBAR (64px)
+   ---------------------------------------------------------------------------- */
+.academy-cc-main {
+  flex: 1 1 0%;
+  min-width: 0;
+  width: 100% !important;
+  max-width: 100% !important;
+  display: flex;
+  flex-direction: column;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.academy-cc-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: var(--topbar-height);
+  min-height: var(--topbar-height);
+  width: 100%;
+  padding: 0 14px;
+  background-color: var(--bg-surface);
+  border-bottom: var(--divider-width) solid var(--border-divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.academy-navbar-start {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.academy-mobile-menu-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border-card);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.academy-navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none !important;
+  color: var(--text-primary) !important;
+  font-weight: 800;
+  font-size: 15px;
+  white-space: nowrap;
+}
+
+.academy-navbar-links {
+  display: none;
+  align-items: center;
+  gap: 6px;
+}
+
+.academy-navbar-link {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 9px;
+  color: var(--text-secondary) !important;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.academy-navbar-link:hover,
+.academy-navbar-link.is-active {
+  background-color: var(--btn-primary-bg);
+  color: var(--text-primary) !important;
+}
+
+.academy-navbar-end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.academy-navbar-action {
+  display: inline-flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 10px;
+  border-radius: 9px;
+  color: var(--text-secondary) !important;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none !important;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+.academy-navbar-action:hover {
+  background-color: var(--btn-primary-bg);
+  color: var(--text-primary) !important;
+}
+
+.academy-navbar-cta {
+  height: 38px;
+  min-height: 38px;
+  padding: 0 14px;
+}
+
+/* ----------------------------------------------------------------------------
+   5. MAIN WORKSPACE (max-width: 70rem; margin: auto; mobile-first padding)
+   ---------------------------------------------------------------------------- */
+main.academy-cc-viewport {
+  flex: 1 1 auto;
+  width: 100% !important;
+  max-width: 70rem !important;
+  margin-inline: auto !important;
+  padding: 16px 14px 48px !important;
+}
+
+.academy-cc-container,
+.academy-lesson-stack,
+.academy-lesson-body {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.academy-lesson-stack,
+.academy-lesson-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.academy-card {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-card);
+  border-radius: 14px;
+  padding: 18px 16px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+/* Hero Card with Breadcrumbs above H1 */
+.academy-hero-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.academy-hero-breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.academy-crumb-link {
+  color: var(--text-muted) !important;
+  text-decoration: none !important;
+  transition: color 160ms ease;
+}
+
+.academy-crumb-link:hover {
+  color: var(--accent-blue) !important;
+}
+
+.academy-crumb-sep {
+  color: #CBD5E1;
+  user-select: none;
+}
+
+.academy-crumb-current {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.academy-hero-title {
+  margin: 0 !important;
+  font-size: clamp(24px, 3vw, 36px) !important;
+  font-weight: 800 !important;
+  line-height: 1.35 !important;
+  color: var(--text-primary) !important;
+  unicode-bidi: plaintext;
+}
+
+/* Lesson Content Typography (Auto RTL/LTR per paragraph) */
+.academy-lesson-body p,
+.academy-lesson-body h2,
+.academy-lesson-body h3,
+.academy-lesson-body h4,
+.academy-lesson-body li,
+.academy-lesson-body blockquote {
+  unicode-bidi: plaintext;
   text-align: start;
 }
 
-html[dir="rtl"] h1,
-html[dir="rtl"] h2,
-html[dir="rtl"] h3,
-html[dir="rtl"] h4 {
-  text-wrap: balance;
-  letter-spacing: 0;
+.academy-lesson-body p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--text-secondary);
 }
 
-/* Force all code snippets, blocks, and CLI output strictly Left-to-Right */
-pre,
-code,
-kbd,
-samp,
-.font-mono,
-pre code {
+.academy-lesson-body h2 {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 12px;
+}
+
+.academy-lesson-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 10px;
+}
+
+.academy-lesson-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.academy-lesson-body .academy-lesson-grid,
+.academy-lesson-body .academy-block-item,
+.academy-lesson-body .MuiGrid-container,
+.academy-lesson-body .MuiGrid-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+}
+
+/* Bottom Navigation Buttons styled cleanly with .btn-sweep */
+.academy-lesson-footer-nav {
+  width: 100%;
+  margin-top: 4px;
+}
+
+.academy-lesson-footer-nav a.MuiButton-root,
+.academy-lesson-footer-nav button.MuiButton-root {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border: 0 !important;
+  border-radius: 10px !important;
+  background-color: var(--btn-primary-bg) !important;
+  color: var(--text-primary) !important;
+  box-shadow: none !important;
+  padding: 10px 22px !important;
+  font-weight: 700 !important;
+  transition: color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.academy-lesson-footer-nav a.MuiButton-root::before,
+.academy-lesson-footer-nav button.MuiButton-root::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--btn-primary-fill);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.academy-lesson-footer-nav a.MuiButton-root:hover,
+.academy-lesson-footer-nav button.MuiButton-root:hover {
+  color: #FFFFFF !important;
+}
+
+.academy-lesson-footer-nav a.MuiButton-root:hover::before,
+.academy-lesson-footer-nav button.MuiButton-root:hover::before {
+  transform: scaleX(1);
+}
+
+/* Dark LTR Code Blocks */
+.academy-code-block {
   direction: ltr;
-  unicode-bidi: isolate;
   text-align: left;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  background: var(--academy-code-bg);
+  color: var(--academy-code-fg);
+  border-radius: 12px;
+  overflow: hidden;
+  margin: 16px 0;
 }
 
-pre {
+.academy-code-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px;
+  background: #1E293B;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.15);
+  font-size: 12px;
+  color: #94A3B8;
+}
+
+.academy-code-copy {
+  background: rgba(255, 255, 255, 0.08);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.academy-code-block pre {
+  margin: 0 !important;
+  padding: 16px !important;
   overflow-x: auto;
-  padding-inline: 1rem;
-  padding-block: 0.875rem;
-  border-radius: 0.5rem;
+  background: transparent !important;
+  color: var(--academy-code-fg) !important;
 }
 
-/* Logical spacing helpers for Anu LMS & Mercury components */
-[dir="rtl"] ul,
-[dir="rtl"] ol {
-  padding-inline-start: 1.5rem;
-  padding-inline-end: 0;
+/* ----------------------------------------------------------------------------
+   6. MOBILE-FIRST BREAKPOINTS (>=768px Tablet | >=1024px Desktop)
+   ---------------------------------------------------------------------------- */
+@media (min-width: 768px) {
+  .academy-navbar-links {
+    display: flex;
+  }
+
+  .academy-navbar-action {
+    font-size: 14px;
+    padding: 0 12px;
+  }
+
+  .academy-navbar-cta {
+    padding: 0 16px;
+  }
+
+  main.academy-cc-viewport {
+    padding: 24px 28px 64px !important;
+  }
+
+  .academy-lesson-stack,
+  .academy-lesson-body {
+    gap: 20px;
+  }
+
+  .academy-card {
+    border-radius: 16px;
+    padding: 24px 28px;
+  }
+
+  .academy-lesson-body p {
+    font-size: 17px;
+    line-height: 1.9;
+  }
+
+  .academy-lesson-body h2 {
+    font-size: 26px;
+  }
+
+  .academy-lesson-body h3 {
+    font-size: 20px;
+  }
 }
 
-[dir="rtl"] blockquote {
-  border-inline-start: 3px solid currentColor;
-  border-inline-end: 0;
-  padding-inline-start: 1rem;
-  margin-inline: 0;
+@media (min-width: 1024px) {
+  .academy-cc-backdrop,
+  .academy-mobile-menu-btn,
+  .academy-sidebar-close-btn,
+  .academy-navbar-brand {
+    display: none;
+  }
+
+  .academy-cc-sidebar {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    width: var(--sidebar-width);
+    min-width: var(--sidebar-width);
+    flex: 0 0 var(--sidebar-width);
+    transform: none !important;
+    box-shadow: none;
+    z-index: 20;
+  }
+
+  .academy-cc-topbar {
+    padding: 0 28px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-sweep,
+  .btn-sweep::before,
+  .academy-nav-item,
+  .academy-nav-item::before {
+    transition-duration: 0.01ms;
+  }
+}
+
+/* V7 Refinements: Main 70rem centered, 32px content card padding, Home breadcrumb icon */
+main.academy-cc-viewport {
+  max-width: 70rem !important;
+  width: 100% !important;
+  margin: auto !important;
+}
+
+.academy-crumb-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.academy-section-card {
+  padding: 32px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.academy-section-card .academy-block-item {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.academy-section-card .MuiTypography-root,
+.academy-section-card .MuiBox-root {
+  margin-inline: 0 !important;
+  max-width: 100% !important;
+}
+
+.academy-section-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
 }

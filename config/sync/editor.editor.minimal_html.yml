@@ -1,0 +1,74 @@
+uuid: 7bc7f710-5a5b-4936-8beb-8e2bbd6cc93b
+langcode: ar
+status: true
+dependencies:
+  config:
+    - filter.format.minimal_html
+  module:
+    - ckeditor5
+format: minimal_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items:
+      - heading
+      - '|'
+      - bold
+      - italic
+      - underline
+      - '|'
+      - code
+      - codeBlock
+      - '|'
+      - link
+      - bulletedList
+      - numberedList
+      - blockQuote
+      - '|'
+      - insertTable
+      - '|'
+      - sourceEditing
+      - '|'
+      - undo
+      - redo
+  plugins:
+    ckeditor5_codeBlock:
+      languages:
+        -
+          label: 'Plain text'
+          language: plaintext
+        -
+          label: 'Bash / Linux'
+          language: bash
+        -
+          label: Python
+          language: python
+        -
+          label: JavaScript
+          language: javascript
+        -
+          label: HTML
+          language: html
+        -
+          label: CSS
+          language: css
+        -
+          label: SQL
+          language: sql
+        -
+          label: YAML
+          language: yaml
+    ckeditor5_heading:
+      enabled_headings:
+        - heading2
+        - heading3
+        - heading4
+    ckeditor5_list:
+      properties:
+        reversed: true
+        startIndex: true
+        styles: false
+      multiBlock: true
+    ckeditor5_sourceEditing:
+      allowed_tags: {  }
+image_upload: {  }
