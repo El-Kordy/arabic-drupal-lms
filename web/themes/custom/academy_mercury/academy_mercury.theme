@@ -3,6 +3,7 @@
 declare(strict_types=1);
 
 use Drupal\Core\Menu\MenuTreeParameters;
+use Drupal\group\Entity\GroupInterface;
 use Drupal\node\NodeInterface;
 
 /**
@@ -20,15 +21,477 @@ function _academy_mercury_get_lms_bundle(): ?string {
 }
 
 /**
+ * Formats a Unix timestamp in clean Arabic without OS locale dependency.
+ */
+function _academy_mercury_format_arabic_date(int $timestamp): string {
+  $months = [
+    1 => 'يناير', 2 => 'فبراير', 3 => 'مارس', 4 => 'أبريل',
+    5 => 'مايو', 6 => 'يونيو', 7 => 'يوليو', 8 => 'أغسطس',
+    9 => 'سبتمبر', 10 => 'أكتوبر', 11 => 'نوفمبر', 12 => 'ديسمبر',
+  ];
+  $day = (int) date('j', $timestamp);
+  $month = $months[(int) date('n', $timestamp)] ?? date('M', $timestamp);
+  $year = date('Y', $timestamp);
+  return "{$day} {$month} {$year}";
+}
+
+/**
+ * Formats total minutes into clean Arabic duration using Western/English digits.
+ */
+function _academy_mercury_format_duration(int $total_minutes): string {
+  if ($total_minutes <= 0) {
+    return '0 دقيقة';
+  }
+  $hours = intdiv($total_minutes, 60);
+  $mins = $total_minutes % 60;
+  if ($hours === 0) {
+    return "{$mins} دقيقة";
+  }
+  $hour_unit = ($hours === 1) ? 'ساعة' : (($hours === 2) ? 'ساعتان' : (($hours <= 10) ? 'ساعات' : 'ساعة'));
+  if ($mins === 0) {
+    return ($hours === 2) ? 'ساعتان' : "{$hours} {$hour_unit}";
+  }
+  return "{$hours} س {$mins} د";
+}
+
+/**
+ * Estimates duration in minutes for a single LMS activity (manual field or reading word-count fallback).
+ */
+function _academy_mercury_activity_minutes($activity): int {
+  if (!$activity) {
+    return 0;
+  }
+  if ($activity->hasField('field_duration_minutes') && !$activity->get('field_duration_minutes')->isEmpty()) {
+    $val = (int) $activity->get('field_duration_minutes')->value;
+    if ($val > 0) {
+      return $val;
+    }
+  }
+  foreach (['field_mhtw_lshrh', 'description', 'body'] as $text_field) {
+    if ($activity->hasField($text_field) && !$activity->get($text_field)->isEmpty()) {
+      $raw = strip_tags((string) $activity->get($text_field)->value);
+      $words = preg_split('/\s+/u', trim($raw), -1, PREG_SPLIT_NO_EMPTY);
+      $count = is_array($words) ? count($words) : 0;
+      if ($count > 0) {
+        return max(1, (int) ceil($count / 180));
+      }
+    }
+  }
+  if (method_exists($activity, 'bundle') && $activity->bundle() === 'sw_l_khtyr_mn_mtaadd') {
+    return 2;
+  }
+  return 0;
+}
+
+/**
+ * Builds structured metadata & live student progress for an lms_course Group.
+ */
+function _academy_mercury_get_course_card_data(GroupInterface $group): array {
+  $tones = ['sage', 'slate', 'lavender', 'amber'];
+  $track_name = 'مسار تعليمي';
+  $track_tone = 'sage';
+
+  if ($group->hasField('field_course_track') && !$group->get('field_course_track')->isEmpty()) {
+    $term = $group->get('field_course_track')->entity;
+    if ($term) {
+      $track_name = (string) $term->label();
+      $track_tone = $tones[((int) $term->id()) % count($tones)];
+    }
+  }
+
+  $cover_url = '';
+  if ($group->hasField('field_course_cover') && !$group->get('field_course_cover')->isEmpty()) {
+    $media = $group->get('field_course_cover')->entity;
+    if ($media) {
+      $img_field = NULL;
+      if ($media->hasField('field_media_image') && !$media->get('field_media_image')->isEmpty()) {
+        $img_field = $media->get('field_media_image');
+      }
+      elseif ($media->hasField('field_media_svg_image') && !$media->get('field_media_svg_image')->isEmpty()) {
+        $img_field = $media->get('field_media_svg_image');
+      }
+      if ($img_field && $img_field->entity) {
+        $cover_url = \Drupal::service('file_url_generator')->generateString($img_field->entity->getFileUri());
+      }
+    }
+  }
+
+  $summary = '';
+  if ($group->hasField('field_course_summary') && !$group->get('field_course_summary')->isEmpty()) {
+    $summary = trim((string) $group->get('field_course_summary')->value);
+  }
+
+  $last_updated = _academy_mercury_format_arabic_date((int) $group->getChangedTime());
+
+  // Collect ordered lessons & auto-sum total course duration across all lessons/activities.
+  $lessons = [];
+  $lesson_ids = [];
+  $total_duration_minutes = 0;
+  if ($group->hasField('lessons') && !$group->get('lessons')->isEmpty()) {
+    $num = 1;
+    foreach ($group->get('lessons') as $item) {
+      $lesson = $item->entity;
+      if (!$lesson) {
+        continue;
+      }
+      $lid = (string) $lesson->id();
+      $lesson_ids[] = $lid;
+      $act_count = 0;
+      $lesson_minutes = 0;
+      if ($lesson->hasField('activities') && !$lesson->get('activities')->isEmpty()) {
+        $act_count = $lesson->get('activities')->count();
+        foreach ($lesson->get('activities') as $act_item) {
+          $lesson_minutes += _academy_mercury_activity_minutes($act_item->entity);
+        }
+      }
+      if ($lesson->hasField('field_duration_minutes') && !$lesson->get('field_duration_minutes')->isEmpty()) {
+        $explicit_lesson_min = (int) $lesson->get('field_duration_minutes')->value;
+        if ($explicit_lesson_min > 0) {
+          $lesson_minutes = $explicit_lesson_min;
+        }
+      }
+      $total_duration_minutes += $lesson_minutes;
+
+      $lessons[] = [
+        'id' => $lid,
+        'number' => $num++,
+        'title' => (string) $lesson->label(),
+        'activity_count' => $act_count,
+        'duration_minutes' => $lesson_minutes,
+        'duration_label' => _academy_mercury_format_duration($lesson_minutes),
+        'status' => 'not_started',
+        'status_label' => 'لم يبدأ',
+      ];
+    }
+  }
+
+  $total_lessons = count($lessons);
+  $completed_lessons = 0;
+  $progress_percent = 0;
+  $is_enrolled = FALSE;
+
+  $account = \Drupal::currentUser();
+  if ($account->isAuthenticated() && \Drupal::hasService('lms.training_manager')) {
+    try {
+      $tm = \Drupal::service('lms.training_manager');
+      $course_status = $tm->loadCourseStatus($group, $account);
+      if ($course_status) {
+        $is_enrolled = TRUE;
+        $lesson_statuses = !empty($lesson_ids)
+          ? $tm->loadLessonStatusMultiple((string) $course_status->id(), $lesson_ids)
+          : [];
+        $current_ls = method_exists($course_status, 'getCurrentLessonStatus')
+          ? $course_status->getCurrentLessonStatus()
+          : NULL;
+        $current_lesson_id = ($current_ls && method_exists($current_ls, 'getLessonId'))
+          ? (string) $current_ls->getLessonId()
+          : NULL;
+
+        foreach ($lessons as &$l_item) {
+          $lid = $l_item['id'];
+          $ls = $lesson_statuses[$lid] ?? NULL;
+          if ($ls && method_exists($ls, 'isFinished') && $ls->isFinished()) {
+            $l_item['status'] = 'completed';
+            $l_item['status_label'] = 'مكتمل';
+            $completed_lessons++;
+          }
+          elseif ($ls || ($current_lesson_id !== NULL && $current_lesson_id === $lid)) {
+            $l_item['status'] = 'in_progress';
+            $l_item['status_label'] = 'قيد التقدم';
+          }
+        }
+        unset($l_item);
+
+        if (method_exists($course_status, 'isFinished') && $course_status->isFinished()) {
+          $progress_percent = 100;
+          $completed_lessons = $total_lessons;
+          foreach ($lessons as &$l_item) {
+            $l_item['status'] = 'completed';
+            $l_item['status_label'] = 'مكتمل';
+          }
+          unset($l_item);
+        }
+        elseif ($total_lessons > 0) {
+          $fraction = (float) $completed_lessons;
+          if ($current_ls && method_exists($current_ls, 'getActivityCount') && method_exists($current_ls, 'getCurrentActivityDelta')) {
+            $a_count = (int) $current_ls->getActivityCount();
+            $a_delta = (int) $current_ls->getCurrentActivityDelta();
+            $ls_done = method_exists($current_ls, 'isFinished') && $current_ls->isFinished();
+            if (!$ls_done && $a_count > 0 && $a_delta > 0) {
+              $fraction += min(0.9, $a_delta / $a_count);
+            }
+          }
+          $progress_percent = (int) min(99, round(($fraction / $total_lessons) * 100));
+        }
+      }
+    }
+    catch (\Throwable $e) {
+      // Fall back gracefully to 0% if LMS status lookup throws.
+    }
+  }
+
+  // Patch 4: Instructor notes, learning goals, prerequisites, resources & related forum topics.
+  $instructor_notes = '';
+  if ($group->hasField('field_instructor_notes') && !$group->get('field_instructor_notes')->isEmpty()) {
+    $instructor_notes = trim((string) $group->get('field_instructor_notes')->value);
+  }
+
+  $learning_goals = [];
+  if ($group->hasField('field_learning_goals') && !$group->get('field_learning_goals')->isEmpty()) {
+    foreach ($group->get('field_learning_goals') as $g_item) {
+      $val = trim((string) $g_item->value);
+      if ($val !== '') {
+        $learning_goals[] = $val;
+      }
+    }
+  }
+
+  $prerequisites = [];
+  if ($group->hasField('field_prerequisites') && !$group->get('field_prerequisites')->isEmpty()) {
+    foreach ($group->get('field_prerequisites') as $p_item) {
+      try {
+        $url = $p_item->getUrl()->toString();
+        $title = trim((string) $p_item->title) ?: $url;
+        $type = str_contains($url, '/group/') || str_contains($url, '/courses') ? 'دورة' : (str_contains($url, '/blog') ? 'مقال' : 'رابط');
+        $prerequisites[] = ['title' => $title, 'url' => $url, 'type' => $type];
+      }
+      catch (\Throwable $e) {
+      }
+    }
+  }
+
+  $resources = [];
+  if ($group->hasField('field_course_resources') && !$group->get('field_course_resources')->isEmpty()) {
+    foreach ($group->get('field_course_resources') as $r_item) {
+      try {
+        $url = $r_item->getUrl()->toString();
+        $title = trim((string) $r_item->title) ?: $url;
+        $is_external = str_starts_with($url, 'http://') || str_starts_with($url, 'https://');
+        $resources[] = ['title' => $title, 'url' => $url, 'external' => $is_external];
+      }
+      catch (\Throwable $e) {
+      }
+    }
+  }
+
+  $forum_topics = [];
+  try {
+    $etm = \Drupal::entityTypeManager();
+    if ($etm->hasDefinition('node') && $etm->getStorage('node_type')->load('forum')) {
+      $nids = $etm->getStorage('node')->getQuery()
+        ->accessCheck(TRUE)
+        ->condition('type', 'forum')
+        ->condition('status', 1)
+        ->sort('created', 'DESC')
+        ->range(0, 5)
+        ->execute();
+      if (!empty($nids)) {
+        foreach ($etm->getStorage('node')->loadMultiple($nids) as $topic) {
+          $forum_topics[] = [
+            'title' => (string) $topic->label(),
+            'url' => $topic->toUrl()->toString(),
+            'author' => $topic->getOwner() ? (string) $topic->getOwner()->getDisplayName() : 'عضو',
+            'date' => _academy_mercury_format_arabic_date((int) $topic->getCreatedTime()),
+          ];
+        }
+      }
+    }
+  }
+  catch (\Throwable $e) {
+  }
+
+  // Patch 4.4: Course publish date & instructor profile (avatar, bio, name, url).
+  $created_date = _academy_mercury_format_arabic_date((int) $group->getCreatedTime());
+  $owner = $group->getOwner();
+  $author_name = $owner ? (string) $owner->getDisplayName() : 'فريق الأكاديمية';
+  $author_url = $owner ? '/user/' . $owner->id() : '/user/1';
+  $author_avatar_url = '';
+  $author_bio = '';
+  if ($owner) {
+    if ($owner->hasField('user_picture') && !$owner->get('user_picture')->isEmpty() && $owner->get('user_picture')->entity) {
+      $author_avatar_url = \Drupal::service('file_url_generator')->generateString($owner->get('user_picture')->entity->getFileUri());
+    }
+    if ($owner->hasField('field_user_bio') && !$owner->get('field_user_bio')->isEmpty()) {
+      $author_bio = trim((string) $owner->get('field_user_bio')->value);
+    }
+  }
+
+  return [
+    'course_id' => (int) $group->id(),
+    'track_name' => $track_name,
+    'track_tone' => $track_tone,
+    'cover_url' => $cover_url,
+    'summary' => $summary,
+    'last_updated' => $last_updated,
+    'created_date' => $created_date,
+    'author_name' => $author_name,
+    'author_url' => $author_url,
+    'author_avatar_url' => $author_avatar_url,
+    'author_bio' => $author_bio,
+    'lesson_count' => $total_lessons,
+    'total_duration_minutes' => $total_duration_minutes,
+    'total_duration_label' => _academy_mercury_format_duration($total_duration_minutes),
+    'completed_lessons' => $completed_lessons,
+    'progress_percent' => $progress_percent,
+    'is_enrolled' => $is_enrolled,
+    'instructor_notes' => $instructor_notes,
+    'learning_goals' => $learning_goals,
+    'prerequisites' => $prerequisites,
+    'resources' => $resources,
+    'forum_topics' => $forum_topics,
+    'lessons' => $lessons,
+  ];
+}
+
+/**
  * Implements hook_preprocess_html().
  */
 function academy_mercury_preprocess_html(array &$variables): void {
+  // Patch 4.10: Expose uploaded brand avatar (user #1 user_picture) globally for the navbar logo.
+  $brand_logo_url = '';
+  try {
+    $u1 = \Drupal\user\Entity\User::load(1);
+    if ($u1 && $u1->hasField('user_picture') && !$u1->get('user_picture')->isEmpty() && $u1->get('user_picture')->entity) {
+      $brand_logo_url = \Drupal::service('file_url_generator')->generateString($u1->get('user_picture')->entity->getFileUri());
+    }
+  }
+  catch (\Throwable $e) {
+  }
+  $variables['ac_brand_logo_url'] = $brand_logo_url;
+
+  // Patch 4.3: Ensure native Drupal breadcrumb is always available globally (mobile + desktop) except front page.
+  if (!\Drupal::service('path.matcher')->isFrontPage()) {
+    try {
+      $bc_obj = \Drupal::service('breadcrumb')->build(\Drupal::routeMatch());
+      $links_bc = $bc_obj->getLinks();
+      $renderable = $bc_obj->toRenderable();
+      // Ensure current course title appears as the final non-linked crumb on lms_course pages.
+      if ($group instanceof GroupInterface && $group->bundle() === 'lms_course') {
+        $course_label = (string) $group->label();
+        $has_current = FALSE;
+        foreach ($links_bc as $lnk) {
+          if (trim((string) $lnk->getText()) === trim($course_label)) {
+            $has_current = TRUE;
+            break;
+          }
+        }
+        if (!$has_current && isset($renderable['#links']) && is_array($renderable['#links'])) {
+          $renderable['#links'][] = \Drupal\Core\Link::createFromRoute($course_label, '<none>');
+        }
+      }
+      $variables['ac_breadcrumb'] = $renderable;
+    }
+    catch (\Throwable $e) {
+    }
+  }
+
   $bundle = _academy_mercury_get_lms_bundle();
   if ($bundle) {
     $variables['attributes']['class'][] = 'academy-lms-page';
     $variables['attributes']['class'][] = 'academy-lms-bundle--' . str_replace('_', '-', $bundle);
     $variables['html_attributes']->setAttribute('dir', 'rtl');
   }
+
+  $route_name = (string) \Drupal::routeMatch()->getRouteName();
+  $group = \Drupal::routeMatch()->getParameter('group');
+  if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
+    $variables['attributes']['class'][] = 'academy-sage-canvas';
+    $variables['attributes']['class'][] = 'academy-lms-course-page';
+    $variables['html_attributes']->setAttribute('dir', 'rtl');
+  }
+  elseif (str_starts_with($route_name, 'view.courses.') || $route_name === 'academy_lms_reset.confirm') {
+    $variables['attributes']['class'][] = 'academy-sage-canvas';
+    $variables['attributes']['class'][] = 'academy-lms-catalog-page';
+    $variables['html_attributes']->setAttribute('dir', 'rtl');
+  }
+}
+
+/**
+ * Implements hook_preprocess_group().
+ */
+function academy_mercury_preprocess_group(array &$variables): void {
+  $group = $variables['group'] ?? NULL;
+  if (!$group instanceof GroupInterface || $group->bundle() !== 'lms_course') {
+    return;
+  }
+  $variables['course_meta'] = _academy_mercury_get_course_card_data($group);
+  $variables['#cache']['contexts'][] = 'user';
+  $variables['#cache']['tags'][] = 'lms_course_status_list';
+  $variables['#cache']['tags'][] = 'lms_lesson_list';
+  $variables['#cache']['tags'][] = 'lms_activity_list';
+
+  // Patch 5: Expose structured module accordions globally for all lms_course groups.
+  $p5_group = $variables['group'] ?? ($variables['elements']['#group'] ?? NULL);
+  if (!($p5_group instanceof \Drupal\group\Entity\GroupInterface)) {
+    $route_group = \Drupal::routeMatch()->getParameter('group');
+    if ($route_group instanceof \Drupal\group\Entity\GroupInterface) {
+      $p5_group = $route_group;
+    }
+  }
+  if ($p5_group instanceof \Drupal\group\Entity\GroupInterface && $p5_group->bundle() === 'lms_course') {
+    $variables['ac_modules'] = _academy_mercury_build_course_modules($p5_group);
+    $variables['#cache']['tags'][] = 'lms_lesson_list';
+    $variables['#cache']['tags'][] = 'lms_activity_list';
+    $variables['#cache']['contexts'][] = 'user';
+  }
+}
+
+/**
+ * Implements hook_views_row_lms_course_card_alter().
+ */
+function academy_mercury_views_row_lms_course_card_alter(array &$props, $course_entity): void {
+  if (!$course_entity instanceof GroupInterface) {
+    return;
+  }
+  $meta = _academy_mercury_get_course_card_data($course_entity);
+  $props['track_name'] = $meta['track_name'];
+  $props['track_tone'] = $meta['track_tone'];
+  $props['cover_url'] = $meta['cover_url'];
+  $props['last_updated'] = $meta['last_updated'];
+  $props['progress_percent'] = $meta['progress_percent'];
+  $props['lesson_count'] = $meta['lesson_count'];
+  $props['is_enrolled'] = $meta['is_enrolled'];
+  if (empty($props['description']) && $meta['summary'] !== '') {
+    $props['description'] = $meta['summary'];
+  }
+}
+
+/**
+ * Injects Academy course metadata into Views rows rendering lms:course_card.
+ */
+function academy_mercury_preprocess_views_view_unformatted(array &$variables): void {
+  $view = $variables['view'] ?? NULL;
+  if (!$view || $view->id() !== 'courses') {
+    return;
+  }
+  $variables['#cache']['contexts'][] = 'user';
+  $variables['#cache']['tags'][] = 'lms_course_status_list';
+
+  foreach ($variables['rows'] as $idx => &$row) {
+    $entity = $view->result[$idx]->_entity ?? NULL;
+    if (!$entity instanceof GroupInterface || $entity->bundle() !== 'lms_course') {
+      continue;
+    }
+    if (isset($row['content']) && is_array($row['content'])) {
+      $meta = _academy_mercury_get_course_card_data($entity);
+      $target =& $row['content'];
+      if (isset($target['#component']) && $target['#component'] === 'lms:course_card') {
+        $target['#props'] = array_merge($target['#props'] ?? [], [
+          'track_name' => $meta['track_name'],
+          'track_tone' => $meta['track_tone'],
+          'cover_url' => $meta['cover_url'],
+          'last_updated' => $meta['last_updated'],
+          'progress_percent' => $meta['progress_percent'],
+          'lesson_count' => $meta['lesson_count'],
+          'is_enrolled' => $meta['is_enrolled'],
+        ]);
+        if (empty($target['#props']['description']) && $meta['summary'] !== '') {
+          $target['#props']['description'] = $meta['summary'];
+        }
+      }
+    }
+  }
+  unset($row);
 }
 
 /**
@@ -51,6 +514,12 @@ function academy_mercury_theme_suggestions_page_alter(array &$suggestions, array
  * Implements hook_preprocess_page().
  */
 function academy_mercury_preprocess_page(array &$variables): void {
+  $route_name = (string) \Drupal::routeMatch()->getRouteName();
+  $group = \Drupal::routeMatch()->getParameter('group');
+  if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
+    $variables['title'] = [];
+  }
+
   $bundle = _academy_mercury_get_lms_bundle();
   if (!$bundle) {
     return;
@@ -120,4 +589,204 @@ function academy_mercury_preprocess_page(array &$variables): void {
       'adminUrl' => '/admin/content',
     ],
   ];
+
+  // Expose uploaded brand avatar globally as navbar brand logo in page.html.twig.
+  $ac_logo_url = '';
+  try {
+    $u1 = \Drupal\user\Entity\User::load(1);
+    if (!$u1 || !$u1->hasField('user_picture') || $u1->get('user_picture')->isEmpty()) {
+      $uids = \Drupal::entityTypeManager()->getStorage('user')->getQuery()
+        ->accessCheck(FALSE)
+        ->exists('user_picture')
+        ->sort('uid', 'ASC')
+        ->range(0, 1)
+        ->execute();
+      if (!empty($uids)) {
+        $u1 = \Drupal\user\Entity\User::load(reset($uids));
+      }
+    }
+    if ($u1 && $u1->hasField('user_picture') && !$u1->get('user_picture')->isEmpty() && $u1->get('user_picture')->entity) {
+      $ac_logo_url = \Drupal::service('file_url_generator')->generateString($u1->get('user_picture')->entity->getFileUri());
+    }
+  }
+  catch (\Throwable $e) {}
+  $variables['ac_brand_logo_url'] = $ac_logo_url;
 }
+
+// === PATCH 5: MODULE ACCORDION DATA ===
+/**
+ * Builds structured module accordions (lms_lesson + child lms_activity items)
+ * with live Drupal LMS completion state for any lms_course group.
+ */
+function _academy_mercury_build_course_modules(\Drupal\group\Entity\GroupInterface $group): array {
+  $modules = [];
+  if (!$group->hasField('lessons') || $group->get('lessons')->isEmpty()) {
+    return $modules;
+  }
+
+  $account = \Drupal::currentUser();
+  $lesson_finished_map = [];
+  $answered_activity_map = [];
+
+  if ($account->isAuthenticated()) {
+    try {
+      $etm = \Drupal::entityTypeManager();
+      if ($etm->hasDefinition('lms_course_status') && $etm->hasDefinition('lms_lesson_status')) {
+        $cs_ids = $etm->getStorage('lms_course_status')->getQuery()
+          ->accessCheck(FALSE)
+          ->condition('gid', $group->id())
+          ->condition('uid', $account->id())
+          ->sort('id', 'DESC')
+          ->range(0, 1)
+          ->execute();
+
+        if (!empty($cs_ids)) {
+          $cs_id = reset($cs_ids);
+          $ls_storage = $etm->getStorage('lms_lesson_status');
+          $ls_ids = $ls_storage->getQuery()
+            ->accessCheck(FALSE)
+            ->condition('course_status', $cs_id)
+            ->execute();
+
+          if (!empty($ls_ids)) {
+            $ls_entities = $ls_storage->loadMultiple($ls_ids);
+            $ls_to_lesson = [];
+            foreach ($ls_entities as $ls) {
+              $lid = $ls->hasField('lesson') ? (string) $ls->get('lesson')->target_id : '';
+              if ($lid === '') {
+                continue;
+              }
+              $ls_to_lesson[(string) $ls->id()] = $lid;
+              $is_finished = FALSE;
+              if (method_exists($ls, 'isFinished')) {
+                $is_finished = (bool) $ls->isFinished();
+              }
+              elseif ($ls->hasField('finished') && !$ls->get('finished')->isEmpty()) {
+                $is_finished = ((int) $ls->get('finished')->value) > 0;
+              }
+              if ($is_finished) {
+                $lesson_finished_map[$lid] = TRUE;
+              }
+            }
+
+            if ($etm->hasDefinition('lms_answer') && !empty($ls_to_lesson)) {
+              $ans_storage = $etm->getStorage('lms_answer');
+              $ans_ids = $ans_storage->getQuery()
+                ->accessCheck(FALSE)
+                ->condition('lesson_status', array_keys($ls_to_lesson), 'IN')
+                ->execute();
+              if (!empty($ans_ids)) {
+                foreach ($ans_storage->loadMultiple($ans_ids) as $ans) {
+                  $aid = $ans->hasField('activity') ? (string) $ans->get('activity')->target_id : '';
+                  $ls_ref = $ans->hasField('lesson_status') ? (string) $ans->get('lesson_status')->target_id : '';
+                  if ($aid !== '' && isset($ls_to_lesson[$ls_ref])) {
+                    $answered_activity_map[$ls_to_lesson[$ls_ref] . ':' . $aid] = TRUE;
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    catch (\Throwable $e) {
+      // Fail gracefully without interrupting course rendering.
+    }
+  }
+
+  $format_labels = [
+    'video' => 'فيديو',
+    'reading' => 'قراءة',
+    'quiz' => 'اختبار',
+    'assignment' => 'تطبيق عملي',
+  ];
+
+  $default_module_desc = 'هذا النص هو مثال لوصف الوحدة التدريبية يمكن استبداله لاحقاً بشرح مختصر لما سيتعلمه المتدرب من دروس وتطبيقات عملية واختبارات داخل هذه الوحدة.';
+
+  $lessons = $group->get('lessons')->referencedEntities();
+  foreach (array_values($lessons) as $lesson_delta => $lesson) {
+    $lid = (string) $lesson->id();
+    $desc_clean = '';
+    if ($lesson->hasField('description') && !$lesson->get('description')->isEmpty()) {
+      $raw = (string) $lesson->get('description')->value;
+      $desc_clean = trim(preg_replace('/\s+/u', ' ', html_entity_decode(strip_tags($raw), ENT_QUOTES | ENT_HTML5, 'UTF-8')));
+    }
+    if ($desc_clean === '') {
+      $desc_clean = $default_module_desc;
+    }
+
+    $activities_data = [];
+    if ($lesson->hasField('activities') && !$lesson->get('activities')->isEmpty()) {
+      $activities = $lesson->get('activities')->referencedEntities();
+      foreach (array_values($activities) as $activity_delta => $activity) {
+        $aid = (string) $activity->id();
+        $bundle = $activity->bundle();
+
+        if ($bundle === 'sw_l_khtyr_mn_mtaadd' || preg_match('/quiz|choice|question|khtyr|sw_l/i', $bundle)) {
+          $format = 'quiz';
+        }
+        elseif ($activity->hasField('field_activity_format') && !$activity->get('field_activity_format')->isEmpty()) {
+          $format = (string) $activity->get('field_activity_format')->value;
+        }
+        else {
+          $format = 'reading';
+        }
+
+        $mins = 0;
+        if ($activity->hasField('field_duration_minutes') && !$activity->get('field_duration_minutes')->isEmpty()) {
+          $mins = (int) $activity->get('field_duration_minutes')->value;
+        }
+        if ($mins <= 0) {
+          if ($format === 'quiz') {
+            $mins = 2;
+          }
+          elseif ($activity->hasField('field_mhtw_lshrh') && !$activity->get('field_mhtw_lshrh')->isEmpty()) {
+            $plain = trim(strip_tags((string) $activity->get('field_mhtw_lshrh')->value));
+            $words = $plain === '' ? 0 : count(preg_split('/\s+/u', $plain, -1, PREG_SPLIT_NO_EMPTY));
+            $mins = max(1, (int) ceil($words / 180));
+          }
+          else {
+            $mins = 2;
+          }
+        }
+
+        $url = '';
+        if ($account->isAuthenticated()) {
+          try {
+            $url = \Drupal\Core\Url::fromRoute('lms.group.answer_form', [
+              'group' => $group->id(),
+              'lesson_delta' => $lesson_delta,
+              'activity_delta' => $activity_delta,
+            ])->toString();
+          }
+          catch (\Throwable $e) {
+            $url = '';
+          }
+        }
+
+        $activities_data[] = [
+          'id' => $aid,
+          'title' => trim((string) $activity->label()),
+          'format' => $format,
+          'format_label' => $format_labels[$format] ?? 'درس',
+          'duration_minutes' => $mins,
+          'duration_label' => ($mins >= 3 && $mins <= 10) ? ($mins . ' دقائق') : ($mins . ' دقيقة'),
+          'is_completed' => !empty($answered_activity_map[$lid . ':' . $aid]) || !empty($lesson_finished_map[$lid]),
+          'url' => $url,
+        ];
+      }
+    }
+
+    $modules[] = [
+      'id' => $lid,
+      'delta' => $lesson_delta,
+      'title' => trim((string) $lesson->label()),
+      'description' => $desc_clean,
+      'is_completed' => !empty($lesson_finished_map[$lid]),
+      'activities' => $activities_data,
+    ];
+  }
+
+  return $modules;
+}
+// === END PATCH 5: MODULE ACCORDION DATA ===

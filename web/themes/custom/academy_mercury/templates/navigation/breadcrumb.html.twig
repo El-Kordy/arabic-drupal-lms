@@ -1,0 +1,57 @@
+{#
+/**
+ * @file
+ * Academy Mercury global RTL breadcrumb (Patch 3 — Home icon only + Courses link on course pages).
+ */
+#}
+{% if breadcrumb %}
+  {% set current_path = path('<current>') %}
+  {% set is_course_page = current_path starts with '/group/' %}
+  {% set has_courses_link = false %}
+  {% for item in breadcrumb %}
+    {% if item.url == '/courses' %}
+      {% set has_courses_link = true %}
+    {% endif %}
+  {% endfor %}
+
+  <nav role="navigation" aria-labelledby="system-breadcrumb" class="ac-breadcrumb" dir="rtl">
+    <h2 id="system-breadcrumb" class="visually-hidden">{{ 'Breadcrumb'|t }}</h2>
+    <ol class="ac-breadcrumb__list">
+      {% for item in breadcrumb %}
+        <li class="ac-breadcrumb__item{{ loop.first ? ' ac-breadcrumb__item--home' : '' }}">
+          {% if loop.first %}
+            <a href="{{ item.url|default('/') }}" class="ac-breadcrumb__link ac-breadcrumb__link--home" aria-label="الرئيسية" title="الرئيسية">
+              <svg class="ac-breadcrumb__home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 10.5L12 3l9 7.5"></path>
+                <path d="M5 9.5V20h14V9.5"></path>
+              </svg>
+            </a>
+          {% elseif item.url and not loop.last %}
+            <a href="{{ item.url }}" class="ac-breadcrumb__link">
+              <span>{{ item.text }}</span>
+            </a>
+          {% else %}
+            <span class="ac-breadcrumb__current">{{ item.text }}</span>
+          {% endif %}
+
+          {% if not loop.last %}
+            <svg class="ac-breadcrumb__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          {% endif %}
+        </li>
+
+        {% if loop.first and is_course_page and not has_courses_link %}
+          <li class="ac-breadcrumb__item">
+            <a href="/courses" class="ac-breadcrumb__link">
+              <span>كورسات</span>
+            </a>
+            <svg class="ac-breadcrumb__sep" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </nav>
+{% endif %}

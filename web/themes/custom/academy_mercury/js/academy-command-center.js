@@ -67,3 +67,831 @@
     }
   };
 })(Drupal, once);
+
+/* === ACADEMY-GLOBAL-SHELL-JS-START === */
+(function (Drupal) {
+  Drupal.behaviors.academyGlobalShell = {
+    attach: function (context) {
+      var toggles = context.querySelectorAll("[data-ac-nav-toggle]");
+      toggles.forEach(function (input) {
+        if (input.dataset.acBound) return;
+        input.dataset.acBound = "1";
+        var drawer = document.getElementById(input.getAttribute("aria-controls"));
+        var backdrop = document.querySelector("[data-ac-drawer-backdrop]");
+        if (!drawer) return;
+
+        function setOpen(open) {
+          input.checked = open;
+          input.setAttribute("aria-expanded", open ? "true" : "false");
+          drawer.classList.toggle("is-open", open);
+          drawer.setAttribute("aria-hidden", open ? "false" : "true");
+          if (backdrop) backdrop.classList.toggle("is-open", open);
+          document.body.classList.toggle("ac-nav-open", open);
+        }
+
+        input.addEventListener("change", function () {
+          setOpen(input.checked);
+        });
+
+        if (backdrop) {
+          backdrop.addEventListener("click", function () {
+            setOpen(false);
+          });
+        }
+
+        document.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" && input.checked) {
+            setOpen(false);
+            input.focus();
+          }
+          if (e.key === "/" && document.activeElement && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+            var searchInput = document.querySelector(".ac-topnav__search-input");
+            if (searchInput) {
+              e.preventDefault();
+              searchInput.focus();
+            }
+          }
+        });
+
+        window.addEventListener("resize", function () {
+          if (window.innerWidth >= 1024 && input.checked) {
+            setOpen(false);
+          }
+        });
+      });
+
+      var forms = context.querySelectorAll("[data-ac-newsletter-form]");
+      forms.forEach(function (form) {
+        if (form.dataset.acBound) return;
+        form.dataset.acBound = "1";
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var input = form.querySelector('input[type="email"]');
+          var msg = form.querySelector("[data-ac-newsletter-msg]");
+          if (!input || !msg) return;
+          if (!input.value.trim() || !input.checkValidity()) {
+            msg.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+            msg.hidden = false;
+            return;
+          }
+          msg.textContent = "تم تسجيل بريدك بنجاح في النشرة الأسبوعية!";
+          msg.hidden = false;
+          input.value = "";
+        });
+      });
+    }
+  };
+})(Drupal);
+/* === ACADEMY-GLOBAL-SHELL-JS-END === */
+
+/* === PATCH 2: NAV DRAWER + ARABIC COMMAND PALETTE SEARCH + NEWSLETTER === */
+(function () {
+  if (window.__acPatch21Init) return;
+  window.__acPatch21Init = true;
+
+  function initPatch21() {
+    var body = document.body;
+
+    // 1. Full-Screen Slide-From-Right Mobile Drawer
+    var toggle = document.getElementById("ac-nav-toggle");
+    var drawer = document.getElementById("ac-mobile-drawer");
+
+    function setDrawerOpen(isOpen) {
+      if (!toggle || !drawer) return;
+      toggle.checked = isOpen;
+      toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      drawer.classList.toggle("is-open", isOpen);
+      drawer.setAttribute("aria-hidden", isOpen ? "false" : "true");
+      syncScrollLock();
+    }
+
+    function syncScrollLock() {
+      var drawerOpen = drawer && drawer.classList.contains("is-open");
+      var cmdkOpen = backdrop && !backdrop.hidden;
+      body.classList.toggle("ac-scroll-locked", !!(drawerOpen || cmdkOpen));
+    }
+
+    if (toggle && drawer) {
+      toggle.addEventListener("change", function () {
+        setDrawerOpen(toggle.checked);
+      });
+
+      drawer.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          setDrawerOpen(false);
+        });
+      });
+
+      window.addEventListener("resize", function () {
+        if (window.innerWidth >= 1024 && toggle.checked) {
+          setDrawerOpen(false);
+        }
+      });
+    }
+
+    // 2. Arabic RTL Command Palette Search (Docus / Nuxt UI Style)
+    var trigger = document.getElementById("ac-search-trigger");
+    var backdrop = document.getElementById("ac-cmdk-backdrop");
+    var input = document.getElementById("ac-cmdk-input");
+    var closeBtn = document.getElementById("ac-cmdk-close");
+    var listEl = document.getElementById("ac-cmdk-list");
+    var countEl = document.getElementById("ac-cmdk-count");
+
+    var ICONS = {
+      link: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
+      book: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>',
+      terminal: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" x2="20" y1="19" y2="19"/></svg>',
+      compass: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>',
+      message: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+      search: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>'
+    };
+
+    var CATALOG = [
+      {
+        group: "الروابط السريعة",
+        items: [
+          { label: "الرئيسية", meta: "الصفحة الرئيسية", url: "/", icon: "link", keywords: "home البداية الرئيسية" },
+          { label: "الدورات التدريبية", meta: "الكتالوج", url: "/courses", icon: "book", keywords: "courses دورات كورسات تعلم" },
+          { label: "المسارات التعليمية", meta: "خطط منظمة", url: "/courses#tracks", icon: "compass", keywords: "tracks مسارات خريطة تعلم" },
+          { label: "منتدى النقاشات", meta: "الأسئلة والأجوبة", url: "/forum", icon: "message", keywords: "forum منتدى اسئلة مجتمع" },
+          { label: "المدونة التقنية", meta: "مقالات وشروحات", url: "/blog", icon: "book", keywords: "blog مدونة مقالات" }
+        ]
+      },
+      {
+        group: "الدورات والمسارات",
+        items: [
+          { label: "أساسيات لينكس Linux للمبتدئين: مدخلك إلى عالم التقنية", meta: "مبتدئ · لينكس", url: "/group/1", icon: "terminal", keywords: "linux bash لينكس سطر الاوامر مبتدئ" },
+          { label: "البرمجة وبايثون العملية", meta: "مسار تقني", url: "/courses", icon: "terminal", keywords: "python بايثون برمجة" },
+          { label: "تطوير الويب ودروبال 11", meta: "مسار تقني", url: "/courses", icon: "book", keywords: "drupal web دروبال تطوير ويب" },
+          { label: "الحاويات وإدارة Docker", meta: "مسار تقني", url: "/courses", icon: "terminal", keywords: "docker containers دوكر حاويات" }
+        ]
+      }
+    ];
+
+    function normalizeArabic(str) {
+      return (str || "")
+        .toLowerCase()
+        .replace(/[ً-ٰٟ]/g, "")
+        .replace(/[أإآ]/g, "ا")
+        .replace(/ى/g, "ي")
+        .replace(/ة/g, "ه")
+        .trim();
+    }
+
+    var flatItems = [];
+    var activeIndex = 0;
+
+    function renderResults(rawQuery) {
+      if (!listEl) return;
+      var q = normalizeArabic(rawQuery);
+      var html = "";
+      flatItems = [];
+
+      CATALOG.forEach(function (section) {
+        var matched = section.items.filter(function (item) {
+          if (!q) return true;
+          var haystack = normalizeArabic(item.label + " " + item.meta + " " + item.keywords);
+          return haystack.indexOf(q) !== -1;
+        });
+
+        if (matched.length > 0) {
+          html += '<div class="ac-cmdk__group">';
+          html += '<div class="ac-cmdk__group-title">' + section.group + "</div>";
+          matched.forEach(function (item) {
+            var idx = flatItems.length;
+            flatItems.push(item);
+            html +=
+              '<a href="' + item.url + '" class="ac-cmdk__item' + (idx === 0 ? " is-active" : "") + '" data-cmdk-idx="' + idx + '" role="option">' +
+              '<span class="ac-cmdk__item-main">' + (ICONS[item.icon] || ICONS.link) + '<span class="ac-cmdk__item-label">' + item.label + "</span></span>" +
+              '<span class="ac-cmdk__item-meta">' + item.meta + "</span>" +
+              "</a>";
+          });
+          html += "</div>";
+        }
+      });
+
+      if (rawQuery && rawQuery.trim().length > 0) {
+        var trimmed = rawQuery.trim();
+        var searchUrl = "/courses?search=" + encodeURIComponent(trimmed);
+        var idx = flatItems.length;
+        flatItems.push({ label: trimmed, url: searchUrl });
+        html += '<div class="ac-cmdk__group">';
+        html += '<div class="ac-cmdk__group-title">بحث الموقع</div>';
+        html +=
+          '<a href="' + searchUrl + '" class="ac-cmdk__item' + (idx === 0 ? " is-active" : "") + '" data-cmdk-idx="' + idx + '" role="option">' +
+          '<span class="ac-cmdk__item-main">' + ICONS.search + '<span class="ac-cmdk__item-label">ابحث في جميع الدورات عن «' + trimmed.replace(/[<>&"]/g, "") + "»</span></span>" +
+          '<span class="ac-cmdk__item-meta">Enter</span>' +
+          "</a>";
+        html += "</div>";
+      }
+
+      if (!html) {
+        html = '<div class="ac-cmdk__empty">لا توجد نتائج مطابقة لعبارة البحث.</div>';
+      }
+
+      listEl.innerHTML = html;
+      activeIndex = 0;
+
+      if (countEl) {
+        countEl.textContent = flatItems.length + " نتيجة";
+      }
+
+      listEl.querySelectorAll(".ac-cmdk__item").forEach(function (el) {
+        el.addEventListener("mouseenter", function () {
+          setActiveIndex(parseInt(el.getAttribute("data-cmdk-idx"), 10) || 0, false);
+        });
+      });
+    }
+
+    function setActiveIndex(nextIdx, scrollIntoView) {
+      if (!listEl || flatItems.length === 0) return;
+      activeIndex = (nextIdx + flatItems.length) % flatItems.length;
+      var nodes = listEl.querySelectorAll(".ac-cmdk__item");
+      nodes.forEach(function (node, i) {
+        var active = i === activeIndex;
+        node.classList.toggle("is-active", active);
+        if (active && scrollIntoView) {
+          node.scrollIntoView({ block: "nearest" });
+        }
+      });
+    }
+
+    function openCmdk() {
+      if (!backdrop || !input) return;
+      setDrawerOpen(false);
+      backdrop.hidden = false;
+      syncScrollLock();
+      renderResults(input.value);
+      setTimeout(function () {
+        input.focus();
+        input.select();
+      }, 20);
+    }
+
+    function closeCmdk() {
+      if (!backdrop) return;
+      backdrop.hidden = true;
+      syncScrollLock();
+    }
+
+    if (trigger && backdrop && input) {
+      trigger.addEventListener("click", openCmdk);
+
+      if (closeBtn) {
+        closeBtn.addEventListener("click", closeCmdk);
+      }
+
+      backdrop.addEventListener("click", function (e) {
+        if (e.target === backdrop) {
+          closeCmdk();
+        }
+      });
+
+      input.addEventListener("input", function () {
+        renderResults(input.value);
+      });
+
+      input.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          setActiveIndex(activeIndex + 1, true);
+        } else if (e.key === "ArrowUp") {
+          e.preventDefault();
+          setActiveIndex(activeIndex - 1, true);
+        } else if (e.key === "Enter") {
+          e.preventDefault();
+          var target = flatItems[activeIndex];
+          if (target && target.url) {
+            window.location.href = target.url;
+          }
+        }
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if ((e.ctrlKey || e.metaKey) && e.code === "KeyK") {
+          e.preventDefault();
+          if (backdrop.hidden) {
+            openCmdk();
+          } else {
+            closeCmdk();
+          }
+        } else if (e.key === "Escape") {
+          if (!backdrop.hidden) {
+            closeCmdk();
+          } else if (toggle && toggle.checked) {
+            setDrawerOpen(false);
+          }
+        }
+      });
+    }
+
+    // 3. Footer Newsletter Form
+    var form = document.getElementById("ac-footer-newsletter");
+    var msg = document.getElementById("ac-newsletter-msg");
+    if (form && msg) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var emailInput = form.querySelector('input[type="email"]');
+        if (!emailInput || !emailInput.value.trim() || emailInput.value.indexOf("@") === -1) {
+          msg.style.color = "#f87171";
+          msg.textContent = "يرجى إدخال بريد إلكتروني صحيح.";
+          return;
+        }
+        msg.style.color = "#4ade80";
+        msg.textContent = "تم تسجيل بريدك بنجاح في النشرة التقنية الأسبوعية.";
+        emailInput.value = "";
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPatch21);
+  } else {
+    initPatch21();
+  }
+})();
+/* === END PATCH 2 === */
+
+/* === PATCH 4: HERO TABS + MONOCHROME SHARE/BOOKMARK/FAVORITE/FEEDBACK === */
+(function () {
+  if (window.__acPatch4Init) return;
+  window.__acPatch4Init = true;
+
+  function initPatch4() {
+    document.querySelectorAll(".ac-course-hero").forEach(function (root) {
+      var courseId = root.getAttribute("data-course-id") || "0";
+      var courseTitle = root.getAttribute("data-course-title") || document.title;
+      var pageUrl = window.location.href;
+      var toastEl = root.querySelector(".ac-course-action-toast");
+      var toastTimer = null;
+
+      function showToast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        toastEl.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toastEl.hidden = true;
+        }, 2800);
+      }
+
+      // 1. RTL Tab Switcher
+      var tabs = root.querySelectorAll("[data-ac-tab]");
+      var panels = root.querySelectorAll("[data-ac-panel]");
+      tabs.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var target = btn.getAttribute("data-ac-tab");
+          tabs.forEach(function (t) {
+            var active = t === btn;
+            t.classList.toggle("is-active", active);
+            t.setAttribute("aria-selected", active ? "true" : "false");
+          });
+          panels.forEach(function (p) {
+            var match = p.getAttribute("data-ac-panel") === target;
+            p.classList.toggle("is-active", match);
+            p.hidden = !match;
+          });
+        });
+      });
+
+      // 2. Share Popover + Social URLs + Copy Link
+      var shareBtn = root.querySelector('[data-ac-action="share"]');
+      var sharePopover = root.querySelector(".ac-share-popover");
+      if (shareBtn && sharePopover) {
+        var encUrl = encodeURIComponent(pageUrl);
+        var encTitle = encodeURIComponent(courseTitle);
+        var shareMap = {
+          facebook: "https://www.facebook.com/sharer/sharer.php?u=" + encUrl,
+          x: "https://twitter.com/intent/tweet?url=" + encUrl + "&text=" + encTitle,
+          reddit: "https://www.reddit.com/submit?url=" + encUrl + "&title=" + encTitle,
+          linkedin: "https://www.linkedin.com/sharing/share-offsite/?url=" + encUrl,
+          whatsapp: "https://wa.me/?text=" + encTitle + "%20" + encUrl
+        };
+
+        sharePopover.querySelectorAll("[data-share-net]").forEach(function (el) {
+          var net = el.getAttribute("data-share-net");
+          if (net === "copy") {
+            el.addEventListener("click", function () {
+              var label = el.querySelector("[data-copy-label]");
+              if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(pageUrl);
+              }
+              if (label) label.textContent = "تم النسخ ✓";
+              showToast("تم نسخ رابط الكورس إلى الحافظة.");
+              setTimeout(function () {
+                if (label) label.textContent = "نسخ الرابط";
+                sharePopover.classList.remove("is-open");
+                sharePopover.setAttribute("aria-hidden", "true");
+                shareBtn.setAttribute("aria-expanded", "false");
+              }, 1100);
+            });
+          } else if (shareMap[net]) {
+            el.setAttribute("href", shareMap[net]);
+          }
+        });
+
+        shareBtn.addEventListener("click", function (e) {
+          e.stopPropagation();
+          var opening = !sharePopover.classList.contains("is-open");
+          sharePopover.classList.toggle("is-open", opening);
+          sharePopover.setAttribute("aria-hidden", opening ? "false" : "true");
+          shareBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+        });
+
+        document.addEventListener("click", function (e) {
+          if (sharePopover.classList.contains("is-open") && !sharePopover.contains(e.target) && e.target !== shareBtn) {
+            sharePopover.classList.remove("is-open");
+            sharePopover.setAttribute("aria-hidden", "true");
+            shareBtn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+
+      // 3. Read Later & Favorites (persisted per courseId)
+      function wireToggle(actionName, storagePrefix, onMsg, offMsg) {
+        var btn = root.querySelector('[data-ac-action="' + actionName + '"]');
+        if (!btn) return;
+        var key = storagePrefix + ":" + courseId;
+        var saved = false;
+        try {
+          saved = localStorage.getItem(key) === "1";
+        } catch (e) {}
+
+        function sync() {
+          btn.classList.toggle("is-active", saved);
+          btn.setAttribute("aria-pressed", saved ? "true" : "false");
+        }
+        sync();
+
+        btn.addEventListener("click", function () {
+          saved = !saved;
+          try {
+            localStorage.setItem(key, saved ? "1" : "0");
+          } catch (e) {}
+          sync();
+          showToast(saved ? onMsg : offMsg);
+        });
+      }
+
+      wireToggle("bookmark", "ac_read_later", "تم حفظ الكورس في قائمة القراءة لاحقاً.", "تمت إزالة الكورس من قائمة القراءة لاحقاً.");
+      wireToggle("favorite", "ac_favorite", "تمت إضافة الكورس إلى المفضلة.", "تمت إزالة الكورس من المفضلة.");
+
+      // 4. Feedback / Report Issue Inline Drawer
+      var fbBtn = root.querySelector('[data-ac-action="feedback"]');
+      var fbBox = root.querySelector(".ac-course-feedback-box");
+      var fbClose = root.querySelector(".ac-course-feedback-box__close");
+      if (fbBtn && fbBox) {
+        fbBtn.addEventListener("click", function () {
+          var opening = fbBox.hidden;
+          fbBox.hidden = !opening;
+          fbBtn.setAttribute("aria-expanded", opening ? "true" : "false");
+          if (opening) {
+            var ta = fbBox.querySelector("textarea");
+            if (ta) ta.focus();
+          }
+        });
+        if (fbClose) {
+          fbClose.addEventListener("click", function () {
+            fbBox.hidden = true;
+            fbBtn.setAttribute("aria-expanded", "false");
+          });
+        }
+        fbBox.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var ta = fbBox.querySelector("textarea");
+          if (!ta || !ta.value.trim()) return;
+          ta.value = "";
+          fbBox.querySelectorAll("input").forEach(function (inp) { inp.value = ""; });
+          fbBox.hidden = true;
+          fbBtn.setAttribute("aria-expanded", "false");
+          showToast("شكراً لك! تم استلام ملاحظتك بنجاح وسنراجعها قريباً.");
+        });
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPatch4);
+  } else {
+    initPatch4();
+  }
+})();
+/* === END PATCH 4 === */
+
+/* === PATCH 4.6: FULL-SCREEN LEFT-TO-RIGHT AI CHAT DRAWER + THEME TOGGLE === */
+(function () {
+  if (window.__acPatch46Init) return;
+  window.__acPatch46Init = true;
+
+  function initPatch46() {
+    // 1. Full-Screen AI Chat Drawer (slides Left -> Right covering the whole page)
+    var aiTrigger = document.getElementById("ac-ai-trigger");
+    var aiDrawer = document.getElementById("ac-ai-drawer");
+    var aiClose = document.getElementById("ac-ai-close");
+    var aiForm = document.getElementById("ac-ai-form");
+    var aiInput = document.getElementById("ac-ai-input");
+    var aiMessages = document.getElementById("ac-ai-messages");
+
+    function setAiOpen(open) {
+      if (!aiDrawer) return;
+      // Close mobile nav drawer if open
+      var navToggle = document.getElementById("ac-nav-toggle");
+      var navDrawer = document.getElementById("ac-mobile-drawer");
+      if (open && navToggle && navDrawer) {
+        navToggle.checked = false;
+        navDrawer.classList.remove("is-open");
+        navDrawer.setAttribute("aria-hidden", "true");
+      }
+      aiDrawer.classList.toggle("is-open", open);
+      aiDrawer.setAttribute("aria-hidden", open ? "false" : "true");
+      document.body.classList.toggle("ac-scroll-locked", open);
+      if (open && aiInput) {
+        setTimeout(function () { aiInput.focus(); }, 220);
+      }
+    }
+
+    function appendAiBubble(role, text) {
+      if (!aiMessages) return;
+      var div = document.createElement("div");
+      div.className = "ac-ai-msg ac-ai-msg--" + role;
+      div.textContent = text;
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function sendAiPrompt(promptText) {
+      var q = (promptText || "").trim();
+      if (!q) return;
+      appendAiBubble("user", q);
+      if (aiInput) aiInput.value = "";
+      setTimeout(function () {
+        var courseTitle = document.querySelector(".ac-course-hero__title");
+        var ctx = courseTitle ? " في كورس «" + courseTitle.textContent.trim() + "»" : "";
+        appendAiBubble("assistant", "تم استلام سؤالك" + ctx + ": «" + q + "». واجهة المحادثة جاهزة الآن وسيتم ربطها مباشرة بمحرك الذكاء الاصطناعي في الخطوة القادمة.");
+      }, 320);
+    }
+
+    if (aiTrigger && aiDrawer) {
+      aiTrigger.addEventListener("click", function () {
+        setAiOpen(true);
+      });
+    }
+    if (aiClose) {
+      aiClose.addEventListener("click", function () {
+        setAiOpen(false);
+      });
+    }
+    if (aiForm && aiInput) {
+      aiForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        sendAiPrompt(aiInput.value);
+      });
+    }
+    if (aiDrawer) {
+      aiDrawer.querySelectorAll("[data-ai-prompt]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          sendAiPrompt(chip.getAttribute("data-ai-prompt"));
+        });
+      });
+    }
+
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && aiDrawer && aiDrawer.classList.contains("is-open")) {
+        setAiOpen(false);
+      }
+    });
+
+    // 2. Light / Dark Mode Toggle Hook (persisted, visual icon switch ready for dark palette later)
+    var themeBtn = document.getElementById("ac-theme-toggle");
+    if (themeBtn) {
+      var sunIcon = themeBtn.querySelector(".ac-icon-sun");
+      var moonIcon = themeBtn.querySelector(".ac-icon-moon");
+      var isDark = false;
+      try { isDark = localStorage.getItem("ac_theme_mode") === "dark"; } catch (e) {}
+
+      function syncThemeBtn() {
+        document.documentElement.setAttribute("data-ac-theme", isDark ? "dark" : "light");
+        themeBtn.setAttribute("aria-pressed", isDark ? "true" : "false");
+        if (sunIcon) sunIcon.hidden = isDark;
+        if (moonIcon) moonIcon.hidden = !isDark;
+      }
+      syncThemeBtn();
+
+      themeBtn.addEventListener("click", function () {
+        isDark = !isDark;
+        try { localStorage.setItem("ac_theme_mode", isDark ? "dark" : "light"); } catch (e) {}
+        syncThemeBtn();
+      });
+    }
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initPatch46);
+  } else {
+    initPatch46();
+  }
+})();
+/* === END PATCH 4.6 === */
+
+/* === PATCH 4.8: Q&A MARKDOWN TOOLBAR HELPER === */
+(function () {
+  if (window.__acPatch48Init) return;
+  window.__acPatch48Init = true;
+
+  function initQaToolbar() {
+    document.querySelectorAll(".ac-qa-editor").forEach(function (editor) {
+      var ta = editor.querySelector("textarea");
+      if (!ta) return;
+
+      editor.querySelectorAll("[data-md-tool]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var tool = btn.getAttribute("data-md-tool");
+          var start = ta.selectionStart || 0;
+          var end = ta.selectionEnd || 0;
+          var val = ta.value;
+          var sel = val.slice(start, end);
+          var insert = "";
+          var cursorOffset = 0;
+
+          if (tool === "heading") {
+            insert = (start > 0 && val[start - 1] !== "\n" ? "\n" : "") + "### " + (sel || "عنوان فرعي");
+            cursorOffset = insert.length;
+          } else if (tool === "bold") {
+            insert = "**" + (sel || "نص مهم") + "**";
+            cursorOffset = sel ? insert.length : insert.length - 2;
+          } else if (tool === "inline-code") {
+            insert = "`" + (sel || "ls -la") + "`";
+            cursorOffset = sel ? insert.length : insert.length - 1;
+          } else if (tool === "code-block") {
+            var prefix = start > 0 && val[start - 1] !== "\n" ? "\n" : "";
+            insert = prefix + "```bash\n" + (sel || "# الصق الأمر أو المخرجات هنا") + "\n```\n";
+            cursorOffset = insert.length - 5;
+          } else if (tool === "link") {
+            insert = "[" + (sel || "عنوان الرابط") + "](https://)";
+            cursorOffset = insert.length - 1;
+          }
+
+          ta.value = val.slice(0, start) + insert + val.slice(end);
+          ta.focus();
+          var pos = start + cursorOffset;
+          ta.setSelectionRange(pos, pos);
+        });
+      });
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initQaToolbar);
+  } else {
+    initQaToolbar();
+  }
+})();
+/* === END PATCH 4.8 === */
+
+/* === PATCH 4.9: AUTHOR FOLLOW & THUMBS-UP INTERACTIONS === */
+(function () {
+  if (window.__acPatch49Init) return;
+  window.__acPatch49Init = true;
+
+  function initAuthorActions() {
+    document.querySelectorAll(".ac-author-byline").forEach(function (box) {
+      var authorId = box.getAttribute("data-author-id") || "1";
+      var courseId = box.getAttribute("data-course-id") || "1";
+
+      var followBtn = box.querySelector("[data-ac-follow]");
+      if (followBtn) {
+        var fKey = "ac_follow_author:" + authorId;
+        var following = false;
+        try { following = localStorage.getItem(fKey) === "1"; } catch (e) {}
+
+        function syncFollow() {
+          followBtn.classList.toggle("is-following", following);
+          followBtn.setAttribute("aria-pressed", following ? "true" : "false");
+          var lbl = followBtn.querySelector("[data-follow-label]");
+          var svg = followBtn.querySelector("svg");
+          if (lbl) lbl.textContent = following ? "متابَع ✓" : "متابعة";
+          if (svg) svg.style.display = following ? "none" : "block";
+        }
+        syncFollow();
+
+        followBtn.addEventListener("click", function () {
+          following = !following;
+          try { localStorage.setItem(fKey, following ? "1" : "0"); } catch (e) {}
+          syncFollow();
+        });
+      }
+
+      var likeBtn = box.querySelector("[data-ac-like]");
+      if (likeBtn) {
+        var lKey = "ac_like_course:" + courseId;
+        var liked = false;
+        try { liked = localStorage.getItem(lKey) === "1"; } catch (e) {}
+
+        function syncLike() {
+          likeBtn.classList.toggle("is-liked", liked);
+          likeBtn.setAttribute("aria-pressed", liked ? "true" : "false");
+        }
+        syncLike();
+
+        likeBtn.addEventListener("click", function () {
+          liked = !liked;
+          try { localStorage.setItem(lKey, liked ? "1" : "0"); } catch (e) {}
+          syncLike();
+        });
+      }
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", initAuthorActions);
+  } else {
+    initAuthorActions();
+  }
+})();
+/* === END PATCH 4.9 === */
+
+/* === PATCH 5: MODULE ACCORDIONS === */
+(function () {
+  if (window.__acModuleAccordionsBound) return;
+  window.__acModuleAccordionsBound = true;
+
+  document.addEventListener("click", function (e) {
+    var trigger = e.target.closest("[data-ac-accordion-trigger]");
+    if (!trigger) return;
+
+    var card = trigger.closest("[data-ac-accordion]");
+    if (!card) return;
+    var panel = card.querySelector("[data-ac-accordion-panel]");
+    if (!panel) return;
+
+    var isOpen = trigger.getAttribute("aria-expanded") === "true";
+    trigger.setAttribute("aria-expanded", isOpen ? "false" : "true");
+    panel.classList.toggle("is-open", !isOpen);
+  });
+})();
+/* === END PATCH 5: MODULE ACCORDIONS === */
+
+/* === PATCH 5.1: RELIABLE SHARE POPOVER + MEMBERS-ONLY Q&A GUARD === */
+(function () {
+  if (window.__acPatch51Bound) return;
+  window.__acPatch51Bound = true;
+
+  // 1. Reliable Share popover toggle (works with clip-path roll-down/roll-up)
+  document.addEventListener("click", function (e) {
+    var shareBtn = e.target.closest('[data-ac-action="share"]');
+    if (shareBtn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      var wrap = shareBtn.closest(".ac-share-wrap") || shareBtn.parentElement;
+      var pop = wrap ? wrap.querySelector(".ac-share-popover") : null;
+      if (!pop) return;
+      pop.removeAttribute("hidden");
+      var willOpen = !pop.classList.contains("is-open");
+      document.querySelectorAll(".ac-share-popover.is-open").forEach(function (el) {
+        if (el !== pop) el.classList.remove("is-open");
+      });
+      pop.classList.toggle("is-open", willOpen);
+      shareBtn.setAttribute("aria-expanded", willOpen ? "true" : "false");
+      return;
+    }
+
+    if (!e.target.closest(".ac-share-wrap")) {
+      document.querySelectorAll(".ac-share-popover.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+        var wrap = el.closest(".ac-share-wrap");
+        var btn = wrap ? wrap.querySelector('[data-ac-action="share"]') : null;
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+  }, true);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      document.querySelectorAll(".ac-share-popover.is-open").forEach(function (el) {
+        el.classList.remove("is-open");
+        var wrap = el.closest(".ac-share-wrap");
+        var btn = wrap ? wrap.querySelector('[data-ac-action="share"]') : null;
+        if (btn) btn.setAttribute("aria-expanded", "false");
+      });
+    }
+  });
+
+  // 2. Members-only guard for Q&A forum submission
+  document.addEventListener("submit", function (e) {
+    var form = e.target.closest(".ac-qa-form");
+    if (!form) return;
+    if (form.getAttribute("data-ac-logged-in") !== "1") {
+      e.preventDefault();
+      var errBox = form.querySelector(".ac-qa-auth-error");
+      var loginUrl = form.getAttribute("data-ac-login-url") || "/user/login";
+      if (errBox) {
+        errBox.innerHTML =
+          'عذراً، يجب عليك إنشاء حساب أو تسجيل الدخول أولاً لتتمكن من طرح سؤال في المنتدى.' +
+          '<a href="' + loginUrl + '">تسجيل الدخول / إنشاء حساب</a>';
+        errBox.removeAttribute("hidden");
+        errBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      }
+    }
+  });
+})();
+/* === END PATCH 5.1 === */

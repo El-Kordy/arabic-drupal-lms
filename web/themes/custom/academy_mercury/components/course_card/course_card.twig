@@ -1,0 +1,66 @@
+{% set img_src = cover_url|default(background_image_url)|default('') %}
+{% set tone = track_tone|default('sage') %}
+{% set pct = progress_percent|default(0) %}
+
+<article class="ac-card ac-card--compact" dir="rtl">
+  <div class="ac-card__track ac-card__track--{{ tone }}">
+    <span>{{ track_name|default('مسار تعليمي') }}</span>
+  </div>
+
+  <h2 class="ac-card__title">
+    <a href="{{ url|default('#') }}">{{ title|default('دورة تدريبية') }}</a>
+  </h2>
+
+  <a href="{{ url|default('#') }}" class="ac-card__media" aria-label="{{ title|default('دورة تدريبية') }}">
+    {% if img_src %}
+      <img src="{{ img_src }}" alt="{{ title|default('') }}" loading="lazy" />
+    {% else %}
+      <div class="ac-card__media-placeholder" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="4 17 10 11 4 5"></polyline>
+          <line x1="12" y1="19" x2="20" y2="19"></line>
+        </svg>
+      </div>
+    {% endif %}
+  </a>
+
+  {% if description %}
+    <p class="ac-card__summary">{{ description|striptags }}</p>
+  {% endif %}
+
+  <div class="ac-card__meta">
+    {% if last_updated %}
+      <span class="ac-card__meta-item" title="آخر تحديث">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <polyline points="12 7 12 12 15 14"></polyline>
+        </svg>
+        <span>آخر تحديث: {{ last_updated }}</span>
+      </span>
+    {% endif %}
+    {% if lesson_count is defined and lesson_count > 0 %}
+      <span class="ac-card__meta-item">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+        </svg>
+        <span>{{ lesson_count }} {{ lesson_count == 1 ? 'درس' : 'دروس' }}</span>
+      </span>
+    {% endif %}
+  </div>
+
+  <div class="ac-card__footer">
+    <div class="ac-progress" aria-label="نسبة الإنجاز {{ pct }}%">
+      <span class="ac-progress__pct">{{ pct }}%</span>
+      <div class="ac-progress__track">
+        <div class="ac-progress__fill" style="width: {{ pct }}%;"></div>
+      </div>
+    </div>
+
+    {% if start_link %}
+      <div class="ac-card__cta">
+        {{ start_link }}
+      </div>
+    {% endif %}
+  </div>
+</article>

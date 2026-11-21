@@ -1,0 +1,64 @@
+$schema: 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json'
+name: 'Academy Course Card'
+status: stable
+description: 'Displays a course as a card component.'
+props:
+  type: object
+  properties:
+    title:
+      type: string
+      description: 'The title of the course.'
+      default: 'Default Course Title'
+    url:
+      type: string
+      description: 'The URL to the course canonical page.'
+      default: '#'
+    background_image_url:
+      type:
+        - string
+        - 'null'
+      description: 'URL for the background image. If null, a default will be used.'
+      default: null
+    extra_fields:
+      type: array
+      description: 'An array of extra fields, where each item has a "label" and "content".'
+      default: {  }
+      items:
+        type: object
+        properties:
+          label: { type: string }
+          content: { type: object }
+    track_name:
+      type: string
+      title: 'Track Name'
+    track_tone:
+      type: string
+      title: 'Track Tone'
+    cover_url:
+      type: string
+      title: 'Cover URL'
+    last_updated:
+      type: string
+      title: 'Last Updated'
+    progress_percent:
+      type: integer
+      title: 'Progress Percent'
+    lesson_count:
+      type: integer
+      title: 'Lesson Count'
+    is_enrolled:
+      type: boolean
+      title: 'Is Enrolled'
+slots:
+  start_link:
+    title: 'Start Link'
+    description: 'Rendered start link (lms:start_link component or empty).'
+assets:
+  css:
+    component:
+      course_card.css: {  }
+  image:
+    default_background:
+      path: images/course-card-default-background.svg
+      type: image/svg
+replaces: 'lms:course_card'
