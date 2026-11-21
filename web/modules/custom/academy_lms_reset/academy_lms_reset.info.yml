@@ -1,0 +1,7 @@
+name: 'Academy LMS Reset'
+type: module
+description: 'Allows enrolled students to safely reset their own progress in an LMS course.'
+package: Custom
+core_version_requirement: ^11
+dependencies:
+  - lms:lms

@@ -1,0 +1,12 @@
+academy_lms_reset.confirm:
+  path: '/course/{group}/reset'
+  defaults:
+    _form: '\Drupal\academy_lms_reset\Form\ResetCourseProgressForm'
+    _title: 'إعادة تعيين تقدم الكورس'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    group: '\d+'
+  options:
+    parameters:
+      group:
+        type: entity:group
