@@ -430,6 +430,21 @@ function academy_mercury_preprocess_group(array &$variables): void {
   }
   if ($p5_group instanceof \Drupal\group\Entity\GroupInterface && $p5_group->bundle() === 'lms_course') {
     $variables['ac_modules'] = _academy_mercury_build_course_modules($p5_group);
+    $variables['ac_lms_toggle_csrf'] = \Drupal::csrfToken()->get('academy_lms_toggle_activity');
+    // Patch 5.4: Sync Hero progress bar % with granular activity completion across modules.
+    $p54_total_acts = 0;
+    $p54_done_acts = 0;
+    foreach ($variables['ac_modules'] as $p54_mod) {
+      foreach (($p54_mod['activities'] ?? []) as $p54_act) {
+        $p54_total_acts++;
+        if (!empty($p54_act['is_completed'])) {
+          $p54_done_acts++;
+        }
+      }
+    }
+    if ($p54_total_acts > 0 && isset($variables['course_meta']) && is_array($variables['course_meta'])) {
+      $variables['course_meta']['progress_percent'] = (int) round(($p54_done_acts / $p54_total_acts) * 100);
+    }
     $variables['#cache']['tags'][] = 'lms_lesson_list';
     $variables['#cache']['tags'][] = 'lms_activity_list';
     $variables['#cache']['contexts'][] = 'user';
@@ -777,12 +792,39 @@ function _academy_mercury_build_course_modules(\Drupal\group\Entity\GroupInterfa
       }
     }
 
+    $mod_total = count($activities_data);
+    $mod_done = 0;
+    foreach ($activities_data as $ad) {
+      if (!empty($ad['is_completed'])) {
+        $mod_done++;
+      }
+    }
+    $mod_pct = $mod_total > 0
+      ? (int) round(($mod_done / $mod_total) * 100)
+      : (!empty($lesson_finished_map[$lid]) ? 100 : 0);
+    if ($mod_total === 1) {
+      $steps_label = '1 خطوة';
+    }
+    elseif ($mod_total === 2) {
+      $steps_label = 'خطوتان';
+    }
+    elseif ($mod_total >= 3 && $mod_total <= 10) {
+      $steps_label = $mod_total . ' خطوات';
+    }
+    else {
+      $steps_label = $mod_total . ' خطوة';
+    }
+
     $modules[] = [
       'id' => $lid,
       'delta' => $lesson_delta,
       'title' => trim((string) $lesson->label()),
       'description' => $desc_clean,
-      'is_completed' => !empty($lesson_finished_map[$lid]),
+      'is_completed' => !empty($lesson_finished_map[$lid]) || ($mod_total > 0 && $mod_done >= $mod_total),
+      'completed_count' => $mod_done,
+      'total_count' => $mod_total,
+      'progress_percent' => $mod_pct,
+      'steps_label' => $steps_label,
       'activities' => $activities_data,
     ];
   }

@@ -10,3 +10,15 @@ academy_lms_reset.confirm:
     parameters:
       group:
         type: entity:group
+academy_lms_reset.toggle_activity:
+  path: '/academy/lms/toggle-activity/{group_id}/{lesson_id}/{activity_id}'
+  defaults:
+    _controller: '\Drupal\academy_lms_reset\Controller\ToggleActivityController::toggle'
+  methods: [POST]
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    group_id: '\d+'
+    lesson_id: '\d+'
+    activity_id: '\d+'
+  options:
+    no_cache: 'TRUE'

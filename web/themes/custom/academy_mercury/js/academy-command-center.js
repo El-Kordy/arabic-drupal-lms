@@ -895,3 +895,145 @@
   });
 })();
 /* === END PATCH 5.1 === */
+
+/* === PATCH 5.4: YOUTUBE BELL TOGGLE + LIVE LESSON CHECK/UNCHECK-TO-RETAKE === */
+(function () {
+  if (window.__acPatch54Bound) return;
+  window.__acPatch54Bound = true;
+
+  // 1. YouTube-style Bell toggle (persisted per author)
+  function syncBellBtn(btn, active) {
+    btn.classList.toggle("is-ringing", active);
+    btn.setAttribute("aria-pressed", active ? "true" : "false");
+    var lbl = active ? "تم تفعيل إشعارات المحاضر" : "تفعيل إشعارات المحاضر";
+    btn.setAttribute("title", lbl);
+    btn.setAttribute("aria-label", lbl);
+    var offIcon = btn.querySelector(".ac-bell-icon--off");
+    var onIcon = btn.querySelector(".ac-bell-icon--on");
+    if (offIcon) offIcon.hidden = active;
+    if (onIcon) onIcon.hidden = !active;
+  }
+
+  document.querySelectorAll(".ac-author-byline").forEach(function (box) {
+    var authorId = box.getAttribute("data-author-id") || "1";
+    var bellBtn = box.querySelector("[data-ac-bell]");
+    if (!bellBtn) return;
+    var key = "ac_author_bell_" + authorId;
+    var active = false;
+    try { active = localStorage.getItem(key) === "1"; } catch (e) {}
+    syncBellBtn(bellBtn, active);
+
+    bellBtn.addEventListener("click", function () {
+      active = !active;
+      try { localStorage.setItem(key, active ? "1" : "0"); } catch (e) {}
+      syncBellBtn(bellBtn, active);
+    });
+  });
+
+  // 2. Clickable lesson/quiz circle checkmark (check / uncheck to retake)
+  var toastTimer = null;
+  function showProgressToast(shell, html, isWarning) {
+    var toast = shell ? shell.querySelector(".ac-progress-toast") : null;
+    if (!toast) return;
+    toast.classList.toggle("is-warning", !!isWarning);
+    toast.innerHTML = html;
+    toast.removeAttribute("hidden");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () {
+      toast.setAttribute("hidden", "");
+    }, 4500);
+  }
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-ac-toggle-item]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopPropagation();
+
+    var shell = btn.closest(".ac-course-shell");
+    var loggedIn = shell && shell.getAttribute("data-ac-logged-in") === "1";
+    if (!loggedIn) {
+      var loginUrl = (shell && shell.getAttribute("data-ac-login-url")) || "/user/login";
+      showProgressToast(
+        shell,
+        'يرجى تسجيل الدخول أولاً لحفظ تقدمك أو إعادة الدروس.<a href="' + loginUrl + '">تسجيل الدخول / إنشاء حساب</a>',
+        true
+      );
+      return;
+    }
+
+    var gid = btn.getAttribute("data-group-id");
+    var lid = btn.getAttribute("data-lesson-id");
+    var aid = btn.getAttribute("data-activity-id");
+    var csrf = (shell && shell.getAttribute("data-ac-csrf")) || "";
+    if (!gid || !lid || !aid) return;
+
+    btn.disabled = true;
+    fetch("/academy/lms/toggle-activity/" + gid + "/" + lid + "/" + aid, {
+      method: "POST",
+      credentials: "same-origin",
+      headers: {
+        "X-Academy-Csrf": csrf,
+        "Accept": "application/json"
+      }
+    })
+      .then(function (res) { return res.json(); })
+      .then(function (data) {
+        if (!data || !data.ok) {
+          showProgressToast(shell, (data && data.message) || "تعذر تحديث حالة الدرس.", true);
+          return;
+        }
+
+        // Update this lesson/quiz circle
+        var done = !!data.item_completed;
+        btn.classList.toggle("is-completed", done);
+        btn.setAttribute("aria-pressed", done ? "true" : "false");
+        btn.setAttribute("title", done ? "مكتمل — انقر لإلغاء الإكمال وإعادة الدرس" : "تحديد الدرس كمكتمل");
+        var li = btn.closest(".ac-module-item");
+        if (li) li.classList.toggle("is-completed", done);
+
+        // Update parent module circular SVG progress ring live
+        var card = btn.closest("[data-ac-accordion]");
+        if (card) {
+          var modRing = card.querySelector("[data-ac-module-ring]");
+          var modArc = card.querySelector("[data-ac-module-ring-arc]");
+          var modPctEl = card.querySelector("[data-ac-module-ring-pct]");
+          var mPct = typeof data.module_progress_percent === "number"
+            ? data.module_progress_percent
+            : (data.module_completed ? 100 : 0);
+          if (modRing) {
+            modRing.classList.toggle("is-completed", !!data.module_completed);
+            modRing.setAttribute("title", "نسبة إنجاز الوحدة: " + mPct + "%");
+          }
+          if (modArc) {
+            var circ = 113.1;
+            modArc.setAttribute("stroke-dashoffset", (circ - (circ * mPct / 100)).toFixed(2));
+          }
+          if (modPctEl) {
+            modPctEl.textContent = mPct + "%";
+          }
+        }
+
+        // Update Hero Card progress bar live
+        if (shell && typeof data.progress_percent === "number") {
+          var fill = shell.querySelector(".ac-progress__fill");
+          var pctEl = shell.querySelector(".ac-progress__pct");
+          var track = shell.querySelector(".ac-progress__track");
+          if (fill) fill.style.width = data.progress_percent + "%";
+          if (pctEl) pctEl.textContent = data.progress_percent + "%";
+          if (track) track.setAttribute("aria-valuenow", String(data.progress_percent));
+        }
+
+        if (data.message) {
+          showProgressToast(shell, data.message, false);
+        }
+      })
+      .catch(function () {
+        showProgressToast(shell, "حدث خطأ أثناء الاتصال بالخادم، يرجى المحاولة مجدداً.", true);
+      })
+      .finally(function () {
+        btn.disabled = false;
+      });
+  });
+})();
+/* === END PATCH 5.4 === */
