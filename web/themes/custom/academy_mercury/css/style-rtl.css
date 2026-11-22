@@ -7200,3 +7200,229 @@ footer.ac-footer,
   margin-bottom: 0 !important;
 }
 /* === END PATCH 5.13.4 === */
+
+/* === PATCH 5.13.5: CENTER ALL CONTENT INSIDE .ac-footer__inner === */
+.ac-footer__inner {
+  text-align: center !important;
+}
+
+.ac-footer__primary-layout {
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ac-footer__brand-col,
+.ac-footer__newsletter-col {
+  align-items: center !important;
+  text-align: center !important;
+  margin-inline: auto !important;
+}
+
+.ac-footer__brand {
+  margin-inline: auto !important;
+}
+
+.ac-footer__newsletter-form,
+.ac-footer__socials,
+.ac-footer__legal {
+  justify-content: center !important;
+}
+
+.ac-footer__sitemap {
+  justify-items: center !important;
+  text-align: center !important;
+}
+
+.ac-footer__col,
+.ac-footer__links {
+  align-items: center !important;
+  text-align: center !important;
+}
+
+.ac-footer__link-with-badge {
+  justify-content: center !important;
+}
+/* === END PATCH 5.13.5 === */
+
+/* === PATCH 5.13.6: ALIGN .ac-footer__newsletter-title RIGHT ABOVE EMAIL INPUT === */
+.ac-footer__newsletter-title {
+  width: 100% !important;
+  align-self: stretch !important;
+  text-align: start !important;
+}
+/* === END PATCH 5.13.6 === */
+
+/* === PATCH 5.13.7: NEWSLETTER BUTTON #F2F2F2 + RTL SWEEP + SPINNER + CHECKMARK === */
+.ac-footer__newsletter-btn {
+  position: relative !important;
+  overflow: hidden !important;
+  isolation: isolate !important;
+  min-width: 92px !important;
+  height: 44px !important;
+  padding: 0 1.25rem !important;
+  border-radius: 8px !important;
+  border: 1px solid #f2f2f2 !important;
+  background-color: #f2f2f2 !important;
+  color: #18181b !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  cursor: pointer !important;
+  transition: color 260ms ease, border-color 260ms ease, background-color 260ms ease !important;
+}
+
+.ac-footer__newsletter-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: #18181b;
+  z-index: -1;
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-footer__newsletter-btn:hover,
+.ac-footer__newsletter-btn:focus-visible,
+.ac-footer__newsletter-btn.is-loading,
+.ac-footer__newsletter-btn.is-success {
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.28) !important;
+  background-color: #f2f2f2 !important;
+}
+
+.ac-footer__newsletter-btn:hover::before,
+.ac-footer__newsletter-btn:focus-visible::before,
+.ac-footer__newsletter-btn.is-loading::before,
+.ac-footer__newsletter-btn.is-success::before {
+  transform: scaleX(1);
+}
+
+.ac-nl-btn__label,
+.ac-nl-btn__spinner,
+.ac-nl-btn__check {
+  transition: opacity 180ms ease, transform 220ms ease;
+}
+
+.ac-nl-btn__spinner,
+.ac-nl-btn__check {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.75);
+}
+
+.ac-nl-btn__spinner::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  border: 2px solid rgba(255, 255, 255, 0.28);
+  border-top-color: #ffffff;
+  animation: acNlSpin 650ms linear infinite;
+}
+
+.ac-footer__newsletter-btn.is-loading .ac-nl-btn__label,
+.ac-footer__newsletter-btn.is-success .ac-nl-btn__label {
+  opacity: 0;
+  transform: translateY(-4px);
+}
+
+.ac-footer__newsletter-btn.is-loading .ac-nl-btn__spinner {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ac-footer__newsletter-btn.is-success .ac-nl-btn__check {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ac-nl-check-path {
+  stroke-dasharray: 24;
+  stroke-dashoffset: 24;
+}
+
+.ac-footer__newsletter-btn.is-success .ac-nl-check-path {
+  animation: acNlCheckDraw 360ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes acNlSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes acNlCheckDraw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+/* === END PATCH 5.13.7 === */
+
+/* === PATCH 5.13.8: COMPACT 36PX NEWSLETTER INPUT & BUTTON + WEIGHT 500 === */
+.ac-footer__newsletter-title {
+  font-weight: 500 !important;
+}
+
+.ac-footer__newsletter-input {
+  height: 36px !important;
+}
+
+.ac-footer__newsletter-btn {
+  height: 36px !important;
+  min-width: 75px !important;
+  padding: 0 1rem !important;
+  font-weight: 500 !important;
+}
+
+.ac-nl-btn__spinner::after {
+  width: 15px;
+  height: 15px;
+}
+/* === END PATCH 5.13.8 === */
+
+/* === PATCH 5.13.9: REMOVE BLACK HOVER SWEEP + DARK SPINNER + BIGGER GREEN CHECKMARK === */
+.ac-footer__newsletter-btn::before {
+  display: none !important;
+  content: none !important;
+}
+
+.ac-footer__newsletter-btn:hover,
+.ac-footer__newsletter-btn:focus-visible {
+  background-color: #e4e4e7 !important;
+  border-color: #e4e4e7 !important;
+  color: #18181b !important;
+}
+
+.ac-footer__newsletter-btn.is-loading,
+.ac-footer__newsletter-btn.is-success {
+  background-color: #f2f2f2 !important;
+  border-color: #f2f2f2 !important;
+  color: #18181b !important;
+}
+
+.ac-nl-btn__spinner::after {
+  width: 16px !important;
+  height: 16px !important;
+  border: 2px solid rgba(24, 24, 27, 0.18) !important;
+  border-top-color: #18181b !important;
+}
+
+.ac-nl-btn__check {
+  color: #18181b !important;
+}
+
+.ac-nl-btn__check svg {
+  width: 22px !important;
+  height: 22px !important;
+  stroke: #18181b !important;
+  stroke-width: 2.6 !important;
+}
+/* === END PATCH 5.13.9 === */

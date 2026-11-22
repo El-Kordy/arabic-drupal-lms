@@ -21,3 +21,4 @@ web/sites/default/redis.services.yml
 *.sql
 *.tar.gz
 *.log
+backups/

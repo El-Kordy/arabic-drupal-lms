@@ -1126,3 +1126,36 @@
   }
 })();
 /* === END PATCH 5.9 === */
+
+/* === PATCH 5.13.7: NEWSLETTER SUBMIT LOADING -> CHECKMARK ANIMATION === */
+(function () {
+  if (window.__acNewsletterBtnInit) return;
+  window.__acNewsletterBtnInit = true;
+
+  document.addEventListener('submit', function (e) {
+    var form = e.target.closest('[data-ac-newsletter-form]');
+    if (!form) return;
+    e.preventDefault();
+
+    var input = form.querySelector('.ac-footer__newsletter-input');
+    var btn = form.querySelector('.ac-footer__newsletter-btn');
+    if (!btn || btn.classList.contains('is-loading') || btn.classList.contains('is-success')) {
+      return;
+    }
+
+    btn.classList.add('is-loading');
+    btn.setAttribute('disabled', 'disabled');
+
+    window.setTimeout(function () {
+      btn.classList.remove('is-loading');
+      btn.classList.add('is-success');
+      if (input) input.value = '';
+
+      window.setTimeout(function () {
+        btn.classList.remove('is-success');
+        btn.removeAttribute('disabled');
+      }, 2600);
+    }, 850);
+  });
+})();
+/* === END PATCH 5.13.7 === */
