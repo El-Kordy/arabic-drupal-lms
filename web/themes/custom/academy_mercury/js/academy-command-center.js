@@ -1159,3 +1159,81 @@
   });
 })();
 /* === END PATCH 5.13.7 === */
+
+/* === PATCH 5.17: MEMBERS-ONLY GUARD FOR FOLLOW, MESSAGE, BOOKMARK & FAVORITE === */
+(function () {
+  if (window.__acPatch517AuthGuardInit) return;
+  window.__acPatch517AuthGuardInit = true;
+
+  var MESSAGES = {
+    follow: 'ميزة متابعة المحاضر متاحة للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
+    message: 'إرسال الرسائل الخاصة للمحاضر متاح للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
+    bookmark: 'حفظ الكورس للقراءة لاحقاً متاح للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
+    favorite: 'إضافة الكورس إلى المفضلة متاحة للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.'
+  };
+
+  function isUserLoggedIn() {
+    if (document.body && document.body.classList.contains('user-logged-in')) {
+      return true;
+    }
+    var hero = document.querySelector('.ac-course-hero[data-ac-logged-in]');
+    if (hero) {
+      return hero.getAttribute('data-ac-logged-in') === '1';
+    }
+    var qaForm = document.querySelector('.ac-qa-form[data-ac-logged-in]');
+    if (qaForm) {
+      return qaForm.getAttribute('data-ac-logged-in') === '1';
+    }
+    return false;
+  }
+
+  function showGuestAuthAlert(triggerEl, guardType) {
+    var msg = MESSAGES[guardType] || 'هذه الميزة متاحة للأعضاء المسجلين فقط — يرجى تسجيل الدخول أو إنشاء حساب.';
+    var dest = encodeURIComponent(window.location.pathname + window.location.search);
+    var loginUrl = '/user/login?destination=' + dest;
+    var registerUrl = '/user/register?destination=' + dest;
+
+    // Anchor below author byline (for follow/message) or below icon bar (for bookmark/favorite)
+    var anchor =
+      triggerEl.closest('.ac-author-byline') ||
+      triggerEl.closest('.ac-course-hero__icon-bar') ||
+      triggerEl.parentElement;
+    if (!anchor || !anchor.parentElement) return;
+
+    // Remove any existing guest alert in the same parent container
+    var existing = anchor.parentElement.querySelector('.ac-guest-auth-alert');
+    if (existing) existing.remove();
+
+    var box = document.createElement('div');
+    box.className = 'ac-guest-auth-alert';
+    box.setAttribute('role', 'alert');
+    box.innerHTML =
+      '<div class="ac-guest-auth-alert__body">' +
+        '<span>' + msg + '</span>' +
+        '<span class="ac-guest-auth-alert__links">' +
+          '<a href="' + registerUrl + '">إنشاء حساب جديد</a>' +
+          '<span aria-hidden="true">·</span>' +
+          '<a href="' + loginUrl + '">تسجيل الدخول</a>' +
+        '</span>' +
+      '</div>' +
+      '<button type="button" class="ac-guest-auth-alert__close" aria-label="إغلاق">×</button>';
+
+    box.querySelector('.ac-guest-auth-alert__close').addEventListener('click', function () {
+      box.remove();
+    });
+
+    anchor.insertAdjacentElement('afterend', box);
+  }
+
+  // Capture-phase listener intercepts BEFORE existing bookmark/favorite/follow handlers or link navigation
+  document.addEventListener('click', function (e) {
+    var trigger = e.target.closest('[data-ac-auth-guard]');
+    if (!trigger) return;
+    if (isUserLoggedIn()) return;
+
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    showGuestAuthAlert(trigger, trigger.getAttribute('data-ac-auth-guard'));
+  }, true);
+})();
+/* === END PATCH 5.17 === */

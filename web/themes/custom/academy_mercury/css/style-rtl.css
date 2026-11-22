@@ -7426,3 +7426,92 @@ footer.ac-footer,
   stroke-width: 2.6 !important;
 }
 /* === END PATCH 5.13.9 === */
+
+/* === PATCH 5.16: Q&A EMPTY ALIGN + LIGHT SUBMIT BUTTON + MEMBERS-ONLY AUTH ALERT === */
+.ac-qa-empty {
+  text-align: right !important;
+}
+
+.ac-btn-primary.ac-btn-sm {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  padding: 0.62rem 1rem 0.5rem !important;
+  font-weight: 500 !important;
+  border: 0 !important;
+  background-color: #f2f2f2 !important;
+  color: #000000 !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease !important;
+}
+
+.ac-btn-primary.ac-btn-sm:hover,
+.ac-btn-primary.ac-btn-sm:focus-visible {
+  background-color: #e4e4e7 !important;
+  color: #000000 !important;
+}
+
+.ac-qa-form__forum-link {
+  display: inline-block !important;
+  font-weight: 500 !important;
+  margin-top: 10px !important;
+}
+
+.ac-guest-auth-alert {
+  margin-top: 0.65rem;
+  padding: 0.7rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid #fecaca;
+  background-color: #fef2f2;
+  color: #991b1b;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.65rem;
+  text-align: right;
+  animation: acAlertFadeIn 180ms ease;
+}
+
+.ac-guest-auth-alert__body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ac-guest-auth-alert__links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+  font-weight: 600;
+}
+
+.ac-guest-auth-alert__links a {
+  color: #991b1b !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+.ac-guest-auth-alert__links a:hover {
+  color: #7f1d1d !important;
+}
+
+.ac-guest-auth-alert__close {
+  border: 0;
+  background: transparent;
+  color: #991b1b;
+  font-size: 1rem;
+  line-height: 1;
+  padding: 0.1rem 0.25rem;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+@keyframes acAlertFadeIn {
+  from { opacity: 0; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+/* === END PATCH 5.16 === */

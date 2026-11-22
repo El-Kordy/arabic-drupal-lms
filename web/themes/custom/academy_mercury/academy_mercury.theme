@@ -42,16 +42,8 @@ function _academy_mercury_format_duration(int $total_minutes): string {
   if ($total_minutes <= 0) {
     return '0 دقيقة';
   }
-  $hours = intdiv($total_minutes, 60);
-  $mins = $total_minutes % 60;
-  if ($hours === 0) {
-    return "{$mins} دقيقة";
-  }
-  $hour_unit = ($hours === 1) ? 'ساعة' : (($hours === 2) ? 'ساعتان' : (($hours <= 10) ? 'ساعات' : 'ساعة'));
-  if ($mins === 0) {
-    return ($hours === 2) ? 'ساعتان' : "{$hours} {$hour_unit}";
-  }
-  return "{$hours} س {$mins} د";
+  $unit = ($total_minutes >= 3 && $total_minutes <= 10) ? 'دقائق' : 'دقيقة';
+  return "{$total_minutes} {$unit}";
 }
 
 /**
