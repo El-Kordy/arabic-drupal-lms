@@ -1,8 +1,0 @@
-academy_lms_ui.toggle_progress:
-  path: '/academy/progress/toggle/{node}'
-  defaults:
-    _controller: '\Drupal\academy_lms_ui\Controller\ProgressToggleController::toggle'
-  requirements:
-    _permission: 'access content'
-    _method: 'POST'
-    node: '\d+'
