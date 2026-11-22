@@ -6625,3 +6625,186 @@ button.ac-item-check.is-completed:hover svg circle {
   color: #71717a;
 }
 /* === END PATCH 5.9 === */
+
+/* === PATCH 5.10: MODULE RING + DESCRIPTION + LESSON TYPE ICON (RIGHT) & CHECK (LEFT) === */
+.ac-curriculum-modules .ac-module-card__header {
+  align-items: flex-start !important;
+  gap: 0.75rem !important;
+  padding: 0.875rem 0.95rem !important;
+}
+
+.ac-curriculum-modules .ac-module-ring {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  flex: 0 0 46px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 2px;
+}
+
+.ac-curriculum-modules .ac-module-ring__svg {
+  display: block;
+  width: 46px;
+  height: 46px;
+}
+
+.ac-curriculum-modules .ac-module-ring__track {
+  stroke: #e4e4e7;
+}
+
+.ac-curriculum-modules .ac-module-ring__fill {
+  stroke: #18181b;
+  transition: stroke-dashoffset 280ms ease;
+}
+
+.ac-curriculum-modules .ac-module-ring__pct {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1;
+}
+
+.ac-curriculum-modules .ac-module-card__desc {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: #52525b;
+  word-break: break-word;
+}
+
+.ac-curriculum-modules .ac-module-card__chevron {
+  margin-top: 0.35rem !important;
+}
+
+.ac-curriculum-modules .ac-module-lesson {
+  align-items: center !important;
+  gap: 0.75rem !important;
+  padding: 0.78rem 0.95rem !important;
+}
+
+.ac-curriculum-modules .ac-lesson-type-icon {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  border: 1px solid #e4e4e7;
+  background-color: #ffffff;
+  color: #52525b;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.ac-curriculum-modules .ac-module-lesson:hover .ac-lesson-type-icon {
+  border-color: #d4d4d8;
+  color: #18181b;
+}
+
+.ac-curriculum-modules .ac-module-lesson.is-completed .ac-lesson-type-icon {
+  background-color: #f4f5f5;
+  color: #71717a;
+}
+
+.ac-curriculum-modules .ac-lesson-check {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: 0 !important;
+}
+/* === END PATCH 5.10 === */
+
+/* === PATCH 5.10.1: DEAD-CENTER PERCENTAGE INSIDE MODULE PROGRESS RING === */
+.ac-curriculum-modules .ac-module-ring {
+  position: relative !important;
+  width: 46px !important;
+  height: 46px !important;
+  flex: 0 0 46px !important;
+  padding: 0 !important;
+  margin: 2px 0 0 0 !important;
+  box-sizing: border-box !important;
+  display: block !important;
+}
+
+.ac-curriculum-modules .ac-module-ring__svg {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 46px !important;
+  height: 46px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: block !important;
+}
+
+.ac-curriculum-modules .ac-module-ring__pct {
+  position: absolute !important;
+  inset: 0 !important;
+  top: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  left: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  transform: none !important;
+  display: grid !important;
+  place-items: center !important;
+  text-align: center !important;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+  font-variant-numeric: tabular-nums !important;
+  font-size: 0.72rem !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  letter-spacing: -0.02em !important;
+  color: #18181b !important;
+  pointer-events: none !important;
+}
+/* === END PATCH 5.10.1 === */
+
+/* === PATCH 5.11: TOPNAV 60PX HEIGHT + BORDERED TRANSPARENT AI BUTTON === */
+.ac-topnav {
+  min-height: 60px !important;
+  height: auto !important;
+}
+
+.ac-topnav__inner {
+  min-height: 60px !important;
+  height: 60px !important;
+}
+
+.ac-topnav .ac-topnav__ai-btn,
+.ac-topnav [data-ac-ai-open],
+.ac-topnav [data-ac-ai-toggle],
+.ac-topnav #ac-ai-toggle,
+.ac-topnav #ac-ai-open-btn,
+.ac-topnav .ac-ai-btn,
+.ac-topnav .ac-topnav__ai {
+  background-color: transparent !important;
+  background: transparent !important;
+  border: 1px solid #e4e4e7 !important;
+  color: #18181b !important;
+  box-shadow: none !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+.ac-topnav .ac-topnav__ai-btn:hover,
+.ac-topnav [data-ac-ai-open]:hover,
+.ac-topnav [data-ac-ai-toggle]:hover,
+.ac-topnav #ac-ai-toggle:hover,
+.ac-topnav #ac-ai-open-btn:hover,
+.ac-topnav .ac-ai-btn:hover,
+.ac-topnav .ac-topnav__ai:hover {
+  background-color: #f4f5f5 !important;
+  border-color: #d4d4d8 !important;
+}
+/* === END PATCH 5.11 === */

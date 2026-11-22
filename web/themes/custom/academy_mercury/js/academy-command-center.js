@@ -1038,10 +1038,12 @@
 })();
 /* === END PATCH 5.4 === */
 
-/* === PATCH 5.9: MINIMALIST ACCORDION + LIVE COUNTER SYNC === */
+/* === PATCH 5.9: MINIMALIST ACCORDION + LIVE COUNTER & RING SYNC === */
 (function () {
   if (window.__acPatch59Init) return;
   window.__acPatch59Init = true;
+
+  var RING_CIRC = 125.66;
 
   // 1. Clean accordion toggle
   document.addEventListener('click', function (e) {
@@ -1058,7 +1060,7 @@
     if (card) card.classList.toggle('is-open', nextOpen);
   });
 
-  // 2. Keep module X/Y header counter & row completion classes in sync with check/uncheck AJAX
+  // 2. Keep module X/Y counter + circular SVG progress ring in sync with check/uncheck AJAX
   function syncModuleCounters() {
     document.querySelectorAll('[data-ac-module-card]').forEach(function (card) {
       var rows = card.querySelectorAll('.ac-module-lesson');
@@ -1073,11 +1075,31 @@
         }
         if (isDone) done++;
       });
+
+      var total = rows.length;
+      var pct = total > 0 ? Math.round((done / total) * 100) : 0;
+
       var counter = card.querySelector('[data-ac-module-counter]');
       if (counter) {
-        var nextText = done + '/' + rows.length;
+        var nextText = done + '/' + total;
         if (counter.textContent !== nextText) {
           counter.textContent = nextText;
+        }
+      }
+
+      var pctEl = card.querySelector('[data-ac-ring-pct]');
+      if (pctEl) {
+        var nextPct = pct + '%';
+        if (pctEl.textContent !== nextPct) {
+          pctEl.textContent = nextPct;
+        }
+      }
+
+      var fillEl = card.querySelector('[data-ac-ring-fill]');
+      if (fillEl) {
+        var nextOffset = (RING_CIRC * (1 - pct / 100)).toFixed(2);
+        if (fillEl.getAttribute('stroke-dashoffset') !== nextOffset) {
+          fillEl.setAttribute('stroke-dashoffset', nextOffset);
         }
       }
     });

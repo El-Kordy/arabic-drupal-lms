@@ -347,6 +347,12 @@
     {% for module in ac_modules %}
       {% set mod_open = loop.first %}
       {% set mod_num = loop.index < 10 ? '0' ~ loop.index : '' ~ loop.index %}
+      {% set mod_total = module.total_count|default(module.activities|length) + 0 %}
+      {% set mod_done = module.completed_count|default(0) + 0 %}
+      {% set mod_pct = module.progress_percent is defined ? (module.progress_percent + 0) : (mod_total > 0 ? ((mod_done * 100) / mod_total)|round : 0) %}
+      {% set ring_circ = 125.66 %}
+      {% set ring_offset = (ring_circ * (1 - (mod_pct / 100)))|number_format(2, '.', '') %}
+
       <article class="ac-module-card{{ mod_open ? ' is-open' : '' }}" data-ac-module-card data-module-id="{{ module.id }}">
         <button
           type="button"
@@ -355,15 +361,39 @@
           aria-expanded="{{ mod_open ? 'true' : 'false' }}"
           aria-controls="ac-module-panel-{{ module.id }}"
         >
+          <span class="ac-module-ring" aria-hidden="true">
+            <svg class="ac-module-ring__svg" width="46" height="46" viewBox="0 0 48 48">
+              <circle class="ac-module-ring__track" cx="24" cy="24" r="20" fill="none" stroke-width="3.2"/>
+              <circle
+                class="ac-module-ring__fill"
+                data-ac-ring-fill
+                cx="24"
+                cy="24"
+                r="20"
+                fill="none"
+                stroke-width="3.2"
+                stroke-linecap="round"
+                stroke-dasharray="125.66"
+                stroke-dashoffset="{{ ring_offset }}"
+                transform="rotate(-90 24 24)"
+              />
+            </svg>
+            <span class="ac-module-ring__pct ac-num" dir="ltr" data-ac-ring-pct>{{ mod_pct }}%</span>
+          </span>
+
           <span class="ac-module-card__header-main">
             <span class="ac-module-card__eyebrow">
               <span>الوحدة</span>
               <span class="ac-num" dir="ltr">{{ mod_num }}</span>
               <span aria-hidden="true">·</span>
-              <span class="ac-num" dir="ltr" data-ac-module-counter>{{ module.completed_count|default(0) }}/{{ module.total_count|default(module.activities|length) }}</span>
+              <span class="ac-num" dir="ltr" data-ac-module-counter>{{ mod_done }}/{{ mod_total }}</span>
             </span>
             <span class="ac-module-card__title">{{ module.title }}</span>
+            {% if module.description %}
+              <span class="ac-module-card__desc">{{ module.description|striptags|trim }}</span>
+            {% endif %}
           </span>
+
           <span class="ac-module-card__chevron" aria-hidden="true">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <polyline points="6 9 12 15 18 9"/>
@@ -403,26 +433,31 @@
                 {% endif %}
 
                 <li class="ac-module-lesson ac-module-step{{ item.is_completed ? ' is-completed' : '' }}" data-activity-id="{{ item.id }}">
-                  <button
-                    type="button"
-                    class="ac-lesson-check{{ item.is_completed ? ' is-completed' : '' }}"
-                    data-ac-toggle-item
-                    data-course-id="{{ course_meta.course_id|default(group.id) }}"
-                    data-lesson-id="{{ module.id }}"
-                    data-activity-id="{{ item.id }}"
-                    data-completed="{{ item.is_completed ? '1' : '0' }}"
-                    aria-pressed="{{ item.is_completed ? 'true' : 'false' }}"
-                    aria-label="{{ item.is_completed ? 'إلغاء تحديد كمكتمل: ' : 'تحديد كمكتمل: ' }}{{ item.title }}"
-                    title="{{ item.is_completed ? 'إلغاء الإكمال لإعادة المحاولة' : 'تحديد كمكتمل' }}"
-                  >
-                    <svg class="ac-lesson-check__icon ac-lesson-check__icon--unchecked" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10"/>
-                    </svg>
-                    <svg class="ac-lesson-check__icon ac-lesson-check__icon--checked" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <circle cx="12" cy="12" r="10"/>
-                      <path d="m9 12 2 2 4-4"/>
-                    </svg>
-                  </button>
+                  <span class="ac-lesson-type-icon ac-lesson-type-icon--{{ fmt }}" aria-hidden="true" title="{{ fmt_label }}">
+                    {% if fmt == 'video' %}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="6 4 20 12 6 20 6 4"/>
+                      </svg>
+                    {% elseif fmt == 'quiz' %}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                      </svg>
+                    {% elseif fmt == 'assignment' %}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="4 17 10 11 4 5"/>
+                        <line x1="12" y1="19" x2="20" y2="19"/>
+                      </svg>
+                    {% else %}
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="16" y1="13" x2="8" y2="13"/>
+                        <line x1="16" y1="17" x2="8" y2="17"/>
+                      </svg>
+                    {% endif %}
+                  </span>
 
                   <a href="{{ item.url|default('#') }}" class="ac-lesson-content">
                     <span class="ac-lesson-title">{{ item.title }}</span>
@@ -441,6 +476,27 @@
                       </span>
                     </span>
                   </a>
+
+                  <button
+                    type="button"
+                    class="ac-lesson-check{{ item.is_completed ? ' is-completed' : '' }}"
+                    data-ac-toggle-item
+                    data-course-id="{{ course_meta.course_id|default(group.id) }}"
+                    data-lesson-id="{{ module.id }}"
+                    data-activity-id="{{ item.id }}"
+                    data-completed="{{ item.is_completed ? '1' : '0' }}"
+                    aria-pressed="{{ item.is_completed ? 'true' : 'false' }}"
+                    aria-label="{{ item.is_completed ? 'إلغاء تحديد كمكتمل: ' : 'تحديد كمكتمل: ' }}{{ item.title }}"
+                    title="{{ item.is_completed ? 'إلغاء الإكمال لإعادة المحاولة' : 'تحديد كمكتمل' }}"
+                  >
+                    <svg class="ac-lesson-check__icon ac-lesson-check__icon--unchecked" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/>
+                    </svg>
+                    <svg class="ac-lesson-check__icon ac-lesson-check__icon--checked" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <circle cx="12" cy="12" r="10"/>
+                      <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                  </button>
                 </li>
               {% endfor %}
             </ul>
