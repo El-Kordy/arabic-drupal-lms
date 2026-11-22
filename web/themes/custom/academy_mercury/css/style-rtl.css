@@ -7151,3 +7151,52 @@ footer.ac-footer,
   flex-shrink: 0 !important;
 }
 /* === END PATCH 5.13 === */
+
+/* === PATCH 5.13.2: FOOTER INNER PADDING + CLEAN RTL COPYRIGHT === */
+.ac-footer__band.ac-footer__band--primary,
+.ac-footer__band.ac-footer__band--secondary {
+  padding: 0 !important;
+}
+
+.ac-footer__inner {
+  padding: 1.5rem 16px 1.7rem !important;
+}
+
+.ac-footer__copyright {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 0;
+  font-size: 0.82rem;
+  color: #71717a;
+  line-height: 1.6;
+}
+
+.ac-footer__copy-year {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-variant-numeric: tabular-nums;
+  color: #a1a1aa;
+}
+
+.ac-footer__copy-sep {
+  color: #52525b;
+}
+
+.ac-footer__copy-brand {
+  color: #ffffff;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+/* === END PATCH 5.13.2 === */
+
+/* === PATCH 5.13.4: ZERO MARGIN ON .ac-course-shell & .ac-footer__socials BOTTOM === */
+.ac-course-shell {
+  margin: 0 !important;
+}
+
+.ac-footer__socials {
+  margin-bottom: 0 !important;
+}
+/* === END PATCH 5.13.4 === */
