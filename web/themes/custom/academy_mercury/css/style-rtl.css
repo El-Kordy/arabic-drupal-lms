@@ -6413,3 +6413,215 @@ button.ac-item-check.is-completed:hover svg circle {
   line-height: 1.2 !important;
 }
 /* === END PATCH 5.8 === */
+
+/* === PATCH 5.9: MINIMALIST COURSE CURRICULUM ACCORDION (COMMAND CENTER 1:1) === */
+.ac-curriculum-modules {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  width: 100%;
+}
+
+.ac-curriculum-modules .ac-module-card {
+  border-radius: 12px !important;
+  border: 1px solid #e5e7eb !important;
+  background-color: #fafafa !important;
+  overflow: hidden !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+.ac-curriculum-modules .ac-module-card__header {
+  width: 100% !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 0.65rem !important;
+  padding: 0.75rem 0.95rem !important;
+  background-color: #fafafa !important;
+  border: 0 !important;
+  text-align: start !important;
+  cursor: pointer !important;
+  transition: background-color 150ms ease !important;
+}
+
+.ac-curriculum-modules .ac-module-card__header:hover {
+  background-color: #f4f5f5 !important;
+}
+
+.ac-curriculum-modules .ac-module-card__header-main {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.ac-curriculum-modules .ac-module-card__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: #71717a;
+  line-height: 1.3;
+}
+
+.ac-curriculum-modules .ac-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+  direction: ltr;
+  unicode-bidi: isolate;
+}
+
+.ac-curriculum-modules .ac-module-card__title {
+  display: block;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.45;
+  word-break: break-word;
+}
+
+.ac-curriculum-modules .ac-module-card__chevron {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: #71717a;
+  transition: transform 200ms ease;
+  margin: 0 !important;
+}
+
+.ac-curriculum-modules .ac-module-card.is-open .ac-module-card__chevron,
+.ac-curriculum-modules .ac-module-card__header[aria-expanded="true"] .ac-module-card__chevron {
+  transform: rotate(180deg);
+}
+
+.ac-curriculum-modules .ac-module-card__panel {
+  border-top: 1px solid #ececec;
+  background-color: #ffffff;
+}
+
+.ac-curriculum-modules .ac-module-card__panel[hidden] {
+  display: none !important;
+}
+
+.ac-curriculum-modules .ac-module-lessons {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.ac-curriculum-modules .ac-module-lesson {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.65rem !important;
+  padding: 0.72rem 0.95rem !important;
+  background-color: #ffffff !important;
+  border-top: 1px solid #f4f5f5 !important;
+  transition: background-color 150ms ease !important;
+}
+
+.ac-curriculum-modules .ac-module-lesson:first-child {
+  border-top: 0 !important;
+}
+
+.ac-curriculum-modules .ac-module-lesson:hover {
+  background-color: rgba(244, 245, 245, 0.7) !important;
+}
+
+.ac-curriculum-modules .ac-lesson-check {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  margin-top: 2px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #d4d4d8;
+  transition: color 150ms ease, transform 120ms ease;
+}
+
+.ac-curriculum-modules .ac-lesson-check:hover {
+  color: #71717a;
+}
+
+.ac-curriculum-modules .ac-lesson-check:active {
+  transform: scale(0.92);
+}
+
+.ac-curriculum-modules .ac-lesson-check__icon--checked {
+  display: none;
+}
+
+.ac-curriculum-modules .ac-module-lesson.is-completed .ac-lesson-check,
+.ac-curriculum-modules .ac-lesson-check.is-completed,
+.ac-curriculum-modules .ac-lesson-check[aria-pressed="true"] {
+  color: #18181b;
+}
+
+.ac-curriculum-modules .ac-module-lesson.is-completed .ac-lesson-check__icon--unchecked,
+.ac-curriculum-modules .ac-lesson-check.is-completed .ac-lesson-check__icon--unchecked,
+.ac-curriculum-modules .ac-lesson-check[aria-pressed="true"] .ac-lesson-check__icon--unchecked {
+  display: none;
+}
+
+.ac-curriculum-modules .ac-module-lesson.is-completed .ac-lesson-check__icon--checked,
+.ac-curriculum-modules .ac-lesson-check.is-completed .ac-lesson-check__icon--checked,
+.ac-curriculum-modules .ac-lesson-check[aria-pressed="true"] .ac-lesson-check__icon--checked {
+  display: block;
+}
+
+.ac-curriculum-modules .ac-lesson-content {
+  min-width: 0;
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none !important;
+  color: inherit;
+}
+
+.ac-curriculum-modules .ac-lesson-title {
+  font-size: 0.84rem;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #18181b;
+  transition: color 150ms ease;
+}
+
+.ac-curriculum-modules .ac-module-lesson.is-completed .ac-lesson-title {
+  color: #52525b;
+  font-weight: 400;
+  text-decoration: line-through;
+}
+
+.ac-curriculum-modules .ac-lesson-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: #71717a;
+  line-height: 1.35;
+}
+
+.ac-curriculum-modules .ac-lesson-meta svg {
+  flex-shrink: 0;
+  color: #71717a;
+}
+
+.ac-curriculum-modules .ac-module-lessons__empty {
+  padding: 0.9rem 1rem;
+  font-size: 0.82rem;
+  color: #71717a;
+}
+/* === END PATCH 5.9 === */

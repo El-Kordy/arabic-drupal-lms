@@ -1037,3 +1037,70 @@
   });
 })();
 /* === END PATCH 5.4 === */
+
+/* === PATCH 5.9: MINIMALIST ACCORDION + LIVE COUNTER SYNC === */
+(function () {
+  if (window.__acPatch59Init) return;
+  window.__acPatch59Init = true;
+
+  // 1. Clean accordion toggle
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-ac-acc-toggle]');
+    if (!btn) return;
+    var card = btn.closest('[data-ac-module-card]');
+    var panelId = btn.getAttribute('aria-controls');
+    var panel = panelId ? document.getElementById(panelId) : null;
+    if (!panel) return;
+    var isOpen = btn.getAttribute('aria-expanded') === 'true';
+    var nextOpen = !isOpen;
+    btn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+    panel.hidden = !nextOpen;
+    if (card) card.classList.toggle('is-open', nextOpen);
+  });
+
+  // 2. Keep module X/Y header counter & row completion classes in sync with check/uncheck AJAX
+  function syncModuleCounters() {
+    document.querySelectorAll('[data-ac-module-card]').forEach(function (card) {
+      var rows = card.querySelectorAll('.ac-module-lesson');
+      var done = 0;
+      rows.forEach(function (row) {
+        var btn = row.querySelector('[data-ac-toggle-item]');
+        var isDone =
+          row.classList.contains('is-completed') ||
+          (btn && (btn.classList.contains('is-completed') || btn.getAttribute('aria-pressed') === 'true' || btn.getAttribute('data-completed') === '1'));
+        if (row.classList.contains('is-completed') !== !!isDone) {
+          row.classList.toggle('is-completed', !!isDone);
+        }
+        if (isDone) done++;
+      });
+      var counter = card.querySelector('[data-ac-module-counter]');
+      if (counter) {
+        var nextText = done + '/' + rows.length;
+        if (counter.textContent !== nextText) {
+          counter.textContent = nextText;
+        }
+      }
+    });
+  }
+
+  function initCounterObserver() {
+    var root = document.querySelector('.ac-curriculum-modules');
+    if (!root) return;
+    syncModuleCounters();
+    var observer = new MutationObserver(function () {
+      syncModuleCounters();
+    });
+    observer.observe(root, {
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['class', 'aria-pressed', 'data-completed'],
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initCounterObserver);
+  } else {
+    initCounterObserver();
+  }
+})();
+/* === END PATCH 5.9 === */
