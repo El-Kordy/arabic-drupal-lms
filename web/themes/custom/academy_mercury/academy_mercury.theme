@@ -529,6 +529,8 @@ function academy_mercury_theme_suggestions_page_alter(array &$suggestions, array
  * Implements hook_preprocess_page().
  */
 function academy_mercury_preprocess_page(array &$variables): void {
+  $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url(); // PATCH 5.13.1 PAGE_BRAND_LOGO
+  if (empty($variables['ac_brand_logo_url'])) { $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url(); } // PATCH 5.13
   $route_name = (string) \Drupal::routeMatch()->getRouteName();
   $group = \Drupal::routeMatch()->getParameter('group');
   if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
@@ -832,3 +834,31 @@ function _academy_mercury_build_course_modules(\Drupal\group\Entity\GroupInterfa
   return $modules;
 }
 // === END PATCH 5: MODULE ACCORDION DATA ===
+
+// === PATCH 5.13: GLOBAL BRAND LOGO RESOLVER ===
+if (!function_exists('_academy_mercury_resolve_brand_logo_url')) {
+  function _academy_mercury_resolve_brand_logo_url(): string {
+    static $cached = NULL;
+    if ($cached !== NULL) {
+      return $cached;
+    }
+    $cached = '';
+    try {
+      $user = \Drupal::entityTypeManager()->getStorage('user')->load(1);
+      if ($user && $user->hasField('user_picture') && !$user->get('user_picture')->isEmpty() && $user->get('user_picture')->entity) {
+        $cached = \Drupal::service('file_url_generator')->generateString($user->get('user_picture')->entity->getFileUri());
+      }
+      if ($cached === '') {
+        $logo_setting = theme_get_setting('logo.url');
+        if (is_string($logo_setting) && $logo_setting !== '') {
+          $cached = $logo_setting;
+        }
+      }
+    }
+    catch (\Throwable $e) {
+      $cached = '';
+    }
+    return $cached;
+  }
+}
+// === END PATCH 5.13 HELPER ===

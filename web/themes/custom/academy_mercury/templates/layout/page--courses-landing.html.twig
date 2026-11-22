@@ -8,7 +8,7 @@
   <header class="academy-topbar" role="banner">
     <div class="academy-topbar__start">
       <a href="{{ path('<front>') }}" class="academy-brand" aria-label="{{ academy_site_name }}">
-        <span class="academy-brand__mark" aria-hidden="true">أك</span>
+        <span class="academy-brand__mark" aria-hidden="true">{% if ac_brand_logo_url %}<img src="{{ ac_brand_logo_url }}" alt="webnd.me" class="ac-brand-logo-img" />{% else %}W{% endif %}</span>
         <span class="academy-brand__name">{{ academy_site_name }}</span>
       </a>
       <span class="academy-topbar__sep" aria-hidden="true">/</span>
