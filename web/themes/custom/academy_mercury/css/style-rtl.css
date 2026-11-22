@@ -7515,3 +7515,9 @@ footer.ac-footer,
   to { opacity: 1; transform: translateY(0); }
 }
 /* === END PATCH 5.16 === */
+
+/* === Patch: .ac-main-stage top spacing === */
+.ac-main-stage {
+  margin-top: 40px;
+}
+/* === End Patch: .ac-main-stage top spacing === */
