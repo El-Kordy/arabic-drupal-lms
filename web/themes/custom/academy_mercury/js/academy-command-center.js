@@ -1237,3 +1237,69 @@
   }, true);
 })();
 /* === END PATCH 5.17 === */
+
+/* === ACADEMY-DRAWER-MUTUAL-TOGGLE-START === */
+(function () {
+  if (window.__acDrawerMutualToggleInit) return;
+  window.__acDrawerMutualToggleInit = true;
+
+  function getAiDrawer() {
+    return document.querySelector('.ac-ai-drawer, #ac-ai-drawer');
+  }
+
+  function isAiOpen(drawer) {
+    if (!drawer) return false;
+    return (
+      drawer.classList.contains('is-open') ||
+      drawer.classList.contains('open') ||
+      drawer.classList.contains('is-active') ||
+      drawer.classList.contains('ac-ai-drawer--open') ||
+      drawer.getAttribute('aria-hidden') === 'false' ||
+      drawer.getAttribute('data-open') === 'true' ||
+      document.body.classList.contains('ac-ai-open')
+    );
+  }
+
+  function closeAiDrawer(drawer) {
+    if (!drawer) return;
+    var closeBtn = drawer.querySelector(
+      '#ac-ai-close, .ac-ai-drawer__close, [data-ac-ai-close], button[aria-label*="إغلاق"], button[aria-label*="Close"]'
+    );
+    if (closeBtn) {
+      closeBtn.click();
+    }
+    drawer.classList.remove('is-open', 'open', 'is-active', 'ac-ai-drawer--open');
+    drawer.setAttribute('aria-hidden', 'true');
+    drawer.removeAttribute('data-open');
+    document.body.classList.remove('ac-ai-open');
+    var aiBtn = document.querySelector('#ac-ai-trigger, .ac-nav-ai-btn, .ac-topnav__ai-btn');
+    if (aiBtn) aiBtn.setAttribute('aria-expanded', 'false');
+  }
+
+  document.addEventListener(
+    'click',
+    function (e) {
+      var t = e.target;
+      if (!t || typeof t.closest !== 'function') return;
+
+      var aiDrawer = getAiDrawer();
+      if (!aiDrawer || !isAiOpen(aiDrawer)) return;
+
+      // 1. Clicking AI button while AI drawer is open -> close it
+      if (t.closest('#ac-ai-trigger, .ac-nav-ai-btn, .ac-topnav__ai-btn')) {
+        e.preventDefault();
+        e.stopImmediatePropagation();
+        e.stopPropagation();
+        closeAiDrawer(aiDrawer);
+        return;
+      }
+
+      // 2. Clicking Menu button while AI drawer is open -> close AI first, then let Menu open
+      if (t.closest('.ac-burger-toggle, #ac-burger-toggle, [data-ac-drawer-toggle], button[aria-controls*="drawer"], .ac-nav-burger')) {
+        closeAiDrawer(aiDrawer);
+      }
+    },
+    true
+  );
+})();
+/* === ACADEMY-DRAWER-MUTUAL-TOGGLE-END === */

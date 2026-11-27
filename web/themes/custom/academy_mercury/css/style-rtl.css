@@ -8046,3 +8046,69 @@ samp,
   font-family: var(--ac-font-mono) !important;
 }
 /* === ACADEMY-FONT-PLUS-JAKARTA-END === */
+
+/* === ACADEMY-OFFCANVAS-600-768-START === */
+.ac-ai-msg {
+  font-weight: 500 !important;
+}
+
+@media (min-width: 500px) and (max-width: 768px) {
+  /* Off-canvas menu (.ac-mobile-drawer / .ac-drawer): 50% width starting at 500px */
+  .ac-mobile-drawer,
+  .ac-drawer {
+    width: 50% !important;
+    max-width: 50% !important;
+    min-width: 0 !important;
+  }
+
+  .ac-mobile-drawer a,
+  .ac-mobile-drawer li,
+  .ac-mobile-drawer button,
+  .ac-drawer a,
+  .ac-drawer li,
+  .ac-drawer button,
+  .ac-drawer [class*="link"],
+  .ac-drawer [class*="item"] {
+    font-weight: 500 !important;
+  }
+}
+
+@media (min-width: 600px) and (max-width: 768px) {
+  /* AI off-canvas (.ac-ai-drawer): 65% width, smooth left -> right slide open & close */
+  .ac-ai-drawer,
+  .ac-ai-drawer[hidden] {
+    display: flex !important;
+    width: 65% !important;
+    max-width: 65% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    will-change: transform, opacity;
+    transform: translateX(-100%) !important;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms ease,
+      visibility 0s linear 380ms !important;
+  }
+
+  .ac-ai-drawer--open,
+  .ac-ai-drawer.is-active,
+  .ac-ai-drawer.is-open,
+  .ac-ai-drawer.open,
+  .ac-ai-drawer[aria-hidden="false"],
+  .ac-ai-drawer[data-open="true"],
+  body.ac-ai-open .ac-ai-drawer {
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease,
+      visibility 0s linear 0s !important;
+  }
+}
+/* === ACADEMY-OFFCANVAS-600-768-END === */
