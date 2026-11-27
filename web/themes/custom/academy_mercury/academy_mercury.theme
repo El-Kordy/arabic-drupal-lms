@@ -619,6 +619,9 @@ function academy_mercury_preprocess_page(array &$variables): void {
     }
   }
   catch (\Throwable $e) {}
+  if (file_exists(DRUPAL_ROOT . '/themes/custom/academy_mercury/images/logo-transparent.png')) {
+    $ac_logo_url = '/themes/custom/academy_mercury/images/logo-transparent.png';
+  }
   $variables['ac_brand_logo_url'] = $ac_logo_url;
 }
 
@@ -832,6 +835,10 @@ if (!function_exists('_academy_mercury_resolve_brand_logo_url')) {
   function _academy_mercury_resolve_brand_logo_url(): string {
     static $cached = NULL;
     if ($cached !== NULL) {
+      return $cached;
+    }
+    if (file_exists(DRUPAL_ROOT . '/themes/custom/academy_mercury/images/logo-transparent.png')) {
+      $cached = '/themes/custom/academy_mercury/images/logo-transparent.png?v=2';
       return $cached;
     }
     $cached = '';

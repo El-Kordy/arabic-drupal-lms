@@ -7521,3 +7521,499 @@ footer.ac-footer,
   margin-top: 40px;
 }
 /* === End Patch: .ac-main-stage top spacing === */
+
+
+/* === ACADEMY-MOBILE-NAV-SIZE-START === */
+/* 40px transparent brand logo — no gray box, border, or padding */
+.ac-topnav__brand {
+  background: transparent !important;
+  border: 0 !important;
+  padding: 0 !important;
+}
+
+.ac-topnav__logo-img,
+.ac-topnav__brand img {
+  width: 40px !important;
+  height: 40px !important;
+  max-width: 40px !important;
+  max-height: 40px !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  object-fit: contain !important;
+  display: block;
+}
+
+:is(html.dark, [data-theme="dark"], body.ac-dark) .ac-topnav__logo-img,
+:is(html.dark, [data-theme="dark"], body.ac-dark) .ac-topnav__brand img {
+  filter: invert(1) brightness(1.1);
+}
+
+/* Mobile Navbar (< 1024px): compact 30px icons inside .ac-topnav__tools */
+@media (max-width: 1023px) {
+  .ac-topnav__tools {
+    gap: 6px !important;
+    align-items: center !important;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn,
+  .ac-topnav__tools .ac-search-trigger {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    padding: 0 !important;
+    border-radius: 7px !important;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn--google svg {
+    width: 14px !important;
+    height: 14px !important;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn--theme svg,
+  .ac-topnav__tools .ac-search-trigger__icon {
+    width: 15px !important;
+    height: 15px !important;
+  }
+
+  .ac-topnav__tools .ac-nav-divider {
+    height: 16px !important;
+    margin-inline: 1px !important;
+  }
+
+  .ac-topnav__tools .ac-nav-ai-btn {
+    height: 30px !important;
+    min-height: 30px !important;
+    min-width: 34px !important;
+    padding: 0 7px !important;
+    border-radius: 7px !important;
+  }
+
+  .ac-topnav__tools .ac-nav-ai-btn svg {
+    width: 19px !important;
+    height: 16px !important;
+  }
+
+  /* Shrink animated SVG burger proportionally to 30px without clipping its morph path */
+  .ac-topnav__tools .ac-burger-toggle {
+    width: 30px !important;
+    height: 30px !important;
+    min-width: 30px !important;
+    min-height: 30px !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ac-topnav__tools .ac-burger-toggle > div {
+    transform: scale(0.72) !important;
+    transform-origin: center center !important;
+  }
+}
+/* === ACADEMY-MOBILE-NAV-SIZE-END === */
+
+
+
+
+
+
+/* === ACADEMY-BREADCRUMB-450-ALIGN-START === */
+/* 1. Breadcrumb breakpoints: hidden <450px, 0px padding 450px–459px, 6px padding 460px+, Home icon 501px+ */
+@media (max-width: 449px) {
+  .ac-region-breadcrumb {
+    display: none !important;
+  }
+}
+
+@media (min-width: 450px) {
+  .ac-region-breadcrumb {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+  }
+}
+
+@media (min-width: 450px) and (max-width: 523px) {
+  .ac-breadcrumb__item--home {
+    display: none !important;
+  }
+
+  .ac-breadcrumb__list {
+    font-size: 0.76rem !important;
+    gap: 0.25rem !important;
+  }
+}
+
+@media (min-width: 524px) {
+  .ac-breadcrumb__item--home {
+    display: inline-flex !important;
+  }
+}
+
+/* 2. Single shared site-wide rail */
+.ac-content-stage.ac-region-breadcrumb,
+.ac-content-stage.ac-region-content {
+  padding-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ac-region-breadcrumb {
+  margin-top: 0 !important;
+  margin-bottom: 0.65rem !important;
+}
+
+.ac-region-breadcrumb .block-system-breadcrumb-block,
+body.academy-lms-course-page .block-system-breadcrumb-block {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* 0px inline padding at 450px–459px so full title fits without ellipsis; 6px optical inset from 460px+ */
+.ac-region-breadcrumb .ac-breadcrumb,
+body.academy-lms-course-page .ac-breadcrumb {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 460px) {
+  .ac-region-breadcrumb .ac-breadcrumb,
+  body.academy-lms-course-page .ac-breadcrumb {
+    padding-inline: 6px !important;
+  }
+}
+
+.ac-breadcrumb__list {
+  width: 100% !important;
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 0.3rem !important;
+  padding-inline: 0 !important;
+  margin: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ac-breadcrumb__link--home {
+  padding-inline: 0 !important;
+  padding-block: 0.15rem !important;
+}
+
+/* Single-line ellipsis safety net on mobile/small tablets (450px–767px) */
+@media (min-width: 450px) and (max-width: 767px) {
+  .ac-breadcrumb__list {
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+
+  .ac-breadcrumb__item {
+    flex-shrink: 0 !important;
+  }
+
+  .ac-breadcrumb__item:last-child {
+    flex: 0 1 auto !important;
+    min-width: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .ac-breadcrumb__current {
+    display: block !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Keep main card wrappers flush with .ac-content-stage across all pages */
+.ac-region-content .region-content,
+.ac-region-content .ac-course-shell,
+body.academy-lms-course-page .ac-course-page,
+body.academy-lms-course-page .ac-course-shell {
+  width: 100% !important;
+  max-width: 100% !important;
+  padding-inline: 0 !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+.ac-course-hero,
+.ac-region-content > .region-content > .ac-card {
+  margin-inline: 0 !important;
+}
+/* === ACADEMY-BREADCRUMB-450-ALIGN-END === */
+
+/* === ACADEMY-NAV-BORDERLESS-ICONS-START === */
+.ac-nav-ai-btn,
+.ac-topnav__ai-btn,
+.ac-nav-icon-btn--login,
+.ac-nav-icon-btn--google {
+  border: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #18181B !important;
+}
+
+.ac-nav-ai-btn:hover,
+.ac-topnav__ai-btn:hover,
+.ac-nav-icon-btn--login:hover,
+.ac-nav-icon-btn--google:hover {
+  background: #F4F5F5 !important;
+}
+
+.ac-nav-ai-btn svg,
+.ac-topnav__ai-btn svg {
+  width: 20px;
+  height: 17px;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .ac-nav-ai-btn svg,
+  .ac-topnav__ai-btn svg {
+    width: 22px;
+    height: 18px;
+  }
+}
+/* === ACADEMY-NAV-BORDERLESS-ICONS-END === */
+
+/* === ACADEMY-LOGIN-BTN-SWEEP-START === */
+.ac-course-hero__cta-primary .ac-btn-primary,
+a.ac-btn-primary[href*="/user/login"],
+a.ac-btn[href*="/user/login"],
+.ac-topnav__auth .ac-topnav__btn--primary,
+.ac-topnav__auth a[href*="/user/login"]:not(.ac-nav-icon-btn),
+.ac-mobile-drawer__auth .ac-topnav__btn--primary,
+.ac-mobile-drawer__auth a[href*="/user/login"],
+.user-login-form .form-submit {
+  position: relative !important;
+  overflow: hidden !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background-color: #F2F2F2 !important;
+  background-image: linear-gradient(#18181B, #18181B) !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: 0% 100% !important;
+  color: #0f172a !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  padding: 14px 20px 12px 20px !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  transition: background-size 550ms cubic-bezier(0.22, 1, 0.36, 1), color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.ac-course-hero__cta-primary .ac-btn-primary:hover,
+.ac-course-hero__cta-primary .ac-btn-primary:focus-visible,
+.ac-course-hero__cta-primary .ac-btn-primary:active,
+a.ac-btn-primary[href*="/user/login"]:hover,
+a.ac-btn-primary[href*="/user/login"]:focus-visible,
+a.ac-btn-primary[href*="/user/login"]:active,
+a.ac-btn[href*="/user/login"]:hover,
+a.ac-btn[href*="/user/login"]:focus-visible,
+a.ac-btn[href*="/user/login"]:active,
+.ac-topnav__auth .ac-topnav__btn--primary:hover,
+.ac-topnav__auth .ac-topnav__btn--primary:focus-visible,
+.ac-topnav__auth .ac-topnav__btn--primary:active,
+.ac-topnav__auth a[href*="/user/login"]:not(.ac-nav-icon-btn):hover,
+.ac-topnav__auth a[href*="/user/login"]:not(.ac-nav-icon-btn):focus-visible,
+.ac-topnav__auth a[href*="/user/login"]:not(.ac-nav-icon-btn):active,
+.ac-mobile-drawer__auth .ac-topnav__btn--primary:hover,
+.ac-mobile-drawer__auth .ac-topnav__btn--primary:focus-visible,
+.ac-mobile-drawer__auth .ac-topnav__btn--primary:active,
+.ac-mobile-drawer__auth a[href*="/user/login"]:hover,
+.ac-mobile-drawer__auth a[href*="/user/login"]:focus-visible,
+.ac-mobile-drawer__auth a[href*="/user/login"]:active,
+.user-login-form .form-submit:hover,
+.user-login-form .form-submit:focus-visible,
+.user-login-form .form-submit:active {
+  background-color: #F2F2F2 !important;
+  background-image: linear-gradient(#18181B, #18181B) !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: 100% 100% !important;
+  color: #FFFFFF !important;
+  opacity: 1 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-course-hero__cta-primary .ac-btn-primary,
+a.ac-btn-primary[href*="/user/login"],
+a.ac-btn[href*="/user/login"],
+.ac-topnav__auth .ac-topnav__btn--primary,
+.ac-topnav__auth a[href*="/user/login"]:not(.ac-nav-icon-btn),
+.ac-mobile-drawer__auth .ac-topnav__btn--primary,
+.ac-mobile-drawer__auth a[href*="/user/login"],
+.user-login-form .form-submit {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* === ACADEMY-LOGIN-BTN-SWEEP-END === */
+
+/* === ACADEMY-MAIN-STAGE-MARGIN-START === */
+.ac-main-stage {
+  margin: 0 !important;
+}
+/* === ACADEMY-MAIN-STAGE-MARGIN-END === */
+
+/* === ACADEMY-HERO-DESC-PADDING-START === */
+.ac-course-hero__desc {
+  padding-left: 20px !important;
+  padding-right: 20px !important;
+}
+/* === ACADEMY-HERO-DESC-PADDING-END === */
+
+/* === ACADEMY-SHARE-DROPDOWN-SMOOTH-START === */
+.ac-course-hero__share-menu,
+.ac-course-share__dropdown,
+.ac-course-share__menu,
+.ac-share-dropdown,
+.ac-share-menu,
+.ac-share-popover {
+  transform-origin: top left !important;
+  will-change: opacity, transform;
+  transition:
+    opacity 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    display 380ms allow-discrete !important;
+  animation-duration: 380ms !important;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.ac-course-hero__share-menu[hidden],
+.ac-course-share__dropdown[hidden],
+.ac-course-share__menu[hidden],
+.ac-share-dropdown[hidden],
+.ac-share-menu[hidden],
+.ac-share-popover[hidden] {
+  opacity: 0 !important;
+  transform: translateY(-8px) scale(0.97) !important;
+  pointer-events: none !important;
+}
+
+@starting-style {
+  .ac-course-hero__share-menu:not([hidden]),
+.ac-course-hero__share-menu.is-open,
+.ac-course-hero__share-menu.open,
+.ac-course-hero__share-menu[data-open="true"],
+details[open] > .ac-course-hero__share-menu,
+.ac-course-share__dropdown:not([hidden]),
+.ac-course-share__dropdown.is-open,
+.ac-course-share__dropdown.open,
+.ac-course-share__dropdown[data-open="true"],
+details[open] > .ac-course-share__dropdown,
+.ac-course-share__menu:not([hidden]),
+.ac-course-share__menu.is-open,
+.ac-course-share__menu.open,
+.ac-course-share__menu[data-open="true"],
+details[open] > .ac-course-share__menu,
+.ac-share-dropdown:not([hidden]),
+.ac-share-dropdown.is-open,
+.ac-share-dropdown.open,
+.ac-share-dropdown[data-open="true"],
+details[open] > .ac-share-dropdown,
+.ac-share-menu:not([hidden]),
+.ac-share-menu.is-open,
+.ac-share-menu.open,
+.ac-share-menu[data-open="true"],
+details[open] > .ac-share-menu,
+.ac-share-popover:not([hidden]),
+.ac-share-popover.is-open,
+.ac-share-popover.open,
+.ac-share-popover[data-open="true"],
+details[open] > .ac-share-popover {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-course-hero__share-menu,
+.ac-course-share__dropdown,
+.ac-course-share__menu,
+.ac-share-dropdown,
+.ac-share-menu,
+.ac-share-popover {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+/* === ACADEMY-SHARE-DROPDOWN-SMOOTH-END === */
+
+/* === ACADEMY-FOOTER-LOGO-WHITE-START === */
+.ac-footer__logo-img,
+.ac-footer__brand img,
+.ac-footer img[class*="logo"],
+footer .ac-topnav__logo-img,
+footer.ac-footer img.ac-brand-logo {
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+  filter: brightness(0) invert(1) !important;
+}
+/* === ACADEMY-FOOTER-LOGO-WHITE-END === */
+
+/* === ACADEMY-HERO-H1-ORPHAN-DOT-START === */
+.ac-course-hero h1,
+.ac-course-hero__title {
+  text-wrap: balance !important;
+  word-break: normal !important;
+  overflow-wrap: break-word !important;
+}
+/* === ACADEMY-HERO-H1-ORPHAN-DOT-END === */
+
+/* === ACADEMY-MAIN-STAGE-PAD-500-START === */
+@media (min-width: 500px) and (max-width: 767px) {
+  .ac-main-stage {
+    padding-left: calc(1.25rem + 0.25rem) !important;
+    padding-right: calc(1.25rem + 0.25rem) !important;
+  }
+}
+/* === ACADEMY-MAIN-STAGE-PAD-500-END === */
+
+/* === ACADEMY-HERO-SINGLE-COL-START === */
+.ac-course-hero__grid,
+body.academy-lms-course-page .ac-course-hero__grid {
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) !important;
+  grid-template-areas:
+    "title"
+    "media"
+    "body" !important;
+  gap: 1rem !important;
+  align-items: start !important;
+}
+
+.ac-course-hero__title,
+body.academy-lms-course-page .ac-course-hero__title {
+  grid-area: title !important;
+}
+
+.ac-course-hero__media,
+body.academy-lms-course-page .ac-course-hero__media {
+  grid-area: media !important;
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+.ac-course-hero__body,
+body.academy-lms-course-page .ac-course-hero__body {
+  grid-area: body !important;
+}
+/* === ACADEMY-HERO-SINGLE-COL-END === */
