@@ -218,3 +218,13 @@ a.btn-academy:hover {
   background-color: #2563eb;
 }
 /* === ACADEMY-UI-STYLES-END === */
+
+/* === ACADEMY-FONT-PLUS-JAKARTA-START === */
+.ck-content {
+  font-family: 'Plus Jakarta Sans', 'Tajawal', system-ui, -apple-system, sans-serif !important;
+}
+.ck-content code,
+.ck-content pre {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
+}
+/* === ACADEMY-FONT-PLUS-JAKARTA-END === */

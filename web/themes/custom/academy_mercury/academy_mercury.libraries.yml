@@ -2,7 +2,7 @@ global:
   version: 1.1.0
   css:
     theme:
-      https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap: { type: external, minified: true }
+      https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap: { type: external, minified: true }
       css/style-rtl.css: { weight: 200 }
   js:
     js/academy-command-center.js: {}

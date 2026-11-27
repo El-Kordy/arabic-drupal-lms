@@ -8017,3 +8017,32 @@ body.academy-lms-course-page .ac-course-hero__body {
   grid-area: body !important;
 }
 /* === ACADEMY-HERO-SINGLE-COL-END === */
+
+/* === ACADEMY-FONT-PLUS-JAKARTA-START === */
+:root {
+  --ac-font-sans: 'Plus Jakarta Sans', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --ac-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+h1, h2, h3, h4, h5, h6,
+.ac-topnav,
+.ac-breadcrumb,
+.ac-course-hero,
+.ac-footer {
+  font-family: var(--ac-font-sans) !important;
+}
+
+code,
+pre,
+kbd,
+samp,
+.font-mono {
+  font-family: var(--ac-font-mono) !important;
+}
+/* === ACADEMY-FONT-PLUS-JAKARTA-END === */
