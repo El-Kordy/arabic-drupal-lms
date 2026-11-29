@@ -6,3 +6,17 @@ login_ux:
       css/login-ux.css: {}
   js:
     js/login-ux.js: {}
+
+admin_tajawal:
+  version: 1.0.0
+  css:
+    theme:
+      'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap': { type: external, minified: true }
+      css/admin-tajawal.css: { weight: 200 }
+
+admin_toolbar_tajawal:
+  version: 1.0.0
+  css:
+    theme:
+      'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap': { type: external, minified: true }
+      css/admin-toolbar-tajawal.css: { weight: 200 }

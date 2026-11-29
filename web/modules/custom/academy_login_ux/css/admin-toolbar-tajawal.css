@@ -1,0 +1,11 @@
+/* Tajawal for the Gin / Drupal Navigation admin bar on frontend pages */
+.admin-toolbar,
+.admin-toolbar *,
+#toolbar-administration,
+#toolbar-administration *,
+.gin-secondary-toolbar,
+.gin-secondary-toolbar * {
+  --admin-toolbar-font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --gin-font: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}

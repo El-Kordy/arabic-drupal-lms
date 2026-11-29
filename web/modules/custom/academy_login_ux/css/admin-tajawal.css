@@ -1,0 +1,47 @@
+/* Tajawal typography across the entire Gin admin dashboard */
+:root {
+  --gin-font: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --admin-toolbar-font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --drupal-admin-font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+html,
+body,
+input,
+select,
+textarea,
+button,
+.admin-toolbar,
+.gin-secondary-toolbar,
+.ui-widget,
+.ui-dialog,
+.ck-editor__editable,
+.ck.ck-reset,
+.ck.ck-reset_all {
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+}
+
+/* Preserve monospace for code, machine names, and logs */
+code,
+pre,
+kbd,
+samp,
+.machine-name-value,
+.font-mono,
+.views-ui-display-tab-bucket .views-display-setting code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+}
+
+/* Prevent negative Latin letter-spacing from breaking connected Arabic glyphs */
+html[dir="rtl"] h1,
+html[dir="rtl"] h2,
+html[dir="rtl"] h3,
+html[dir="rtl"] h4,
+html[dir="rtl"] .page-title,
+html[dir="rtl"] .gin-breadcrumb,
+html[dir="rtl"] .button,
+html[dir="rtl"] .tabs__link,
+html[dir="rtl"] .toolbar-button,
+html[dir="rtl"] label {
+  letter-spacing: 0 !important;
+}

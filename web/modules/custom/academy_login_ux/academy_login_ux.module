@@ -47,26 +47,6 @@ function _academy_login_ux_get_flood_expiration(): int {
 /**
  * Implements hook_page_attachments().
  */
-function academy_login_ux_page_attachments(array &$attachments) {
-  $attachments['#attached']['library'][] = 'academy_login_ux/login_ux';
-
-  $route = \Drupal::routeMatch()->getRouteName();
-  $path = \Drupal::request()->getPathInfo();
-  $flood_exp = 0;
-
-  if (in_array($route, ['user.login', 'user.pass', 'user.register'], TRUE) || str_starts_with($path, '/user')) {
-    $attachments['#cache']['max-age'] = 0;
-    $flood_exp = _academy_login_ux_get_flood_expiration();
-  }
-
-  $attachments['#attached']['drupalSettings']['academyLoginUx'] = [
-    'logoUrl' => _academy_login_ux_get_logo_url(),
-    'floodExpiresAt' => $flood_exp,
-    'serverNow' => \Drupal::time()->getRequestTime(),
-    'floodWindow' => (int) (\Drupal::config('user.flood')->get('user_window') ?: 900),
-  ];
-}
-
 /**
  * Implements hook_form_user_login_form_alter().
  */
@@ -123,5 +103,108 @@ function academy_login_ux_preprocess_page(array &$variables) {
     $variables['icon_default'] = FALSE;
     $variables['icon_path'] = $logo_url;
     $variables['brand_image'] = $logo_url;
+  }
+}
+
+/**
+ * Implements hook_page_attachments().
+ *
+ * Loads Tajawal font for Arabic across the Gin backend dashboard & admin bar.
+ */
+function academy_login_ux_page_attachments(array &$attachments): void {
+  $theme = \Drupal::theme()->getActiveTheme()->getName();
+  $is_admin = ($theme === 'gin') || \Drupal::service('router.admin_context')->isAdminRoute();
+
+  $user = \Drupal::currentUser();
+  $has_admin_bar = $user->isAuthenticated() && (
+    $user->hasPermission('access toolbar') ||
+    $user->hasPermission('access navigation') ||
+    $user->hasPermission('access administration pages')
+  );
+
+  if (!$is_admin && !$has_admin_bar) {
+    return;
+  }
+
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'preconnect',
+        'href' => 'https://fonts.googleapis.com',
+      ],
+    ],
+    'academy_tajawal_preconnect_1',
+  ];
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'preconnect',
+        'href' => 'https://fonts.gstatic.com',
+        'crossorigin' => 'anonymous',
+      ],
+    ],
+    'academy_tajawal_preconnect_2',
+  ];
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'link',
+      '#attributes' => [
+        'rel' => 'stylesheet',
+        'href' => 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap',
+      ],
+    ],
+    'academy_tajawal_stylesheet',
+  ];
+
+  if ($is_admin) {
+    $css = "html:root, :root, body { --gin-font: Inter, Tajawal, -apple-system, BlinkMacSystemFont, sans-serif !important; --admin-toolbar-font-family: Inter, Tajawal, sans-serif !important; --drupal-admin-font-family: Inter, Tajawal, sans-serif !important; } "
+      . "html, body, html body table, html body th, html body td, html body a, html body p, html body li, html body span, html body label, html body h1, html body h2, html body h3, html body h4, html body input, html body select, html body textarea, html body button, html body .button, html body .admin-toolbar, html body .gin-secondary-toolbar, html body .ui-dialog, html body .ck-editor__editable { font-family: Inter, Tajawal, -apple-system, BlinkMacSystemFont, sans-serif !important; } "
+      . "html body code, html body pre, html body kbd, html body samp, html body .machine-name-value, html body .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; } "
+      . "html[dir=rtl] h1, html[dir=rtl] h2, html[dir=rtl] h3, html[dir=rtl] .page-title, html[dir=rtl] .button, html[dir=rtl] label { letter-spacing: 0 !important; } .ck-editor__editable[contenteditable=true], .ck-content { direction: rtl !important; text-align: right !important; } .ck-editor__editable[contenteditable=true] pre, .ck-editor__editable[contenteditable=true] code, .ck-content pre, .ck-content code { direction: ltr !important; text-align: left !important; }";
+  }
+  else {
+    $css = ".admin-toolbar, .admin-toolbar *, #toolbar-administration, #toolbar-administration *, .gin-secondary-toolbar, .gin-secondary-toolbar * { --admin-toolbar-font-family: Inter, Tajawal, sans-serif !important; --gin-font: Inter, Tajawal, sans-serif !important; font-family: Inter, Tajawal, sans-serif !important; }";
+  }
+
+  $attachments['#attached']['html_head'][] = [
+    [
+      '#tag' => 'style',
+      '#attributes' => ['id' => 'academy-admin-tajawal-style'],
+      '#value' => $css,
+    ],
+    'academy_tajawal_inline_style',
+  ];
+}
+
+/**
+ * Implements hook_editor_js_settings_alter().
+ *
+ * Sets CKEditor 5 content direction to RTL (Arabic) everywhere across the site,
+ * while preserving the toolbar UI language.
+ */
+function academy_login_ux_editor_js_settings_alter(array &$settings): void {
+  if (empty($settings['editor']['formats']) || !is_array($settings['editor']['formats'])) {
+    return;
+  }
+  foreach ($settings['editor']['formats'] as &$format) {
+    if (($format['editor'] ?? '') !== 'ckeditor5') {
+      continue;
+    }
+    $lang = $format['editorSettings']['config']['language'] ?? [];
+    if (is_string($lang)) {
+      $format['editorSettings']['config']['language'] = [
+        'ui' => $lang,
+        'content' => 'ar',
+      ];
+    }
+    else {
+      if (!is_array($lang)) {
+        $lang = [];
+      }
+      $lang['content'] = 'ar';
+      $format['editorSettings']['config']['language'] = $lang;
+    }
   }
 }

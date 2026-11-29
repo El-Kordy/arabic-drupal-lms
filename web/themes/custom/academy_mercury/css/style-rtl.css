@@ -8785,3 +8785,391 @@ input[name^="pass["] {
   unicode-bidi: plaintext;
 }
 /* === ACADEMY-PASSWORD-BIDI-END === */
+
+/* === PATCH 5.20: FOLLOW BTN 12.5PX ALIGN + 5 YELLOW STARS === */
+/* Follow button: 12.5px text optically level with UserPlus icon */
+.ac-author-follow-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  line-height: 1 !important;
+}
+
+.ac-author-follow-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+.ac-author-follow-btn [data-follow-label] {
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  display: inline-block;
+  position: relative;
+  top: 1.5px;
+}
+
+/* 5 small yellow Lucide stars flush on far-right of .ac-course-actions, aligned with divider underneath */
+.ac-course-hero__icon-bar .ac-course-actions {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding-inline: 0 !important;
+  gap: 0.35rem;
+}
+
+.ac-course-hero__icon-bar .ac-course-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  margin-inline-end: auto;
+  line-height: 1;
+}
+
+.ac-course-hero__icon-bar .ac-course-rating__star {
+  display: block;
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+}
+/* === END PATCH 5.20 === */
+
+/* === PATCH 5.21: DYNAMIC COURSE RATING + LOW-RATING #F2F2F2 POPUP === */
+.ac-course-hero__icon-bar .ac-course-rating {
+  display: inline-flex !important;
+  align-items: center !important;
+  flex-wrap: wrap;
+  gap: 6px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  margin-inline-end: auto !important;
+  line-height: 1 !important;
+  user-select: none;
+}
+
+.ac-course-rating__label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #52525b;
+  line-height: 1;
+  position: relative;
+  top: 1px;
+  white-space: nowrap;
+}
+
+.ac-course-rating__stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 1px;
+  touch-action: none;
+  cursor: pointer;
+}
+
+.ac-course-rating__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transition: transform 0.14s ease;
+}
+
+.ac-course-rating__btn:hover {
+  transform: scale(1.14);
+}
+
+.ac-course-rating__btn:focus-visible {
+  outline: 2px solid #18181b;
+  outline-offset: 1px;
+  border-radius: 4px;
+}
+
+.ac-course-rating__btn.is-filled .ac-course-rating__star {
+  fill: #facc15 !important;
+  stroke: #eab308 !important;
+  color: #eab308 !important;
+}
+
+.ac-course-rating__btn:not(.is-filled) .ac-course-rating__star {
+  fill: transparent !important;
+  stroke: #a1a1aa !important;
+  color: #a1a1aa !important;
+}
+
+.ac-course-rating__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  color: #71717a;
+  line-height: 1;
+  position: relative;
+  top: 1px;
+}
+
+.ac-course-rating__status.is-error {
+  color: #b91c1c;
+}
+
+.ac-course-rating__change-btn {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  color: #18181b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ac-course-rating__change-btn:hover {
+  color: #52525b;
+}
+
+/* Low-rating Feedback Popup (#f2f2f2 surface, monochrome design system) */
+.ac-rating-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(24, 24, 27, 0.45);
+  backdrop-filter: blur(2px);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+
+.ac-rating-modal-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ac-rating-modal {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  background: #f2f2f2;
+  border: 1px solid #e4e4e7;
+  border-radius: 18px;
+  padding: 28px 24px 24px;
+  text-align: center;
+  direction: rtl;
+  font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+  box-shadow: 0 22px 50px rgba(24, 24, 27, 0.18);
+  transform: translateY(8px) scale(0.98);
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ac-rating-modal-backdrop.is-open .ac-rating-modal {
+  transform: translateY(0) scale(1);
+}
+
+.ac-rating-modal__close {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: #71717a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.ac-rating-modal__close:hover {
+  background: rgba(24, 24, 27, 0.06);
+  color: #18181b;
+}
+
+.ac-rating-modal__logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  margin: 0 auto 14px;
+  object-fit: contain;
+}
+
+.ac-rating-modal__stars {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.ac-rating-modal__title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 700;
+  color: #18181b;
+  line-height: 1.35;
+}
+
+.ac-rating-modal__desc {
+  margin: 0 0 18px;
+  font-size: 13.5px;
+  line-height: 1.75;
+  color: #52525b;
+}
+
+.ac-rating-modal__textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 10px 12px;
+  border: 1px solid #d4d4d8;
+  border-radius: 10px;
+  background: #ffffff;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.65;
+  direction: rtl;
+  text-align: right;
+  resize: none;
+  box-sizing: border-box;
+  margin-bottom: 16px;
+  transition: border-color 0.15s ease;
+}
+
+.ac-rating-modal__textarea:focus {
+  outline: none;
+  border-color: #18181b;
+}
+
+.ac-rating-modal__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* Matching #f2f2f2 bordered style for BOTH Submit and ? buttons */
+.ac-rating-modal__submit,
+.ac-rating-modal__help-btn {
+  height: 40px;
+  border-radius: 10px;
+  background: #f2f2f2;
+  border: 1px solid #d4d4d8;
+  color: #18181b;
+  font-family: inherit;
+  font-size: 13.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.ac-rating-modal__submit {
+  padding: 0 20px;
+}
+
+.ac-rating-modal__help-btn {
+  min-width: 44px;
+  padding: 0 12px;
+}
+
+.ac-rating-modal__submit:hover,
+.ac-rating-modal__help-btn:hover {
+  background: #e8e8eb;
+  border-color: #a1a1aa;
+}
+
+.ac-rating-modal__help-wrap {
+  position: relative;
+  display: inline-flex;
+}
+
+.ac-rating-modal__help-popover {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  padding-bottom: 10px;
+  z-index: 20;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.ac-rating-modal__help-wrap:hover .ac-rating-modal__help-popover,
+.ac-rating-modal__help-wrap:focus-within .ac-rating-modal__help-popover,
+.ac-rating-modal__help-wrap.is-help-open .ac-rating-modal__help-popover {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translateX(-50%) translateY(0);
+}
+
+.ac-rating-modal__help-card {
+  width: 260px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(24, 24, 27, 0.14);
+}
+
+.ac-rating-modal__help-text {
+  margin: 0 0 10px;
+  font-size: 12.5px;
+  line-height: 1.65;
+  font-weight: 500;
+  color: #3f3f46;
+}
+
+.ac-rating-modal__forum-btn {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 8px;
+  background: #18181b;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.ac-rating-modal__forum-btn:hover {
+  background: #27272a;
+}
+
+.ac-rating-modal__thanks {
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  border-radius: 12px;
+  padding: 14px 16px;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: #18181b;
+}
+/* === END PATCH 5.21 === */
