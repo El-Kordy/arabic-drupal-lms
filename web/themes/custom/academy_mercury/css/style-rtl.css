@@ -4782,6 +4782,7 @@ body,
   text-decoration: underline !important;
   text-underline-offset: 3px;
   text-decoration-thickness: 1.5px;
+  font-size: 14px;
 }
 
 .ac-author-byline__name:hover {
@@ -4818,6 +4819,7 @@ body,
   font-weight: 500 !important;
   text-decoration: none !important;
   color: #18181b !important;
+  font-size: 14px;
 }
 
 .ac-author-byline__name:hover {
