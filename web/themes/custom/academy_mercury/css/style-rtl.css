@@ -8891,18 +8891,6 @@ input[name^="pass["] {
   border-radius: 4px;
 }
 
-.ac-course-rating__btn.is-filled .ac-course-rating__star {
-  fill: #facc15 !important;
-  stroke: #eab308 !important;
-  color: #eab308 !important;
-}
-
-.ac-course-rating__btn:not(.is-filled) .ac-course-rating__star {
-  fill: transparent !important;
-  stroke: #a1a1aa !important;
-  color: #a1a1aa !important;
-}
-
 .ac-course-rating__status {
   display: inline-flex;
   align-items: center;
@@ -9276,3 +9264,168 @@ input[name^="pass["] {
   height: 14px;
 }
 /* === END PATCH 5.22 === */
+
+/* === PATCH 5.23: YELLOW HALF-STARS FIX + BUTTON ALIGNMENT + AUTHOR BIO === */
+/* 1) Yellow full & RTL half-star fill (1.5 = star 1 full yellow + right half of star 2 yellow) */
+.ac-course-rating__star-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+}
+
+.ac-course-rating__star--base {
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  fill: transparent !important;
+  stroke: #a1a1aa !important;
+  color: #a1a1aa !important;
+}
+
+.ac-course-rating__star--fill {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  width: 14px !important;
+  height: 14px !important;
+  fill: #facc15 !important;
+  stroke: #eab308 !important;
+  color: #eab308 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  transition: opacity 0.08s ease;
+}
+
+.ac-course-rating__star--fill polygon {
+  fill: #facc15 !important;
+  stroke: #eab308 !important;
+}
+
+.ac-course-rating__btn.is-full .ac-course-rating__star--fill {
+  opacity: 1 !important;
+  clip-path: inset(0 0 0 0) !important;
+}
+
+.ac-course-rating__btn.is-half .ac-course-rating__star--fill {
+  opacity: 1 !important;
+  clip-path: inset(0 0 0 50%) !important;
+}
+
+/* 2) Follow button: متابعة font-weight 500, 12.5px, optically aligned with icon */
+.ac-author-follow-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+.ac-author-follow-btn svg {
+  display: block !important;
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  transform: none !important;
+}
+
+.ac-author-follow-btn [data-follow-label],
+.ac-author-follow-btn span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  top: 1.5px !important;
+}
+
+/* 3) Like button: count on RIGHT side of thumbs-up icon, dead-level aligned */
+.ac-author-like-btn {
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  width: auto !important;
+  min-width: 34px !important;
+  height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  padding-inline: 0.55rem !important;
+  line-height: 1 !important;
+}
+
+.ac-author-like-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+.ac-author-like-count {
+  font-family: "JetBrains Mono", ui-monospace, monospace !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  font-variant-numeric: tabular-nums;
+  display: inline-flex !important;
+  align-items: center !important;
+  position: relative !important;
+  top: 0.5px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* 4) Coffee trigger: شراء كوب قهوة للمحاضر centered & aligned with cup icon */
+.ac-coffee-trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+.ac-coffee-trigger svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+}
+
+.ac-coffee-trigger__label {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative !important;
+  top: 1.5px !important;
+}
+
+/* 5) Author Arabic bio: 2 justified lines at 0.87rem spanning full width under author */
+.ac-author-byline {
+  flex-wrap: wrap !important;
+}
+
+.ac-author-byline__bio {
+  flex: 0 0 100% !important;
+  width: 100% !important;
+  margin: 0.65rem 0 0 !important;
+  padding: 0 !important;
+  font-size: 0.87rem !important;
+  line-height: 1.8 !important;
+  color: #52525b !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+}
+/* === END PATCH 5.23 === */
