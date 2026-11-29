@@ -9914,3 +9914,230 @@ body.academy-lms-course-page .ac-course-hero__side-media {
   flex-shrink: 0 !important;
 }
 /* === PATCH 5.28: HERO 30% SYMMETRIC ROW + MODAL BUTTON SWAP + 18px ICON END === */
+
+/* === PATCH 5.29: HELP TEXT 13.5px + SINGLE-LINE ICON ACTIONS + 60px AI AVATAR BADGE START === */
+/* 1. Rating modal help text 13.5px */
+.ac-rating-modal__help-text {
+  font-size: 13.5px !important;
+}
+
+/* 3. Keep all .ac-icon-action buttons aligned on one horizontal line across desktop, tablet, and mobile */
+.ac-course-tabs__actions,
+.ac-course-actions__icons,
+.ac-icon-actions {
+  display: inline-flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 0.25rem !important;
+  flex-shrink: 0 !important;
+}
+
+.ac-icon-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-shrink: 0 !important;
+  vertical-align: middle !important;
+}
+
+.ac-icon-action--read-later.is-active {
+  background: #ececec !important;
+  color: #18181b !important;
+}
+
+/* 5. AI drawer avatar badge 60x60 */
+.ac-ai-drawer__badge {
+  border-radius: 12px !important;
+  width: 60px !important;
+  height: 60px !important;
+  min-width: 60px !important;
+  min-height: 60px !important;
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+
+.ac-ai-drawer__badge-img {
+  width: 60px !important;
+  height: 60px !important;
+  border-radius: 12px !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+/* === PATCH 5.29: HELP TEXT 13.5px + SINGLE-LINE ICON ACTIONS + 60px AI AVATAR BADGE END === */
+
+/* === PATCH 5.30: READ-LATER WARM AMBER CHECKMARK STATE START === */
+.ac-icon-action--read-later svg,
+.ac-icon-action--read-later.is-active svg {
+  fill: none !important;
+}
+
+.ac-icon-action--read-later.is-active {
+  background: #f4ebdd !important;
+  color: #7c4d12 !important;
+  border: 1px solid #e7d5b8 !important;
+  border-radius: 8px !important;
+}
+
+.ac-icon-action--read-later.is-active:hover {
+  background: #eddcc2 !important;
+  color: #663d0c !important;
+}
+/* === PATCH 5.30: READ-LATER WARM AMBER CHECKMARK STATE END === */
+
+/* === PATCH 5.31: BORDERLESS TOPNAV + DESKTOP LTR + COMMAND CENTER AI DRAWER CLONE START === */
+/* 1A. Remove navbar border on ALL devices (mobile, tablet, desktop) — leave mobile/tablet layout untouched */
+.ac-topnav,
+.ac-topnav__inner,
+header.ac-topnav {
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+
+/* 1B. Desktop ONLY (>=1024px): LTR topnav + 28rem Command Center AI drawer with smooth R->L open & L->R close */
+@media (min-width: 1024px) {
+  .ac-topnav__inner {
+    direction: ltr !important;
+  }
+
+  .ac-topnav__inner a,
+  .ac-topnav__inner button,
+  .ac-topnav__inner span {
+    unicode-bidi: isolate;
+  }
+
+  /* Base/closed state pinned to RIGHT edge (tucked off-screen right at +100%) */
+  .ac-ai-drawer,
+  .ac-ai-drawer[hidden] {
+    position: fixed !important;
+    top: 60px !important;
+    right: 0 !important;
+    left: auto !important;
+    bottom: 0 !important;
+    width: 28rem !important;
+    max-width: 28rem !important;
+    height: calc(100vh - 60px) !important;
+    max-height: calc(100vh - 60px) !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    border-left: 1px solid #e5e7eb !important;
+    border-top: 1px solid #ececec !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    display: flex !important;
+    flex-direction: column !important;
+    z-index: 40 !important;
+    overflow: hidden !important;
+    transform: translate3d(100%, 0, 0) !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    opacity: 1 !important;
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+    will-change: transform;
+  }
+
+  /* Open state: slides smoothly from RIGHT to LEFT into view */
+  .ac-ai-drawer.is-open {
+    width: 28rem !important;
+    max-width: 28rem !important;
+    transform: translate3d(0, 0, 0) !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+  }
+
+  .ac-ai-drawer__backdrop,
+  .ac-ai-backdrop {
+    display: none !important;
+    pointer-events: none !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__header,
+  .ac-ai-drawer .ac-ai-drawer__head {
+    min-height: 56px !important;
+    padding: 0.75rem 1rem !important;
+    background: #ffffff !important;
+    border-bottom: 1px solid #ececec !important;
+    box-shadow: none !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__body,
+  .ac-ai-drawer .ac-ai-drawer__content,
+  .ac-ai-drawer .ac-ai-drawer__messages {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    background: #ffffff !important;
+    padding: 1.25rem !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__prompt,
+  .ac-ai-drawer .ac-ai-drawer__suggestion,
+  .ac-ai-drawer [data-ai-prompt] {
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    padding: 0.25rem 0 !important;
+    color: #71717a !important;
+    font-size: 13.5px !important;
+    line-height: 1.65 !important;
+    text-align: start !important;
+    box-shadow: none !important;
+    transition: color 150ms ease !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__prompt:hover,
+  .ac-ai-drawer .ac-ai-drawer__suggestion:hover,
+  .ac-ai-drawer [data-ai-prompt]:hover {
+    color: #18181b !important;
+    background: transparent !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__footer,
+  .ac-ai-drawer .ac-ai-drawer__composer,
+  .ac-ai-drawer .ac-ai-drawer__form {
+    background: #ffffff !important;
+    border-top: 1px solid #ececec !important;
+    padding: 0.75rem 1rem !important;
+    flex-shrink: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .ac-ai-drawer textarea,
+  .ac-ai-drawer .ac-ai-drawer__input {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font-size: 13.5px !important;
+    color: #18181b !important;
+    resize: none !important;
+    outline: none !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__send,
+  .ac-ai-drawer button[type="submit"] {
+    width: 32px !important;
+    height: 32px !important;
+    min-width: 32px !important;
+    padding: 0 !important;
+    border-radius: 8px !important;
+    background: #18181b !important;
+    color: #ffffff !important;
+    border: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .ac-ai-drawer .ac-ai-drawer__send:hover,
+  .ac-ai-drawer button[type="submit"]:hover {
+    background: #27272a !important;
+  }
+}
+/* === PATCH 5.31: BORDERLESS TOPNAV + DESKTOP LTR + COMMAND CENTER AI DRAWER CLONE END === */

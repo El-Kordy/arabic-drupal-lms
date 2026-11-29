@@ -1169,7 +1169,8 @@
     follow: 'ميزة متابعة المحاضر متاحة للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
     message: 'إرسال الرسائل الخاصة للمحاضر متاح للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
     bookmark: 'حفظ الكورس للقراءة لاحقاً متاح للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
-    favorite: 'إضافة الكورس إلى المفضلة متاحة للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.'
+    like: 'الإعجاب بالكورس متاح للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.',
+      favorite: 'إضافة الكورس إلى المفضلة متاحة للأعضاء المسجلين فقط — يرجى إنشاء حساب أو تسجيل الدخول.'
   };
 
   function isUserLoggedIn() {
@@ -2163,3 +2164,40 @@
   }
 })();
 /* === END PATCH 5.21 === */
+
+/* === PATCH 5.29: READ LATER DOC ICON TOGGLE === */
+(function () {
+  var ICON_DOC = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>';
+  var ICON_DOC_CHECK = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><path d="m9 15 2 2 4-4"></path></svg>';
+
+  function initReadLater() {
+    document.querySelectorAll('[data-ac-read-later]').forEach(function (btn) {
+      if (btn.dataset.readLaterReady === '1') return;
+      btn.dataset.readLaterReady = '1';
+      var key = 'ac_read_later:' + window.location.pathname;
+      var active = false;
+      try { active = localStorage.getItem(key) === '1'; } catch (e) {}
+      function sync() {
+        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        btn.classList.toggle('is-active', active);
+        btn.setAttribute('title', active ? 'محفوظ للقراءة لاحقاً ✓' : 'إضافة للقراءة لاحقاً');
+        btn.innerHTML = active ? ICON_DOC_CHECK : ICON_DOC;
+      }
+      sync();
+      btn.addEventListener('click', function (e) {
+        if (e.defaultPrevented) return;
+        active = !active;
+        try { localStorage.setItem(key, active ? '1' : '0'); } catch (err) {}
+        sync();
+      });
+    });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initReadLater);
+  } else {
+    initReadLater();
+  }
+  if (window.Drupal && Drupal.behaviors) {
+    Drupal.behaviors.acReadLater = { attach: function () { initReadLater(); } };
+  }
+})();

@@ -111,7 +111,30 @@ function academy_login_ux_preprocess_page(array &$variables) {
  *
  * Loads Tajawal font for Arabic across the Gin backend dashboard & admin bar.
  */
+function _academy_login_ux_attach_login_page(array &$attachments) {
+  $attachments['#attached']['library'][] = 'academy_login_ux/login_ux';
+
+  $route = \Drupal::routeMatch()->getRouteName();
+  $path = \Drupal::request()->getPathInfo();
+  $flood_exp = 0;
+
+  if (in_array($route, ['user.login', 'user.pass', 'user.register'], TRUE) || str_starts_with($path, '/user')) {
+    $attachments['#cache']['max-age'] = 0;
+    $flood_exp = _academy_login_ux_get_flood_expiration();
+  }
+
+  $attachments['#attached']['drupalSettings']['academyLoginUx'] = [
+    'logoUrl' => _academy_login_ux_get_logo_url(),
+    'floodExpiresAt' => $flood_exp,
+    'serverNow' => \Drupal::time()->getRequestTime(),
+    'floodWindow' => (int) (\Drupal::config('user.flood')->get('user_window') ?: 900),
+  ];
+}
+
 function academy_login_ux_page_attachments(array &$attachments): void {
+  // Restore original login/register/password page UX (Arabic strings, custom shwpd eye icon, Tajawal, flood timer)
+  _academy_login_ux_attach_login_page($attachments);
+
   $theme = \Drupal::theme()->getActiveTheme()->getName();
   $is_admin = ($theme === 'gin') || \Drupal::service('router.admin_context')->isAdminRoute();
 
@@ -122,7 +145,10 @@ function academy_login_ux_page_attachments(array &$attachments): void {
     $user->hasPermission('access administration pages')
   );
 
-  if (!$is_admin && !$has_admin_bar) {
+  $route_name = \Drupal::routeMatch()->getRouteName();
+  $is_auth_route = in_array($route_name, ['user.login', 'user.pass', 'user.register'], TRUE);
+
+  if (!$is_admin && !$has_admin_bar && !$is_auth_route) {
     return;
   }
 
@@ -158,11 +184,11 @@ function academy_login_ux_page_attachments(array &$attachments): void {
     'academy_tajawal_stylesheet',
   ];
 
-  if ($is_admin) {
+  if ($is_admin || $is_auth_route) {
     $css = "html:root, :root, body { --gin-font: Inter, Tajawal, -apple-system, BlinkMacSystemFont, sans-serif !important; --admin-toolbar-font-family: Inter, Tajawal, sans-serif !important; --drupal-admin-font-family: Inter, Tajawal, sans-serif !important; } "
       . "html, body, html body table, html body th, html body td, html body a, html body p, html body li, html body span, html body label, html body h1, html body h2, html body h3, html body h4, html body input, html body select, html body textarea, html body button, html body .button, html body .admin-toolbar, html body .gin-secondary-toolbar, html body .ui-dialog, html body .ck-editor__editable { font-family: Inter, Tajawal, -apple-system, BlinkMacSystemFont, sans-serif !important; } "
       . "html body code, html body pre, html body kbd, html body samp, html body .machine-name-value, html body .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; } "
-      . "html[dir=rtl] h1, html[dir=rtl] h2, html[dir=rtl] h3, html[dir=rtl] .page-title, html[dir=rtl] .button, html[dir=rtl] label { letter-spacing: 0 !important; } .ck-editor__editable[contenteditable=true], .ck-content { direction: rtl !important; text-align: right !important; } .ck-editor__editable[contenteditable=true] pre, .ck-editor__editable[contenteditable=true] code, .ck-content pre, .ck-content code { direction: ltr !important; text-align: left !important; }";
+      . "html[dir=rtl] h1, html[dir=rtl] h2, html[dir=rtl] h3, html[dir=rtl] .page-title, html[dir=rtl] .button, html[dir=rtl] label { letter-spacing: 0 !important; } .ck-editor__editable[contenteditable=true], .ck-content { direction: rtl !important; text-align: right !important; } .ck-editor__editable[contenteditable=true] pre, .ck-editor__editable[contenteditable=true] code, .ck-content pre, .ck-content code { direction: ltr !important; text-align: left !important; } input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill::first-line { font-family: Tajawal, Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; } .user-login-form, .user-login-form *, .user-pass, .user-pass *, .user-register-form, .user-register-form *, .gin-login, .gin-login * { font-family: Tajawal, Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; }";
   }
   else {
     $css = ".admin-toolbar, .admin-toolbar *, #toolbar-administration, #toolbar-administration *, .gin-secondary-toolbar, .gin-secondary-toolbar * { --admin-toolbar-font-family: Inter, Tajawal, sans-serif !important; --gin-font: Inter, Tajawal, sans-serif !important; font-family: Inter, Tajawal, sans-serif !important; }";

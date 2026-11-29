@@ -140,15 +140,9 @@
   <aside id="ac-ai-drawer" class="ac-ai-drawer" role="dialog" aria-modal="true" aria-label="المساعد الذكي AI" aria-hidden="true">
     <div class="ac-ai-drawer__header">
       <div class="ac-ai-drawer__title-group">
-        <span class="ac-ai-drawer__badge" aria-hidden="true">
-          <svg width="20" height="17" viewBox="0 0 26 22" fill="none">
-            <path d="M3.2 17.5L7.6 5.5H9.6L14 17.5H11.9L10.85 14.4H6.35L5.3 17.5H3.2ZM6.9 12.6H10.3L8.6 7.55L6.9 12.6Z" fill="currentColor"></path>
-            <rect x="16.4" y="10.2" width="1.95" height="7.3" rx="0.6" fill="currentColor"></rect>
-            <path d="M17.4 2.4L18.1 4.65L20.35 5.35L18.1 6.05L17.4 8.3L16.7 6.05L14.45 5.35L16.7 4.65L17.4 2.4Z" fill="currentColor"></path>
-          </svg>
-        </span>
+        <span class="ac-ai-drawer__badge" aria-hidden="true"><img src="/themes/custom/academy_mercury/images/wnm-avatar-ai.png?v=3" alt="المساعد الذكي" class="ac-ai-drawer__badge-img" /></span>
         <div>
-          <h2 class="ac-ai-drawer__title">المساعد الذكي للأكاديمية</h2>
+          <h2 class="ac-ai-drawer__title">{% if logged_in and ac_greeting_name %}مرحباً بك : {{ ac_greeting_name }}، أنا اسمي <bdi>W</bdi> مساعدك الشخصي.{% else %}مرحباً بك، أنا اسمي <bdi>W</bdi> مساعدك الشخصي.{% endif %}</h2>
           <p class="ac-ai-drawer__sub">اسأل عن أي محاضرة، أمر لينكس، أو تمرين عملي</p>
         </div>
       </div>

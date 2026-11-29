@@ -521,6 +521,10 @@ function academy_mercury_theme_suggestions_page_alter(array &$suggestions, array
  * Implements hook_preprocess_page().
  */
 function academy_mercury_preprocess_page(array &$variables): void {
+  $ac_user = \Drupal::currentUser();
+  $variables['ac_greeting_name'] = $ac_user->isAuthenticated() ? $ac_user->getDisplayName() : '';
+  $variables['#cache']['contexts'][] = 'user';
+
   $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url(); // PATCH 5.13.1 PAGE_BRAND_LOGO
   if (empty($variables['ac_brand_logo_url'])) { $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url(); } // PATCH 5.13
   $route_name = (string) \Drupal::routeMatch()->getRouteName();
