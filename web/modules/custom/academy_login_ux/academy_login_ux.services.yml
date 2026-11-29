@@ -1,0 +1,5 @@
+services:
+  academy_login_ux.login_failed_response_subscriber:
+    class: Drupal\academy_login_ux\EventSubscriber\LoginFailedResponseSubscriber
+    tags:
+      - { name: event_subscriber }

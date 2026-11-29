@@ -1,0 +1,5 @@
+name: 'Academy Login UX'
+type: module
+description: 'Custom brand logo, Arabic login heading/button, and smart LTR/RTL password direction on Gin Login.'
+core_version_requirement: ^10 || ^11
+package: Custom

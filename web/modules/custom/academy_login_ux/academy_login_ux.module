@@ -1,0 +1,127 @@
+<?php
+
+use Drupal\Core\Form\FormStateInterface;
+
+/**
+ * Returns the verified existing black transparent navbar logo URL.
+ */
+function _academy_login_ux_get_logo_url(): string {
+  $preferred = '/themes/custom/academy_mercury/images/logo-transparent.png';
+  if (file_exists(DRUPAL_ROOT . $preferred)) {
+    return $preferred;
+  }
+  $setting = theme_get_setting('logo.url', 'academy_mercury');
+  if (!empty($setting) && is_string($setting) && file_exists(DRUPAL_ROOT . $setting)) {
+    return $setting;
+  }
+  return $preferred;
+}
+
+/**
+ * Helper to fetch active flood lockout expiration timestamp.
+ */
+function _academy_login_ux_get_flood_expiration(): int {
+  try {
+    $db = \Drupal::database();
+    if ($db->schema()->tableExists('flood')) {
+      $now = \Drupal::time()->getRequestTime();
+      $exp = $db->select('flood', 'f')
+        ->fields('f', ['expiration'])
+        ->condition('event', ['user.failed_login_user', 'user.failed_login_ip'], 'IN')
+        ->condition('expiration', $now, '>')
+        ->orderBy('expiration', 'DESC')
+        ->range(0, 1)
+        ->execute()
+        ->fetchField();
+      if ($exp) {
+        return (int) $exp;
+      }
+    }
+  }
+  catch (\Throwable $e) {
+    // Ignore DB lookup issues.
+  }
+  return 0;
+}
+
+/**
+ * Implements hook_page_attachments().
+ */
+function academy_login_ux_page_attachments(array &$attachments) {
+  $attachments['#attached']['library'][] = 'academy_login_ux/login_ux';
+
+  $route = \Drupal::routeMatch()->getRouteName();
+  $path = \Drupal::request()->getPathInfo();
+  $flood_exp = 0;
+
+  if (in_array($route, ['user.login', 'user.pass', 'user.register'], TRUE) || str_starts_with($path, '/user')) {
+    $attachments['#cache']['max-age'] = 0;
+    $flood_exp = _academy_login_ux_get_flood_expiration();
+  }
+
+  $attachments['#attached']['drupalSettings']['academyLoginUx'] = [
+    'logoUrl' => _academy_login_ux_get_logo_url(),
+    'floodExpiresAt' => $flood_exp,
+    'serverNow' => \Drupal::time()->getRequestTime(),
+    'floodWindow' => (int) (\Drupal::config('user.flood')->get('user_window') ?: 900),
+  ];
+}
+
+/**
+ * Implements hook_form_user_login_form_alter().
+ */
+function academy_login_ux_form_user_login_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  // Auto-prune expired flood records so finished lockouts never linger
+  try {
+    $db = \Drupal::database();
+    if ($db->schema()->tableExists('flood')) {
+      $db->delete('flood')->condition('expiration', \Drupal::time()->getRequestTime(), '<=')->execute();
+    }
+  } catch (\Throwable $e) {}
+  if (isset($form['name'])) {
+    $form['name']['#title'] = t('اسم المستخدم أو البريد الإلكتروني');
+    $form['name']['#description'] = '';
+    $form['name']['#attributes']['data-ac-bidi'] = '1';
+  }
+  if (isset($form['pass'])) {
+    $form['pass']['#title'] = t('كلمة المرور');
+    $form['pass']['#description'] = '';
+    $form['pass']['#attributes']['data-ac-bidi'] = '1';
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('تسجيل الدخول');
+  }
+}
+
+/**
+ * Implements hook_form_user_pass_alter().
+ */
+function academy_login_ux_form_user_pass_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  if (isset($form['name'])) {
+    $form['name']['#title'] = t('اسم المستخدم أو البريد الإلكتروني');
+    $form['name']['#description'] = t('سيتم إرسال تعليمات إعادة تعيين كلمة المرور إلى بريدك الإلكتروني المسجّل.');
+    $form['name']['#attributes']['data-ac-bidi'] = '1';
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('إرسال رابط الاستعادة');
+  }
+}
+
+/**
+ * Implements hook_preprocess_page().
+ */
+function academy_login_ux_preprocess_page(array &$variables) {
+  $route = \Drupal::routeMatch()->getRouteName();
+  if ($route === 'user.login') {
+    $variables['#title'] = t('تسجيل الدخول');
+  }
+  elseif ($route === 'user.pass') {
+    $variables['#title'] = t('إعادة تعيين كلمة المرور');
+  }
+  if (in_array($route, ['user.login', 'user.pass', 'user.register'], TRUE)) {
+    $logo_url = _academy_login_ux_get_logo_url();
+    $variables['icon_default'] = FALSE;
+    $variables['icon_path'] = $logo_url;
+    $variables['brand_image'] = $logo_url;
+  }
+}

@@ -1,0 +1,114 @@
+/* Apply Tajawal font across Gin Login & login error pages */
+body.path-user,
+body.gin-login,
+.user-form-page,
+.user-form-page *,
+.user-login-form,
+.user-login-form *,
+.user-pass,
+.user-pass *,
+.messages--error,
+.messages--error * {
+  font-family: "Tajawal", system-ui, -apple-system, sans-serif !important;
+}
+
+/* Remove helper text under username on login form */
+.user-login-form .form-item-name .description,
+.user-login-form .form-item-name .form-item__description {
+  display: none !important;
+}
+
+/* Smart LTR/RTL direction for password & username fields */
+input[type="password"][dir="ltr"],
+input[name="pass"][dir="ltr"],
+input[name^="pass["][dir="ltr"],
+#edit-pass[dir="ltr"],
+#edit-name[dir="ltr"],
+input[name="name"][dir="ltr"] {
+  direction: ltr !important;
+  text-align: left !important;
+  unicode-bidi: embed !important;
+}
+
+input[type="password"][dir="rtl"],
+input[name="pass"][dir="rtl"],
+input[name^="pass["][dir="rtl"],
+#edit-pass[dir="rtl"],
+#edit-name[dir="rtl"],
+input[name="name"][dir="rtl"] {
+  direction: rtl !important;
+  text-align: right !important;
+  unicode-bidi: embed !important;
+}
+
+/* Keep sleek 16px SVG password toggle cleanly INSIDE the password input */
+.ac-pass-field-wrap {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+}
+
+.ac-pass-field-wrap > input[type="password"],
+.ac-pass-field-wrap > input[name="pass"],
+.ac-pass-field-wrap > #edit-pass {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding-left: 46px !important;
+  padding-right: 16px !important;
+}
+
+.ac-pass-field-wrap .shwpd,
+.form-item-pass .shwpd,
+.form-type-password .shwpd {
+  position: absolute !important;
+  top: 50% !important;
+  left: 10px !important;
+  right: auto !important;
+  bottom: auto !important;
+  transform: translateY(-50%) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 30px !important;
+  height: 30px !important;
+  min-width: 30px !important;
+  min-height: 30px !important;
+  border-radius: 7px !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  background: transparent !important;
+  background-image: none !important;
+  border: 0 !important;
+  color: #71717A !important;
+  z-index: 5 !important;
+  cursor: pointer !important;
+  transition: color 150ms ease, background-color 150ms ease !important;
+}
+
+.ac-pass-field-wrap .shwpd::before,
+.ac-pass-field-wrap .shwpd::after {
+  display: none !important;
+  content: none !important;
+}
+
+.ac-pass-field-wrap .shwpd:hover {
+  color: #18181B !important;
+  background-color: #F4F4F5 !important;
+}
+
+.ac-pass-field-wrap .shwpd svg {
+  width: 16px !important;
+  height: 16px !important;
+  display: block !important;
+  pointer-events: none !important;
+}
+
+/* Custom black transparent navbar logo on Gin Login & Login Failed pages */
+.ac-login-brand-logo {
+  display: inline-block !important;
+  height: 44px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+}
