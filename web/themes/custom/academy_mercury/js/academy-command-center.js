@@ -1927,11 +1927,8 @@
               '</button>' +
               '<div class="ac-rating-modal__help-popover" role="tooltip">' +
                 '<div class="ac-rating-modal__help-card">' +
-                  '<p class="ac-rating-modal__help-text">إذا كنت تواجه صعوبة في أي شيء، يرجى إخبارنا وسنساعدك فوراً.</p>' +
-                  '<button type="button" class="ac-rating-modal__forum-btn" data-forum-btn>' +
-                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>' +
-                    '<span>الذهاب إلى منتدى الكورس</span>' +
-                  '</button>' +
+                  '<div class="ac-rating-modal__help-row"><img src="/themes/custom/academy_mercury/images/logo-transparent.png" alt="شعار الأكاديمية" class="ac-rating-modal__help-logo" /><p class="ac-rating-modal__help-text">إذا كنت تواجه صعوبة في أي شيء، يرجى إخبارنا وسنساعدك فوراً.</p></div>' +
+                  '<button type="button" class="ac-rating-modal__forum-btn" data-forum-btn><span>فتح باب النقاش؛ فأمرك يهمنا.</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
@@ -1997,9 +1994,10 @@
       var btns = Array.prototype.slice.call(widget.querySelectorAll('[data-rating-value]'));
       var statusEl = widget.querySelector('[data-rating-status]');
 
+      if (!starsGroup) return;
+
       var saved = 0;
       try { saved = parseFloat(localStorage.getItem(storageKey) || '0') || 0; } catch (e) {}
-      var isChanging = false;
       var isDragging = false;
       var dragVal = 0;
       var skipNextClick = false;
@@ -2021,11 +2019,14 @@
           btn.classList.toggle('is-full', isFull);
           btn.classList.toggle('is-half', isHalf);
           btn.setAttribute('aria-checked', saved === idx ? 'true' : 'false');
-          btn.setAttribute('title', previewVal !== null ? ('تقييم ' + previewVal + ' من 5') : ('تقييم ' + idx + ' من 5'));
+          btn.setAttribute(
+            'title',
+            previewVal !== null ? ('تقييم ' + previewVal + ' من 5') : ('تقييم ' + idx + ' من 5')
+          );
         });
       }
 
-      function renderStatus(text, isError, showChangeBtn) {
+      function renderStatus(text, isError) {
         if (!statusEl) return;
         statusEl.classList.toggle('is-error', !!isError);
         statusEl.innerHTML = '';
@@ -2034,101 +2035,90 @@
         var msgSpan = document.createElement('span');
         msgSpan.textContent = text;
         statusEl.appendChild(msgSpan);
-
-        if (showChangeBtn) {
-          var changeBtn = document.createElement('button');
-          changeBtn.type = 'button';
-          changeBtn.className = 'ac-course-rating__change-btn';
-          changeBtn.textContent = 'تغيير التقييم';
-          changeBtn.addEventListener('click', function () {
-            isChanging = true;
-            renderStatus('اختر تقييمك الجديد', false, false);
-          });
-          statusEl.appendChild(changeBtn);
-        }
       }
 
       function commitRating(val) {
         if (!val || val < 1 || val > 5) return;
-        if (saved > 0 && !isChanging) {
+
+        if (saved > 0 && val === saved) {
           paint(null);
-          renderStatus('لقد قمت بتقييم هذا الكورس مسبقاً', true, true);
+          renderStatus('تقييمك الحالي: ' + saved + '/5', false);
           return;
         }
 
-        var wasChanging = saved > 0 && isChanging;
+        var wasRated = saved > 0;
         saved = val;
-        isChanging = false;
         try { localStorage.setItem(storageKey, String(val)); } catch (e) {}
         paint(null);
 
         if (val < 4) {
-          renderStatus('تقييمك: ' + val + '/5', false, true);
+          renderStatus('تقييمك: ' + val + '/5', false);
           openLowRatingModal({
             courseId: courseId,
             courseTitle: courseTitle,
             rating: val,
             onSubmitted: function () {
-              renderStatus('شكراً لملاحظاتك (' + val + '/5)', false, true);
+              renderStatus('شكراً لملاحظاتك (' + val + '/5)', false);
             }
           });
         } else {
-          renderStatus((wasChanging ? 'تم تحديث تقييمك (' : 'شكراً لتقييمك (') + val + '/5)', false, true);
+          renderStatus((wasRated ? 'تم تحديث تقييمك (' : 'شكراً لتقييمك (') + val + '/5)', false);
         }
       }
 
       paint(null);
       if (saved > 0) {
-        renderStatus('تقييمك: ' + saved + '/5', false, true);
+        renderStatus('تقييمك: ' + saved + '/5', false);
       }
 
       starsGroup.addEventListener('pointermove', function (e) {
-        if (isDragging || saved === 0 || isChanging) {
-          dragVal = valueFromClientX(e.clientX);
-          paint(dragVal);
-        }
+        dragVal = valueFromClientX(e.clientX);
+        paint(dragVal);
       });
 
       starsGroup.addEventListener('pointerdown', function (e) {
         e.preventDefault();
-        if (saved > 0 && !isChanging) {
-          skipNextClick = true;
-          window.setTimeout(function () { skipNextClick = false; }, 50);
-          renderStatus('لقد قمت بتقييم هذا الكورس مسبقاً', true, true);
-          return;
-        }
         isDragging = true;
+        if (starsGroup.setPointerCapture) {
+          try { starsGroup.setPointerCapture(e.pointerId); } catch (err) {}
+        }
         dragVal = valueFromClientX(e.clientX);
         paint(dragVal);
       });
 
-      btns.forEach(function (btn) {
-        var idx = parseInt(btn.getAttribute('data-rating-value'), 10);
-        btn.addEventListener('focus', function () {
-          if (saved === 0 || isChanging) paint(idx);
-        });
-        btn.addEventListener('click', function (e) {
-          if (skipNextClick || e.detail !== 0) return;
-          commitRating(idx);
-        });
-      });
-
-      document.addEventListener('pointermove', function (e) {
-        if (!isDragging) return;
-        dragVal = valueFromClientX(e.clientX);
-        paint(dragVal);
-      });
-
-      document.addEventListener('pointerup', function () {
+      starsGroup.addEventListener('pointerup', function (e) {
         if (!isDragging) return;
         isDragging = false;
+        dragVal = valueFromClientX(e.clientX);
         skipNextClick = true;
-        window.setTimeout(function () { skipNextClick = false; }, 50);
+        window.setTimeout(function () { skipNextClick = false; }, 60);
         commitRating(dragVal);
       });
 
-      widget.addEventListener('mouseleave', function () {
-        if (!isDragging) paint(null);
+      starsGroup.addEventListener('pointercancel', function () {
+        isDragging = false;
+        paint(null);
+      });
+
+      starsGroup.addEventListener('pointerleave', function () {
+        if (!isDragging) {
+          paint(null);
+        }
+      });
+
+      btns.forEach(function (btn) {
+        btn.addEventListener('focus', function () {
+          var val = parseFloat(btn.getAttribute('data-rating-value')) || 1;
+          paint(val);
+        });
+        btn.addEventListener('blur', function () {
+          if (!isDragging) paint(null);
+        });
+        btn.addEventListener('click', function () {
+          if (skipNextClick) return;
+          var val = parseFloat(btn.getAttribute('data-rating-value')) || 1;
+          commitRating(val);
+        });
       });
     });
   }

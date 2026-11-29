@@ -9429,3 +9429,281 @@ input[name^="pass["] {
   text-justify: inter-word;
 }
 /* === END PATCH 5.23 === */
+
+/* === PATCH 5.24: AUTHOR BOX SDC LAYOUT + OPTICAL BUTTON ALIGNMENT START === */
+.ac-author-byline {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: stretch !important;
+  gap: 1rem !important;
+  width: 100% !important;
+}
+
+.ac-author-byline__avatar-link {
+  width: 110px !important;
+  height: 130px !important;
+  min-width: 110px !important;
+  flex: 0 0 110px !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ac-author-byline__avatar-link img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  border-radius: 0 !important;
+}
+
+.ac-author-byline__content {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 130px !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+  gap: 0.45rem !important;
+}
+
+.ac-author-byline__name {
+  font-size: 14px !important;
+  line-height: 1.35 !important;
+  margin: 0 !important;
+}
+
+.ac-author-byline__bio {
+  flex: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  font-size: 0.87rem !important;
+  line-height: 1.72 !important;
+  text-align: justify !important;
+  text-justify: inter-word;
+  color: #52525b !important;
+}
+
+.ac-author-byline__actions {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 0.45rem !important;
+  margin: 0 !important;
+}
+
+/* Equal height + optical center alignment across all 3 author action buttons */
+.ac-author-byline__actions .ac-author-follow-btn,
+.ac-author-byline__actions .ac-author-like-btn,
+.ac-author-byline__actions .ac-coffee-trigger {
+  height: 32px !important;
+  min-height: 32px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+/* 1. Follow button (متابعة) */
+.ac-author-follow-btn [data-follow-label],
+.ac-author-follow-btn span {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  position: relative !important;
+  top: 1px !important;
+}
+.ac-author-follow-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  transform: translateY(-0.5px) !important;
+}
+
+/* 2. Likes button (0 + thumbs-up) */
+.ac-author-like-count {
+  font-size: 12.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  position: relative !important;
+  top: 1.5px !important;
+}
+.ac-author-like-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  transform: translateY(-0.5px) !important;
+}
+
+/* 3. Coffee button (شراء كوب قهوة للمحاضر) */
+.ac-coffee-trigger__label {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  position: relative !important;
+  top: 0.5px !important;
+}
+.ac-coffee-trigger svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  transform: translateY(-0.5px) !important;
+}
+
+@media (max-width: 560px) {
+  .ac-author-byline {
+    flex-wrap: wrap !important;
+  }
+  .ac-author-byline__content {
+    min-height: auto !important;
+  }
+}
+/* === PATCH 5.24: AUTHOR BOX SDC LAYOUT + OPTICAL BUTTON ALIGNMENT END === */
+
+/* === PATCH 5.25: AUTHOR BOX TWEAKS (150px AVATAR, 10px BIO LEFT PADDING, 500 LIKE WEIGHT) START === */
+.ac-author-byline__avatar-link {
+  height: 150px !important;
+}
+
+.ac-author-byline__content {
+  min-height: 150px !important;
+}
+
+.ac-author-byline__bio {
+  padding-left: 10px !important;
+  padding-right: 0 !important;
+}
+
+.ac-author-like-count {
+  font-weight: 500 !important;
+}
+/* === PATCH 5.25: AUTHOR BOX TWEAKS (150px AVATAR, 10px BIO LEFT PADDING, 500 LIKE WEIGHT) END === */
+
+/* === PATCH 5.26: MODAL HELP LOGO + 10px RADIUS + OPTICAL CENTERING + NO GITHUB START === */
+/* 1. Transparent black logo beside justified help text in rating modal popover */
+.ac-rating-modal__help-popover,
+.ac-rating-modal__popover {
+  width: min(295px, calc(100vw - 2.5rem)) !important;
+  max-width: calc(100vw - 2.5rem) !important;
+  box-sizing: border-box !important;
+}
+
+.ac-rating-modal__help-row {
+  display: flex !important;
+  align-items: flex-start !important;
+  gap: 0.65rem !important;
+  margin-bottom: 0.65rem !important;
+  text-align: start !important;
+}
+
+.ac-rating-modal__help-logo {
+  width: 28px !important;
+  height: 28px !important;
+  object-fit: contain !important;
+  flex-shrink: 0 !important;
+  margin-top: 2px !important;
+  background: transparent !important;
+}
+
+.ac-rating-modal__help-text {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  text-align: justify !important;
+  text-justify: inter-word !important;
+  line-height: 1.65 !important;
+}
+
+/* 2. Forum button with text right + icon left in RTL, responsive wrapping */
+.ac-rating-modal__forum-btn {
+  width: 100% !important;
+  min-height: 34px !important;
+  padding: 0.4rem 0.75rem !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.45rem !important;
+  line-height: 1.3 !important;
+  white-space: normal !important;
+  text-align: center !important;
+}
+
+.ac-rating-modal__forum-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+/* 3 & 4. 10px border-radius on avatar + author buttons, and balanced vertical centering */
+.ac-author-byline__avatar-link,
+.ac-author-byline__avatar-link img {
+  border-radius: 10px !important;
+  overflow: hidden !important;
+}
+
+.ac-author-follow-btn,
+.ac-author-social-btn,
+.ac-author-pm-btn,
+.ac-author-like-btn,
+.ac-coffee-trigger {
+  border-radius: 10px !important;
+  height: 32px !important;
+  min-height: 32px !important;
+  padding-top: 2px !important;
+  padding-bottom: 0 !important;
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  line-height: 1 !important;
+  vertical-align: middle !important;
+}
+
+.ac-author-follow-btn svg,
+.ac-author-social-btn svg,
+.ac-author-pm-btn svg,
+.ac-author-like-btn svg,
+.ac-coffee-trigger svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  transform: translateY(0) !important;
+}
+
+.ac-author-follow-btn [data-follow-label],
+.ac-author-follow-btn span,
+.ac-author-social-btn span,
+.ac-author-pm-btn span,
+.ac-coffee-trigger__label {
+  line-height: 1 !important;
+  display: inline-block !important;
+  position: relative !important;
+  top: 0.5px !important;
+}
+
+.ac-author-like-count {
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  display: inline-block !important;
+  position: relative !important;
+  top: 1px !important;
+}
+
+/* 5. Hide GitHub icon in hero OAuth group (defense-in-depth alongside Twig removal) */
+.ac-course-hero__oauth-group a[href*="github" i],
+.ac-course-hero__oauth-group button[aria-label*="github" i],
+.ac-course-hero__oauth-group [data-oauth-provider="github"] {
+  display: none !important;
+}
+
+@media (max-width: 560px) {
+  .ac-author-byline__bio {
+    padding-left: 0 !important;
+  }
+}
+/* === PATCH 5.26: MODAL HELP LOGO + 10px RADIUS + OPTICAL CENTERING + NO GITHUB END === */
