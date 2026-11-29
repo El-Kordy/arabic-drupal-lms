@@ -10141,3 +10141,10 @@ header.ac-topnav {
   }
 }
 /* === PATCH 5.31: BORDERLESS TOPNAV + DESKTOP LTR + COMMAND CENTER AI DRAWER CLONE END === */
+
+/* === PATCH 5.32: LOGO-ONLY TOPNAV BRAND === */
+.ac-topnav__brand span,
+.ac-topnav__brand-name,
+.ac-topnav__brand-text {
+  display: none !important;
+}
