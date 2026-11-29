@@ -9707,3 +9707,116 @@ input[name^="pass["] {
   }
 }
 /* === PATCH 5.26: MODAL HELP LOGO + 10px RADIUS + OPTICAL CENTERING + NO GITHUB END === */
+
+/* === PATCH 5.27: HERO 65/30 MEDIA SPLIT + META ICON ALIGN + DURATION BADGE START === */
+/* 1. Responsive Hero Intro Media (65%) + Same-Height Side Image Placeholder (30%) */
+.ac-course-hero__media-row {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 1rem !important;
+  width: 100% !important;
+}
+
+.ac-course-hero__side-media {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-height: 190px;
+  border-radius: 10px !important;
+  border: 1.5px dashed #d4d4d8 !important;
+  background: #f4f5f5 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-sizing: border-box !important;
+  overflow: hidden !important;
+}
+
+.ac-course-hero__side-media img {
+  width: 100% !important;
+  height: 100% !important;
+  object-fit: cover !important;
+  display: block !important;
+}
+
+.ac-course-hero__side-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.45rem;
+  padding: 1.25rem;
+}
+
+.ac-course-hero__side-placeholder-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #e4e4e7;
+  color: #71717a;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-course-hero__side-placeholder-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #52525b;
+}
+
+.ac-course-hero__side-placeholder-sub {
+  font-size: 11.5px;
+  color: #71717a;
+}
+
+@media (min-width: 900px) {
+  .ac-course-hero__media-row {
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+  }
+
+  .ac-course-hero__media,
+  body.academy-lms-course-page .ac-course-hero__media {
+    width: 65% !important;
+    max-width: 65% !important;
+    flex: 0 0 65% !important;
+    margin: 0 !important;
+  }
+
+  .ac-course-hero__side-media,
+  body.academy-lms-course-page .ac-course-hero__side-media {
+    width: 30% !important;
+    max-width: 30% !important;
+    flex: 0 0 30% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
+    margin: 0 !important;
+  }
+}
+
+/* 2. Align .ac-card__meta-item Arabic text optically with its icon */
+.ac-card__meta-item {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+}
+
+.ac-card__meta-item svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+  transform: translateY(-2px) !important;
+}
+
+/* 3. Clean vertical balance inside duration badge */
+.ac-course-duration-badge__text {
+  display: inline-block !important;
+  line-height: 1 !important;
+  position: relative !important;
+  top: 1px !important;
+}
+/* === PATCH 5.27: HERO 65/30 MEDIA SPLIT + META ICON ALIGN + DURATION BADGE END === */
