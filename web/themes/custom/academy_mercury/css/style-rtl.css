@@ -9173,3 +9173,106 @@ input[name^="pass["] {
   color: #18181b;
 }
 /* === END PATCH 5.21 === */
+
+/* === PATCH 5.22: FOLLOW ALIGN 12.5PX + LIKE COUNT + HALF-STAR RATING === */
+/* Follow button: 12.5px text optically level with UserPlus icon */
+.ac-author-follow-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+  height: 30px !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  line-height: 1 !important;
+}
+
+.ac-author-follow-btn svg {
+  display: block !important;
+  width: 13px !important;
+  height: 13px !important;
+  flex-shrink: 0 !important;
+  margin: 0 !important;
+  transform: translateY(-0.5px);
+}
+
+.ac-author-follow-btn [data-follow-label],
+.ac-author-follow-btn span {
+  font-size: 12.5px !important;
+  line-height: 1 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  position: relative;
+  top: 0.5px;
+}
+
+/* Thumbs-up button with inline likes counter beside icon */
+.ac-author-like-btn {
+  width: auto !important;
+  min-width: 34px !important;
+  height: 30px !important;
+  padding-inline: 0.55rem !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0.35rem !important;
+}
+
+.ac-author-like-btn svg {
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+
+.ac-author-like-count {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  position: relative;
+  top: 0.5px;
+}
+
+/* Half-star dual-layer SVG (RTL: right half fills first via clip-path: inset(0 0 0 50%)) */
+.ac-course-rating__star-wrap {
+  position: relative;
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.ac-course-rating__star--base,
+.ac-course-rating__star--fill {
+  display: block;
+  width: 14px;
+  height: 14px;
+}
+
+.ac-course-rating__star--fill {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.08s ease;
+}
+
+.ac-course-rating__btn.is-full .ac-course-rating__star--fill {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.ac-course-rating__btn.is-half .ac-course-rating__star--fill {
+  opacity: 1;
+  clip-path: inset(0 0 0 50%);
+}
+
+/* Modal half-star wrapper */
+.ac-rating-modal__star-wrap {
+  position: relative;
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+}
+/* === END PATCH 5.22 === */

@@ -103,7 +103,10 @@
             <div class="ac-course-rating__stars" role="radiogroup" aria-label="تقييم الكورس من 5 نجوم">
               {% for i in 1..5 %}
                 <button type="button" class="ac-course-rating__btn" role="radio" aria-checked="false" data-rating-value="{{ i }}" aria-label="تقييم {{ i }} من 5 نجوم" title="تقييم {{ i }} من 5">
-                  <svg class="ac-course-rating__star" width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  <span class="ac-course-rating__star-wrap">
+                    <svg class="ac-course-rating__star ac-course-rating__star--base" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                    <svg class="ac-course-rating__star ac-course-rating__star--fill" width="14" height="14" viewBox="0 0 24 24" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                  </span>
                 </button>
               {% endfor %}
             </div>
@@ -219,6 +222,7 @@
                 </button>
                 <button type="button" class="ac-author-social-btn ac-author-like-btn" data-ac-like aria-pressed="false" aria-label="إعجاب" title="إعجاب">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+                  <span class="ac-author-like-count" data-like-count dir="ltr">0</span>
                 </button>
                 <a href="{{ author_url }}/contact" class="ac-author-social-btn ac-author-pm-btn" aria-label="إرسال رسالة خاصة للمحاضر" title="إرسال رسالة خاصة للمحاضر" data-ac-auth-guard="message">
                   <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">

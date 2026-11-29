@@ -1339,7 +1339,7 @@
     if (!raw) return '';
     var s = String(raw).replace(/\s+/g, ' ').trim();
     s = s.replace(/^(?:المحاضر|المدرب|المؤلف|بواسطة)\s*[:：-]?\s*/g, '');
-    s = s.replace(/\s*(?:تقديم القهوة للمحاضر|متابعة|إلغاء المتابعة|إعجاب|مشاركة|مراسلة).*$/g, '');
+    s = s.replace(/\s*(?:شراء كوب قهوة للمحاضر|متابعة|إلغاء المتابعة|إعجاب|مشاركة|مراسلة).*$/g, '');
     s = s.replace(/^[:：\-|•\s]+|[:：\-|•\s]+$/g, '').trim();
     if (!s || s === 'المحاضر' || s === 'المدرب' || s.length < 2 || s.length > 80) return '';
     return s;
@@ -1430,10 +1430,10 @@
       btn.removeAttribute('data-ac-auth-guard');
       btn.removeAttribute('data-auth-guard');
       btn.setAttribute('type', 'button');
-      btn.setAttribute('aria-label', 'تقديم القهوة للمحاضر');
-      btn.setAttribute('title', 'تقديم القهوة للمحاضر');
+      btn.setAttribute('aria-label', 'شراء كوب قهوة للمحاضر');
+      btn.setAttribute('title', 'شراء كوب قهوة للمحاضر');
       if (!btn.querySelector('.ac-coffee-trigger__label')) {
-        btn.innerHTML = '<span class="ac-coffee-trigger__label">تقديم القهوة للمحاضر</span>' + COFFEE_SVG;
+        btn.innerHTML = '<span class="ac-coffee-trigger__label">شراء كوب قهوة للمحاضر</span>' + COFFEE_SVG;
       }
     });
 
@@ -1448,9 +1448,9 @@
           btn.setAttribute('data-ac-coffee-trigger', '1');
           btn.removeAttribute('data-ac-auth-guard');
           btn.removeAttribute('data-auth-guard');
-          btn.setAttribute('aria-label', 'تقديم القهوة للمحاضر');
-          btn.setAttribute('title', 'تقديم القهوة للمحاضر');
-          btn.innerHTML = '<span class="ac-coffee-trigger__label">تقديم القهوة للمحاضر</span>' + COFFEE_SVG;
+          btn.setAttribute('aria-label', 'شراء كوب قهوة للمحاضر');
+          btn.setAttribute('title', 'شراء كوب قهوة للمحاضر');
+          btn.innerHTML = '<span class="ac-coffee-trigger__label">شراء كوب قهوة للمحاضر</span>' + COFFEE_SVG;
         }
       });
     });
@@ -1889,8 +1889,16 @@
 
     var starsHtml = '';
     for (var i = 1; i <= 5; i++) {
-      var filled = i <= opts.rating;
-      starsHtml += '<svg width="14" height="14" viewBox="0 0 24 24" fill="' + (filled ? '#facc15' : 'none') + '" stroke="' + (filled ? '#eab308' : '#a1a1aa') + '" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + STAR_POLY + '</svg>';
+      var isFull = opts.rating >= i;
+      var isHalf = !isFull && opts.rating >= i - 0.5;
+      var fillSvg = (isFull || isHalf)
+        ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="#facc15" stroke="#eab308" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="position:absolute;inset:0;display:block;' + (isHalf ? 'clip-path:inset(0 0 0 50%);' : '') + '" aria-hidden="true">' + STAR_POLY + '</svg>'
+        : '';
+      starsHtml +=
+        '<span class="ac-rating-modal__star-wrap">' +
+          '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#a1a1aa" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="display:block;" aria-hidden="true">' + STAR_POLY + '</svg>' +
+          fillSvg +
+        '</span>';
     }
 
     var courseLabel = opts.courseTitle ? ' لكورس «' + opts.courseTitle.replace(/</g, '&lt;') + '»' : '';
@@ -1990,18 +1998,30 @@
       var statusEl = widget.querySelector('[data-rating-status]');
 
       var saved = 0;
-      try { saved = parseInt(localStorage.getItem(storageKey) || '0', 10) || 0; } catch (e) {}
+      try { saved = parseFloat(localStorage.getItem(storageKey) || '0') || 0; } catch (e) {}
       var isChanging = false;
       var isDragging = false;
       var dragVal = 0;
       var skipNextClick = false;
 
-      function paint(previewCount) {
-        var active = previewCount !== null ? previewCount : saved;
+      function valueFromClientX(clientX) {
+        var rect = starsGroup.getBoundingClientRect();
+        if (!rect.width) return 1;
+        var ratio = Math.min(1, Math.max(0, (rect.right - clientX) / rect.width));
+        var halfSteps = Math.ceil(ratio * 10) / 2;
+        return Math.max(1, Math.min(5, halfSteps));
+      }
+
+      function paint(previewVal) {
+        var active = previewVal !== null ? previewVal : saved;
         btns.forEach(function (btn) {
-          var val = parseInt(btn.getAttribute('data-rating-value'), 10);
-          btn.classList.toggle('is-filled', val <= active);
-          btn.setAttribute('aria-checked', saved === val ? 'true' : 'false');
+          var idx = parseInt(btn.getAttribute('data-rating-value'), 10);
+          var isFull = active >= idx;
+          var isHalf = !isFull && active >= idx - 0.5;
+          btn.classList.toggle('is-full', isFull);
+          btn.classList.toggle('is-half', isHalf);
+          btn.setAttribute('aria-checked', saved === idx ? 'true' : 'false');
+          btn.setAttribute('title', previewVal !== null ? ('تقييم ' + previewVal + ' من 5') : ('تقييم ' + idx + ' من 5'));
         });
       }
 
@@ -2057,49 +2077,39 @@
         }
       }
 
-      function valueFromClientX(clientX) {
-        var rect = starsGroup.getBoundingClientRect();
-        if (!rect.width) return 1;
-        var ratio = (rect.right - clientX) / rect.width;
-        return Math.min(5, Math.max(1, Math.ceil(ratio * 5)));
-      }
-
       paint(null);
       if (saved > 0) {
         renderStatus('تقييمك: ' + saved + '/5', false, true);
       }
 
+      starsGroup.addEventListener('pointermove', function (e) {
+        if (isDragging || saved === 0 || isChanging) {
+          dragVal = valueFromClientX(e.clientX);
+          paint(dragVal);
+        }
+      });
+
+      starsGroup.addEventListener('pointerdown', function (e) {
+        e.preventDefault();
+        if (saved > 0 && !isChanging) {
+          skipNextClick = true;
+          window.setTimeout(function () { skipNextClick = false; }, 50);
+          renderStatus('لقد قمت بتقييم هذا الكورس مسبقاً', true, true);
+          return;
+        }
+        isDragging = true;
+        dragVal = valueFromClientX(e.clientX);
+        paint(dragVal);
+      });
+
       btns.forEach(function (btn) {
-        var val = parseInt(btn.getAttribute('data-rating-value'), 10);
-
-        btn.addEventListener('pointerenter', function () {
-          if (isDragging || saved === 0 || isChanging) {
-            paint(val);
-          }
-        });
-
+        var idx = parseInt(btn.getAttribute('data-rating-value'), 10);
         btn.addEventListener('focus', function () {
-          if (saved === 0 || isChanging) {
-            paint(val);
-          }
+          if (saved === 0 || isChanging) paint(idx);
         });
-
-        btn.addEventListener('pointerdown', function (e) {
-          e.preventDefault();
-          if (saved > 0 && !isChanging) {
-            skipNextClick = true;
-            window.setTimeout(function () { skipNextClick = false; }, 50);
-            renderStatus('لقد قمت بتقييم هذا الكورس مسبقاً', true, true);
-            return;
-          }
-          isDragging = true;
-          dragVal = val;
-          paint(val);
-        });
-
-        btn.addEventListener('click', function () {
-          if (skipNextClick) return;
-          commitRating(val);
+        btn.addEventListener('click', function (e) {
+          if (skipNextClick || e.detail !== 0) return;
+          commitRating(idx);
         });
       });
 
@@ -2123,10 +2133,43 @@
     });
   }
 
-  if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initCourseRatings);
-  } else {
+  function initAuthorLikeCounters() {
+    document.querySelectorAll('.ac-author-byline').forEach(function (box) {
+      var likeBtn = box.querySelector('[data-ac-like]');
+      var countEl = box.querySelector('[data-like-count]');
+      if (!likeBtn || !countEl || likeBtn.dataset.likeCounterReady === '1') return;
+      likeBtn.dataset.likeCounterReady = '1';
+
+      var authorId = box.getAttribute('data-author-id') || '1';
+      var countKey = 'ac_like_count:' + authorId;
+      var liked = likeBtn.getAttribute('aria-pressed') === 'true' || likeBtn.classList.contains('is-liked');
+      var count = 0;
+      try { count = parseInt(localStorage.getItem(countKey) || '0', 10) || 0; } catch (e) {}
+      if (liked && count === 0) count = 1;
+      countEl.textContent = String(count);
+
+      var lastPressed = liked;
+      var observer = new MutationObserver(function () {
+        var nowPressed = likeBtn.getAttribute('aria-pressed') === 'true' || likeBtn.classList.contains('is-liked');
+        if (nowPressed === lastPressed) return;
+        lastPressed = nowPressed;
+        count = nowPressed ? count + 1 : Math.max(0, count - 1);
+        try { localStorage.setItem(countKey, String(count)); } catch (e) {}
+        countEl.textContent = String(count);
+      });
+      observer.observe(likeBtn, { attributes: true, attributeFilter: ['aria-pressed', 'class'] });
+    });
+  }
+
+  function initAll() {
     initCourseRatings();
+    initAuthorLikeCounters();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initAll);
+  } else {
+    initAll();
   }
 })();
 /* === END PATCH 5.21 === */
