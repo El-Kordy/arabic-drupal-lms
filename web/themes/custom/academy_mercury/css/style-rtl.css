@@ -8112,3 +8112,72 @@ samp,
   }
 }
 /* === ACADEMY-OFFCANVAS-600-768-END === */
+
+/* === ACADEMY-TABLET-769-1023-START === */
+@media (min-width: 769px) and (max-width: 1023px) {
+  /* 1. Main stage inline padding */
+  .ac-main-stage {
+    padding-inline: 4.25rem !important;
+  }
+
+  /* 2. Off-canvas menu (.ac-drawer / .ac-mobile-drawer): 35% width + fw 500 */
+  .ac-drawer,
+  .ac-drawer.is-open,
+  .ac-mobile-drawer,
+  .ac-mobile-drawer.is-open {
+    width: 35% !important;
+    max-width: 35% !important;
+    min-width: 0 !important;
+  }
+
+  .ac-drawer a,
+  .ac-drawer li,
+  .ac-drawer button,
+  .ac-drawer [class*="link"],
+  .ac-drawer [class*="item"],
+  .ac-mobile-drawer a,
+  .ac-mobile-drawer li,
+  .ac-mobile-drawer button {
+    font-weight: 500 !important;
+  }
+
+  /* 3. AI off-canvas (.ac-ai-drawer): 52% width, closed by default, smooth left -> right slide */
+  .ac-ai-drawer,
+  .ac-ai-drawer[hidden] {
+    display: flex !important;
+    width: 52% !important;
+    max-width: 52% !important;
+    min-width: 0 !important;
+    left: 0 !important;
+    right: auto !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    will-change: transform, opacity;
+    transform: translateX(-100%) !important;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 300ms ease,
+      visibility 0s linear 380ms !important;
+  }
+
+  .ac-ai-drawer.is-open,
+  .ac-ai-drawer.open,
+  .ac-ai-drawer.is-active,
+  .ac-ai-drawer--open,
+  .ac-ai-drawer[data-open="true"],
+  .ac-ai-drawer[aria-hidden="false"],
+  body.ac-ai-open .ac-ai-drawer {
+    width: 52% !important;
+    max-width: 52% !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateX(0) !important;
+    transition:
+      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 260ms ease,
+      visibility 0s linear 0s !important;
+  }
+}
+/* === ACADEMY-TABLET-769-1023-END === */
