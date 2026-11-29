@@ -2201,3 +2201,31 @@
     Drupal.behaviors.acReadLater = { attach: function () { initReadLater(); } };
   }
 })();
+
+/* === PATCH 5.33: OPEN AI DRAWER BY DEFAULT ON DESKTOP ONLY (>=1024px) === */
+(function () {
+  function openAiDrawerOnDesktopDefault() {
+    if (!window.matchMedia('(min-width: 1024px)').matches) return;
+    var drawer = document.querySelector('.ac-ai-drawer');
+    if (!drawer || drawer.dataset.desktopDefaultOpened === '1') return;
+    drawer.dataset.desktopDefaultOpened = '1';
+    if (!drawer.classList.contains('is-open')) {
+      drawer.removeAttribute('hidden');
+      drawer.classList.add('is-open');
+      drawer.setAttribute('aria-hidden', 'false');
+      document.querySelectorAll('[data-ac-ai-toggle], [data-ai-drawer-toggle], [aria-controls="ac-ai-drawer"], .ac-ai-trigger').forEach(function (btn) {
+        btn.setAttribute('aria-expanded', 'true');
+      });
+    }
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', openAiDrawerOnDesktopDefault);
+  } else {
+    openAiDrawerOnDesktopDefault();
+  }
+  if (window.Drupal && Drupal.behaviors) {
+    Drupal.behaviors.acAiDrawerDesktopDefault = {
+      attach: function () { openAiDrawerOnDesktopDefault(); }
+    };
+  }
+})();
