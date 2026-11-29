@@ -9709,29 +9709,34 @@ input[name^="pass["] {
 /* === PATCH 5.26: MODAL HELP LOGO + 10px RADIUS + OPTICAL CENTERING + NO GITHUB END === */
 
 /* === PATCH 5.27: HERO 65/30 MEDIA SPLIT + META ICON ALIGN + DURATION BADGE START === */
-/* 1. Responsive Hero Intro Media (65%) + Same-Height Side Image Placeholder (30%) */
-.ac-course-hero__media-row {
+/* 1. Full Course Page Hero Media:
+      - Mobile & Tablet (<1024px): side image hidden, intro video stays 100%
+      - Desktop (>=1024px): 65% intro media + 35% same-height side image placeholder
+      - Scoped to full course page (body.academy-lms-course-page) so lessons stay single video/image */
+body.academy-lms-course-page .ac-course-hero__media-row {
   display: flex !important;
   flex-direction: column !important;
-  gap: 1rem !important;
   width: 100% !important;
 }
 
-.ac-course-hero__side-media {
+body.academy-lms-course-page .ac-course-hero__media {
   width: 100% !important;
   max-width: 100% !important;
-  min-height: 190px;
+  margin: 0 !important;
+}
+
+body.academy-lms-course-page .ac-course-hero__side-media {
+  display: none !important;
   border-radius: 10px !important;
   border: 1.5px dashed #d4d4d8 !important;
   background: #f4f5f5 !important;
-  display: flex !important;
   align-items: center !important;
   justify-content: center !important;
   box-sizing: border-box !important;
   overflow: hidden !important;
 }
 
-.ac-course-hero__side-media img {
+body.academy-lms-course-page .ac-course-hero__side-media img {
   width: 100% !important;
   height: 100% !important;
   object-fit: cover !important;
@@ -9771,27 +9776,25 @@ input[name^="pass["] {
   color: #71717a;
 }
 
-@media (min-width: 900px) {
-  .ac-course-hero__media-row {
+@media (min-width: 1024px) {
+  body.academy-lms-course-page .ac-course-hero__media-row {
     flex-direction: row !important;
     align-items: stretch !important;
-    justify-content: space-between !important;
-    gap: 0 !important;
+    gap: 1rem !important;
   }
 
-  .ac-course-hero__media,
   body.academy-lms-course-page .ac-course-hero__media {
     width: 65% !important;
     max-width: 65% !important;
-    flex: 0 0 65% !important;
+    flex: 0 1 65% !important;
     margin: 0 !important;
   }
 
-  .ac-course-hero__side-media,
   body.academy-lms-course-page .ac-course-hero__side-media {
-    width: 30% !important;
-    max-width: 30% !important;
-    flex: 0 0 30% !important;
+    display: flex !important;
+    width: 35% !important;
+    max-width: 35% !important;
+    flex: 0 1 35% !important;
     min-height: 0 !important;
     height: auto !important;
     align-self: stretch !important;
@@ -9820,3 +9823,94 @@ input[name^="pass["] {
   top: 1px !important;
 }
 /* === PATCH 5.27: HERO 65/30 MEDIA SPLIT + META ICON ALIGN + DURATION BADGE END === */
+
+/* === PATCH 5.28: HERO 30% SYMMETRIC ROW + MODAL BUTTON SWAP + 18px ICON START === */
+/* 1. Symmetric full-width .ac-course-hero__media-row + 30% side media on desktop only */
+body.academy-lms-course-page .ac-course-hero__media-row {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  grid-column: 1 / -1 !important;
+  padding: 0 !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.academy-lms-course-page .ac-course-hero__media {
+  width: 100% !important;
+  max-width: 100% !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box !important;
+}
+
+body.academy-lms-course-page .ac-course-hero__side-media {
+  display: none !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 1024px) {
+  body.academy-lms-course-page .ac-course-hero__media-row {
+    flex-direction: row !important;
+    align-items: stretch !important;
+    justify-content: space-between !important;
+    gap: 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin-inline: 0 !important;
+  }
+
+  body.academy-lms-course-page .ac-course-hero__media {
+    width: 65% !important;
+    max-width: 65% !important;
+    flex: 0 0 65% !important;
+    margin: 0 !important;
+  }
+
+  body.academy-lms-course-page .ac-course-hero__side-media {
+    display: flex !important;
+    width: 30% !important;
+    max-width: 30% !important;
+    flex: 0 0 30% !important;
+    min-height: 0 !important;
+    height: auto !important;
+    align-self: stretch !important;
+    margin: 0 !important;
+  }
+}
+
+/* 2. Swap rating modal action buttons in RTL: ? help on RIGHT, Submit on LEFT */
+.ac-rating-modal__actions {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.ac-rating-modal__help-wrap {
+  order: 1 !important;
+}
+
+.ac-rating-modal__submit {
+  order: 2 !important;
+}
+
+/* 3. Remove help-row logo & make forum button SVG 18x18 */
+.ac-rating-modal__help-logo {
+  display: none !important;
+}
+
+.ac-rating-modal__help-row {
+  display: block !important;
+}
+
+.ac-rating-modal__forum-btn svg {
+  width: 18px !important;
+  height: 18px !important;
+  min-width: 18px !important;
+  min-height: 18px !important;
+  display: block !important;
+  flex-shrink: 0 !important;
+}
+/* === PATCH 5.28: HERO 30% SYMMETRIC ROW + MODAL BUTTON SWAP + 18px ICON END === */

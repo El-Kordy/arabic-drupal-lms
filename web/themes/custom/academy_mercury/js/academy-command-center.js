@@ -1927,8 +1927,8 @@
               '</button>' +
               '<div class="ac-rating-modal__help-popover" role="tooltip">' +
                 '<div class="ac-rating-modal__help-card">' +
-                  '<div class="ac-rating-modal__help-row"><img src="/themes/custom/academy_mercury/images/logo-transparent.png" alt="شعار الأكاديمية" class="ac-rating-modal__help-logo" /><p class="ac-rating-modal__help-text">إذا كنت تواجه صعوبة في أي شيء، يرجى إخبارنا وسنساعدك فوراً.</p></div>' +
-                  '<button type="button" class="ac-rating-modal__forum-btn" data-forum-btn><span>فتح باب النقاش؛ فأمرك يهمنا.</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>' +
+                  '<div class="ac-rating-modal__help-row"><p class="ac-rating-modal__help-text">إذا كنت تواجه صعوبة في أي شيء، يرجى إخبارنا وسنساعدك فوراً.</p></div>' +
+                  '<button type="button" class="ac-rating-modal__forum-btn" data-forum-btn><span>فتح باب النقاش؛ فأمرك يهمنا.</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></button>' +
                 '</div>' +
               '</div>' +
             '</div>' +
