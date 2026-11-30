@@ -10148,3 +10148,156 @@ header.ac-topnav {
 .ac-topnav__brand-text {
   display: none !important;
 }
+
+/* === PATCH 5.34: STEP 2 COMMAND CENTER DESKTOP NAVBAR (>=1024px ONLY) START === */
+@media (min-width: 1024px) {
+  .ac-topnav {
+    width: 100% !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    background: #ffffff !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    position: sticky !important;
+    top: 0 !important;
+    z-index: 50 !important;
+  }
+
+  .ac-topnav__inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    height: 60px !important;
+    min-height: 60px !important;
+    padding: 0 2rem !important;
+    margin: 0 !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 1.5rem !important;
+    direction: ltr !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+  }
+
+  /* Zone 1 — Far Left: Transparent Brand Logo */
+  .ac-topnav__brand {
+    order: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ac-topnav__logo-img {
+    width: 40px !important;
+    height: 40px !important;
+    object-fit: contain !important;
+    display: block !important;
+  }
+
+  /* Zone 2 — Dead Center: Clean Single-Line Arabic Nav Links */
+  .ac-topnav__nav {
+    order: 2 !important;
+    direction: rtl !important;
+    position: absolute !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    display: flex !important;
+    align-items: center !important;
+    gap: 1.75rem !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ac-topnav__link {
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    color: #52525b !important;
+    white-space: nowrap !important;
+    text-decoration: none !important;
+    transition: color 150ms ease !important;
+  }
+
+  .ac-topnav__link:hover,
+  .ac-topnav__link.is-active {
+    color: #18181b !important;
+  }
+
+  .ac-topnav__link.is-active {
+    font-weight: 700 !important;
+  }
+
+  /* Zone 3 — Far Right: Compact Command Center Utility Controls ([Ai✦] | [🔍] [☀️] [👤]) */
+  .ac-topnav__tools {
+    order: 3 !important;
+    direction: rtl !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  .ac-topnav__tools .ac-burger-toggle {
+    display: none !important;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn,
+  .ac-topnav__tools .ac-search-trigger,
+  .ac-topnav__tools .ac-nav-ai-btn {
+    height: 36px !important;
+    min-height: 36px !important;
+    border: 0 !important;
+    background: transparent !important;
+    border-radius: 8px !important;
+    color: #52525b !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    transition: background-color 150ms ease, color 150ms ease !important;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn,
+  .ac-topnav__tools .ac-search-trigger {
+    width: 36px !important;
+    min-width: 36px !important;
+  }
+
+  .ac-topnav__tools .ac-nav-ai-btn {
+    width: auto !important;
+    padding: 0 0.5rem !important;
+    color: #18181b !important;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn:hover,
+  .ac-topnav__tools .ac-search-trigger:hover,
+  .ac-topnav__tools .ac-nav-ai-btn:hover {
+    background: #f4f5f5 !important;
+    color: #18181b !important;
+  }
+
+  .ac-topnav__tools .ac-search-trigger__text,
+  .ac-topnav__tools .ac-search-trigger__kbd {
+    display: none !important;
+  }
+
+  .ac-topnav__tools .ac-search-trigger__main {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0 !important;
+  }
+
+  .ac-topnav__tools .ac-nav-divider {
+    width: 1px !important;
+    height: 16px !important;
+    background: #e5e7eb !important;
+    margin: 0 0.15rem !important;
+    display: inline-block !important;
+  }
+}
+/* === PATCH 5.34: STEP 2 COMMAND CENTER DESKTOP NAVBAR (>=1024px ONLY) END === */
