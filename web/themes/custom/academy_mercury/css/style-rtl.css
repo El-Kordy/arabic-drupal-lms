@@ -7980,14 +7980,6 @@ footer.ac-footer img.ac-brand-logo {
 }
 /* === ACADEMY-HERO-H1-ORPHAN-DOT-END === */
 
-/* === ACADEMY-MAIN-STAGE-PAD-500-START === */
-@media (min-width: 500px) and (max-width: 767px) {
-  .ac-main-stage {
-    padding-left: calc(1.25rem + 0.25rem) !important;
-    padding-right: calc(1.25rem + 0.25rem) !important;
-  }
-}
-/* === ACADEMY-MAIN-STAGE-PAD-500-END === */
 
 /* === ACADEMY-HERO-SINGLE-COL-START === */
 .ac-course-hero__grid,
@@ -10520,3 +10512,228 @@ body.academy-lms-course-page .ac-course-page {
   }
 }
 /* === END PATCH 5.34d === */
+
+/* === PATCH 5.35: DRY Fluid Padding + Single-Row Grid Nav + Full-Width Hero + Docked Desktop AI Workspace === */
+
+/* 1. Single DRY fluid horizontal stage padding (eliminates 499->500px and 767->768px jumps) */
+.ac-main-stage {
+  padding-inline: clamp(1rem, 3vw, 2rem) !important;
+}
+
+/* 2. Remove 30% hero side-image placeholder completely & restore full 100% hero intro media */
+.ac-course-hero__side-image,
+.ac-course-hero__side-placeholder,
+.ac-course-hero__image-placeholder,
+.ac-course-hero__media-side,
+.ac-course-hero__cover-placeholder,
+[aria-label='صورة الكورس'],
+.ac-course-hero__side-placeholder-title {
+  display: none !important;
+}
+
+body.academy-lms-course-page .ac-course-hero__media,
+body.academy-lms-course-page .ac-course-hero__media-split,
+body.academy-lms-course-page .ac-course-hero__media-row,
+body.academy-lms-course-page .ac-course-hero__media-main,
+body.academy-lms-course-page .ac-course-hero__video-wrap {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  flex: 1 1 100% !important;
+}
+
+/* 3. Workspace passthrough on mobile & tablet (<1024px): keeps off-canvas drawers 100% untouched */
+.ac-workspace {
+  display: contents;
+}
+
+.ac-ai-desktop-expand {
+  display: none !important;
+}
+
+/* 4. Desktop (>=1024px): Single-row dead-centered navbar + Docked sticky push-shrink AI workspace */
+@media (min-width: 1024px) {
+  /* Use clip (not hidden) so sticky navbar & sticky AI sidebar work cleanly */
+  html,
+  body,
+  .ac-site-shell {
+    overflow-x: clip !important;
+  }
+
+  body.ac-ai-open:not(.ac-cmdk-open) {
+    overflow-y: auto !important;
+  }
+
+  /* Fix 2-row CSS Grid auto-placement: lock all 3 navbar zones onto row 1 */
+  .ac-topnav,
+  .ac-topnav__inner {
+    height: 60px !important;
+    min-height: 60px !important;
+  }
+
+  .ac-topnav__inner {
+    display: grid !important;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important;
+    grid-template-rows: 1fr !important;
+    align-items: center !important;
+    column-gap: 1.25rem !important;
+    direction: ltr !important;
+  }
+
+  .ac-topnav__brand {
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
+  }
+
+  .ac-topnav__nav {
+    grid-row: 1 !important;
+    grid-column: 2 !important;
+    justify-self: center !important;
+    align-self: center !important;
+    margin: 0 !important;
+  }
+
+  .ac-topnav__tools {
+    grid-row: 1 !important;
+    grid-column: 3 !important;
+    justify-self: end !important;
+    align-self: center !important;
+  }
+
+  /* Docked flex workspace row above the full-width footer */
+  .ac-workspace {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: stretch !important;
+    flex: 1 0 auto !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    position: relative !important;
+  }
+
+  /* Main stage shrinks/expands smoothly beside the docked AI sidebar */
+  .ac-workspace > .ac-main-stage {
+    flex: 1 1 0% !important;
+    min-width: 0 !important;
+    width: auto !important;
+    max-width: none !important;
+    margin-inline: 0 !important;
+  }
+
+  /* Docked sticky AI sidebar (Closed state on desktop: width 0, glides closed smoothly) */
+  .ac-workspace > .ac-ai-drawer,
+  .ac-workspace > .ac-ai-drawer[hidden] {
+    position: sticky !important;
+    top: 60px !important;
+    right: auto !important;
+    left: auto !important;
+    bottom: auto !important;
+    height: calc(100vh - 60px) !important;
+    max-height: calc(100vh - 60px) !important;
+    z-index: 20 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    flex: 0 0 0px !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    max-width: 0 !important;
+    overflow: hidden !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-left: 0 solid #E5E7EB !important;
+    box-shadow: none !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translate3d(24px, 0, 0) !important;
+    transition:
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 220ms ease,
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 320ms !important;
+  }
+
+  /* Keep inner drawer chrome steady at 28rem while width animates (no text reflow squish) */
+  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__header,
+  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__body,
+  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__composer {
+    min-width: 28rem !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Docked sticky AI sidebar (Open state on desktop: 28rem docked right, pushes main stage) */
+  .ac-workspace > .ac-ai-drawer.is-open,
+  .ac-workspace > .ac-ai-drawer.open,
+  .ac-workspace > .ac-ai-drawer.is-active,
+  .ac-workspace > .ac-ai-drawer--open,
+  .ac-workspace > .ac-ai-drawer[aria-hidden="false"],
+  body.ac-ai-open .ac-workspace > .ac-ai-drawer {
+    flex: 0 0 28rem !important;
+    width: 28rem !important;
+    max-width: 28rem !important;
+    border-left: 1px solid #E5E7EB !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translate3d(0, 0, 0) !important;
+    transition:
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 240ms ease 40ms,
+      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      visibility 0s linear 0s !important;
+  }
+
+  /* Desktop floating expand button (visible top-right below navbar ONLY when AI sidebar is collapsed) */
+  .ac-ai-desktop-expand {
+    position: fixed !important;
+    top: 76px !important;
+    right: 16px !important;
+    z-index: 25 !important;
+    width: 36px !important;
+    height: 36px !important;
+    border-radius: 10px !important;
+    border: 1px solid #E5E7EB !important;
+    background: #FFFFFF !important;
+    color: #52525B !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    transform: translateY(0) !important;
+    transition: opacity 180ms ease, transform 180ms ease, color 150ms ease, background-color 150ms ease !important;
+  }
+
+  .ac-ai-desktop-expand:hover {
+    background: #F4F5F5 !important;
+    color: #18181B !important;
+  }
+
+  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-expand,
+  .ac-workspace > .ac-ai-drawer.open ~ .ac-ai-desktop-expand,
+  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-ai-desktop-expand,
+  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-ai-desktop-expand,
+  body.ac-ai-open .ac-ai-desktop-expand {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transform: translateY(-4px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-workspace > .ac-ai-drawer,
+  .ac-ai-desktop-expand {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* === END PATCH 5.35 === */

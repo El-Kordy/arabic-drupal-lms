@@ -2229,3 +2229,13 @@
     };
   }
 })();
+
+/* === PATCH 5.35: DESKTOP AI EXPAND BTN === */
+(function () {
+  document.addEventListener('click', function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest('#ac-ai-desktop-expand') : null;
+    if (!btn) return;
+    var trigger = document.getElementById('ac-ai-trigger');
+    if (trigger) trigger.click();
+  });
+})();

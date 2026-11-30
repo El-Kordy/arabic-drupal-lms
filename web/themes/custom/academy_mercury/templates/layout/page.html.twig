@@ -139,6 +139,9 @@
     </div>
   </aside>
 
+  {# === DESKTOP WORKSPACE ROW (Flex Docked AI + Main Stage >=1024px | display:contents <1024px) === #}
+  <div class="ac-workspace">
+
   {# === FULL-SCREEN LEFT-TO-RIGHT AI CHAT OVERLAY === #}
   <aside id="ac-ai-drawer" class="ac-ai-drawer" role="dialog" aria-modal="true" aria-label="المساعد الذكي AI" aria-hidden="true">
     <div class="ac-ai-drawer__header">
@@ -189,6 +192,15 @@
       </div>
     </form>
   </aside>
+
+  {# Desktop-only floating expand toggle (visible only when AI sidebar is collapsed on >=1024px) #}
+  <button type="button" id="ac-ai-desktop-expand" class="ac-ai-desktop-expand" aria-label="فتح المساعد الذكي AI" title="فتح المساعد الذكي AI">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+      <path d="M15 3v18"></path>
+      <path d="m10 15-3-3 3-3"></path>
+    </svg>
+  </button>
 
   {# === ARABIC RTL COMMAND PALETTE SEARCH MODAL (Docus / Nuxt UI Style) === #}
   <div id="ac-cmdk-backdrop" class="ac-cmdk-backdrop" hidden>
@@ -261,6 +273,7 @@
       {{ page.content }}
     </div>
   </main>
+  </div>
 
   {# === GLOBAL DARK ARABIC FOOTER (1440px Inner Rails) === #}
   <footer class="ac-footer ac-site-footer" role="contentinfo" dir="rtl">
