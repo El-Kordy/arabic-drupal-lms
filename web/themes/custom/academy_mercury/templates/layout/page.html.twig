@@ -33,6 +33,9 @@
         </label>
 
         {# Google Icon (replaces GitHub) #}
+        {# Animated Sweep Login Button (Desktop >=1024px) #}
+        <a href="{{ logged_in ? '/user' : '/user/login?destination=' ~ current_path|url_encode }}" class="ac-nav-login-sweep" aria-label="{{ logged_in ? 'حسابي' : 'تسجيل الدخول' }}" title="{{ logged_in ? 'حسابي' : 'تسجيل الدخول' }}">{{ logged_in ? 'حسابي' : 'تسجيل الدخول' }}</a>
+
         <a href="/user/login?destination={{ current_path|url_encode }}" class="ac-nav-icon-btn ac-nav-icon-btn--login ac-nav-icon-btn--google" aria-label="تسجيل الدخول" title="تسجيل الدخول">
           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12.2 4.2c-2.6-.1-4.3 1.7-4.1 4.1.2 2.2 1.9 3.6 4 3.6 2.3 0 4.1-1.6 4-3.9-.1-2.2-1.6-3.7-3.9-3.8Z"></path>

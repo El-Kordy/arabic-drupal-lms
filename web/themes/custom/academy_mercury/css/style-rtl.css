@@ -10301,3 +10301,157 @@ header.ac-topnav {
   }
 }
 /* === PATCH 5.34: STEP 2 COMMAND CENTER DESKTOP NAVBAR (>=1024px ONLY) END === */
+
+/* === PATCH 5.34c: Breadcrumb 450-767 weight + Desktop zero-overlap navbar + zero top gap === */
+
+/* 1. Breadcrumb current item weight on 450px–767px */
+@media (min-width: 450px) and (max-width: 767px) {
+  .ac-breadcrumb__current {
+    font-weight: 500 !important;
+  }
+}
+
+/* Sweep login button hidden on mobile/tablet (<1024px) for now */
+.ac-topnav__inner .ac-nav-login-sweep {
+  display: none !important;
+}
+
+/* 2. Desktop (>=1024px): remove .ac-site-shell top padding + flex 3-zone navbar (zero overlap) */
+@media (min-width: 1024px) {
+  .ac-site-shell {
+    padding-top: 0 !important;
+  }
+
+  .ac-topnav__inner {
+    padding: 0 1.5rem !important;
+    gap: 1.5rem !important;
+  }
+
+  /* Switch nav out of position:absolute into normal flex flow so it never collides with icons */
+  .ac-topnav__nav {
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
+    order: 2 !important;
+    direction: rtl !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 1.25rem !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* Remove old line-2955 0.85rem side padding & gray pill so links stay crisp like Command Center */
+  .ac-topnav__link,
+  .ac-topnav__link:hover,
+  .ac-topnav__link.is-active {
+    padding: 0.25rem 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+  }
+
+  /* Uniform spacing & exact LTR order for tools: [Ai✦] | [🔍] [☀️] [👤] [تسجيل الدخول] */
+  .ac-topnav__tools {
+    direction: ltr !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+  }
+
+  .ac-topnav__tools #ac-ai-trigger,
+  .ac-topnav__tools #ac-search-trigger,
+  .ac-topnav__tools #ac-theme-toggle,
+  .ac-topnav__tools .ac-nav-icon-btn--login {
+    margin: 0 !important;
+  }
+
+  .ac-topnav__tools #ac-ai-trigger { order: 1 !important; }
+  .ac-topnav__tools .ac-nav-divider {
+    order: 2 !important;
+    margin: 0 0.125rem !important;
+  }
+  .ac-topnav__tools #ac-search-trigger { order: 3 !important; }
+  .ac-topnav__tools #ac-theme-toggle { order: 4 !important; }
+  .ac-topnav__tools .ac-nav-icon-btn--login { order: 5 !important; }
+
+  .ac-topnav__inner .ac-nav-login-sweep {
+    order: 6 !important;
+    position: relative !important;
+    overflow: hidden !important;
+    isolation: isolate !important;
+    z-index: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 36px !important;
+    padding: 0 16px !important;
+    margin: 0 0 0 0.25rem !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background-color: #F2F2F2 !important;
+    color: #0F172A !important;
+    font-family: 'Tajawal', system-ui, -apple-system, sans-serif !important;
+    font-size: 14px !important;
+    font-weight: 500 !important;
+    line-height: 1 !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    text-decoration: none !important;
+    direction: rtl !important;
+    cursor: pointer !important;
+    transition: color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep::before {
+    content: "" !important;
+    position: absolute !important;
+    inset: 0 !important;
+    z-index: -1 !important;
+    background-color: #18181B !important;
+    transform: scaleX(0) !important;
+    transform-origin: right center !important;
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep:hover,
+  .ac-topnav__inner .ac-nav-login-sweep:focus-visible,
+  .ac-topnav__inner .ac-nav-login-sweep:active {
+    color: #FFFFFF !important;
+    background-color: #F2F2F2 !important;
+    text-decoration: none !important;
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep:hover::before,
+  .ac-topnav__inner .ac-nav-login-sweep:focus-visible::before,
+  .ac-topnav__inner .ac-nav-login-sweep:active::before {
+    transform: scaleX(1) !important;
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep:focus-visible {
+    outline: 2px solid #18181B !important;
+    outline-offset: 2px !important;
+  }
+}
+
+/* Wider desktop (>=1200px / >=1280px): restore generous Command Center spacing */
+@media (min-width: 1200px) {
+  .ac-topnav__nav {
+    gap: 1.75rem !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ac-topnav__inner {
+    padding: 0 2rem !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-topnav__inner .ac-nav-login-sweep,
+  .ac-topnav__inner .ac-nav-login-sweep::before {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* === END PATCH 5.34c === */
