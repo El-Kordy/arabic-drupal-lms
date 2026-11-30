@@ -9705,11 +9705,6 @@ input[name^="pass["] {
       - Mobile & Tablet (<1024px): side image hidden, intro video stays 100%
       - Desktop (>=1024px): 65% intro media + 35% same-height side image placeholder
       - Scoped to full course page (body.academy-lms-course-page) so lessons stay single video/image */
-body.academy-lms-course-page .ac-course-hero__media-row {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-}
 
 body.academy-lms-course-page .ac-course-hero__media {
   width: 100% !important;
@@ -9717,82 +9712,11 @@ body.academy-lms-course-page .ac-course-hero__media {
   margin: 0 !important;
 }
 
-body.academy-lms-course-page .ac-course-hero__side-media {
-  display: none !important;
-  border-radius: 10px !important;
-  border: 1.5px dashed #d4d4d8 !important;
-  background: #f4f5f5 !important;
-  align-items: center !important;
-  justify-content: center !important;
-  box-sizing: border-box !important;
-  overflow: hidden !important;
-}
 
-body.academy-lms-course-page .ac-course-hero__side-media img {
-  width: 100% !important;
-  height: 100% !important;
-  object-fit: cover !important;
-  display: block !important;
-}
 
-.ac-course-hero__side-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.45rem;
-  padding: 1.25rem;
-}
 
-.ac-course-hero__side-placeholder-icon {
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
-  color: #71717a;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
 
-.ac-course-hero__side-placeholder-title {
-  font-size: 13px;
-  font-weight: 600;
-  color: #52525b;
-}
 
-.ac-course-hero__side-placeholder-sub {
-  font-size: 11.5px;
-  color: #71717a;
-}
-
-@media (min-width: 1024px) {
-  body.academy-lms-course-page .ac-course-hero__media-row {
-    flex-direction: row !important;
-    align-items: stretch !important;
-    gap: 1rem !important;
-  }
-
-  body.academy-lms-course-page .ac-course-hero__media {
-    width: 65% !important;
-    max-width: 65% !important;
-    flex: 0 1 65% !important;
-    margin: 0 !important;
-  }
-
-  body.academy-lms-course-page .ac-course-hero__side-media {
-    display: flex !important;
-    width: 35% !important;
-    max-width: 35% !important;
-    flex: 0 1 35% !important;
-    min-height: 0 !important;
-    height: auto !important;
-    align-self: stretch !important;
-    margin: 0 !important;
-  }
-}
 
 /* 2. Align .ac-card__meta-item Arabic text optically with its icon */
 .ac-card__meta-item {
@@ -9817,17 +9741,6 @@ body.academy-lms-course-page .ac-course-hero__side-media img {
 /* === PATCH 5.27: HERO 65/30 MEDIA SPLIT + META ICON ALIGN + DURATION BADGE END === */
 
 /* === PATCH 5.28: HERO 30% SYMMETRIC ROW + MODAL BUTTON SWAP + 18px ICON START === */
-/* 1. Symmetric full-width .ac-course-hero__media-row + 30% side media on desktop only */
-body.academy-lms-course-page .ac-course-hero__media-row {
-  display: flex !important;
-  flex-direction: column !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  grid-column: 1 / -1 !important;
-  padding: 0 !important;
-  margin-inline: 0 !important;
-  box-sizing: border-box !important;
-}
 
 body.academy-lms-course-page .ac-course-hero__media {
   width: 100% !important;
@@ -9836,41 +9749,6 @@ body.academy-lms-course-page .ac-course-hero__media {
   box-sizing: border-box !important;
 }
 
-body.academy-lms-course-page .ac-course-hero__side-media {
-  display: none !important;
-  box-sizing: border-box !important;
-}
-
-@media (min-width: 1024px) {
-  body.academy-lms-course-page .ac-course-hero__media-row {
-    flex-direction: row !important;
-    align-items: stretch !important;
-    justify-content: space-between !important;
-    gap: 0 !important;
-    width: 100% !important;
-    max-width: 100% !important;
-    padding: 0 !important;
-    margin-inline: 0 !important;
-  }
-
-  body.academy-lms-course-page .ac-course-hero__media {
-    width: 65% !important;
-    max-width: 65% !important;
-    flex: 0 0 65% !important;
-    margin: 0 !important;
-  }
-
-  body.academy-lms-course-page .ac-course-hero__side-media {
-    display: flex !important;
-    width: 30% !important;
-    max-width: 30% !important;
-    flex: 0 0 30% !important;
-    min-height: 0 !important;
-    height: auto !important;
-    align-self: stretch !important;
-    margin: 0 !important;
-  }
-}
 
 /* 2. Swap rating modal action buttons in RTL: ? help on RIGHT, Submit on LEFT */
 .ac-rating-modal__actions {
@@ -10141,42 +10019,103 @@ header.ac-topnav {
   display: none !important;
 }
 
-/* === PATCH 5.34: STEP 2 COMMAND CENTER DESKTOP NAVBAR (>=1024px ONLY) START === */
+/* === GLOBAL SHELL & DESKTOP WORKSPACE (DRY v1.0) === */
+
+/* 1. Shared Fluid Layout & Typography Rhythm (All Viewports) */
+.ac-main-stage {
+  padding-inline: clamp(1rem, 3vw, 2rem) !important;
+}
+
+.ac-content-stage,
+.ac-site-messages,
+.ac-site-help,
+.ac-page-head,
+body.academy-lms-course-page .ac-course-page {
+  width: 100% !important;
+  max-width: 920px !important;
+  margin-inline: auto !important;
+}
+
+.ac-course-hero__title,
+body.academy-lms-course-page .ac-course-hero__title {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+@container course-main (max-width: 679px) {
+  .ac-course-hero__title {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+@media (min-width: 450px) and (max-width: 767px) {
+  .ac-breadcrumb__current {
+    font-weight: 500 !important;
+  }
+}
+
+/* Mobile & Tablet (<1024px): complete passthrough so off-canvas drawers & navbar stay untouched */
+.ac-workspace,
+.ac-workspace-content {
+  display: contents;
+}
+
+.ac-ai-desktop-dock,
+.ac-topnav__inner .ac-nav-login-sweep {
+  display: none !important;
+}
+
+/* 2. Desktop (>=1024px): Single-Row Dead-Centered Navbar + Crisp 60fps Docked AI Workspace */
 @media (min-width: 1024px) {
+  html,
+  body,
+  .ac-site-shell {
+    overflow-x: clip !important;
+  }
+
+  .ac-site-shell {
+    padding-top: 0 !important;
+  }
+
+  /* Fixed 60px borderless topbar (never disappears when scrolled or when Command-K opens) */
   .ac-topnav {
+    position: fixed !important;
+    top: var(--drupal-displace-offset-top, 0px) !important;
+    left: 0 !important;
+    right: 0 !important;
     width: 100% !important;
     height: 60px !important;
     min-height: 60px !important;
-    background: #ffffff !important;
+    background: #FFFFFF !important;
     border: 0 !important;
     box-shadow: none !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 50 !important;
+    z-index: 80 !important;
   }
 
+  /* 3-column CSS Grid (1fr auto 1fr) locked to row 1: true dead-center nav, zero collision */
   .ac-topnav__inner {
     width: 100% !important;
     max-width: 100% !important;
     height: 60px !important;
     min-height: 60px !important;
-    padding: 0 2rem !important;
     margin: 0 !important;
-    display: flex !important;
+    padding: 0 1.5rem !important;
+    display: grid !important;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important;
+    grid-template-rows: 1fr !important;
     align-items: center !important;
-    justify-content: space-between !important;
-    gap: 1.5rem !important;
+    column-gap: 1.25rem !important;
     direction: ltr !important;
-    box-sizing: border-box !important;
-    position: relative !important;
   }
 
-  /* Zone 1 — Far Left: Transparent Brand Logo */
   .ac-topnav__brand {
-    order: 1 !important;
+    grid-row: 1 !important;
+    grid-column: 1 !important;
+    justify-self: start !important;
+    align-self: center !important;
     display: inline-flex !important;
     align-items: center !important;
-    flex-shrink: 0 !important;
     margin: 0 !important;
     padding: 0 !important;
   }
@@ -10184,72 +10123,91 @@ header.ac-topnav {
   .ac-topnav__logo-img {
     width: 40px !important;
     height: 40px !important;
+    max-height: 40px !important;
     object-fit: contain !important;
-    display: block !important;
   }
 
-  /* Zone 2 — Dead Center: Clean Single-Line Arabic Nav Links */
   .ac-topnav__nav {
-    order: 2 !important;
+    grid-row: 1 !important;
+    grid-column: 2 !important;
+    justify-self: center !important;
+    align-self: center !important;
+    position: static !important;
+    left: auto !important;
+    transform: none !important;
     direction: rtl !important;
-    position: absolute !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
     display: flex !important;
     align-items: center !important;
-    gap: 1.75rem !important;
+    gap: 1.25rem !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  .ac-topnav__link {
+  .ac-topnav__link,
+  .ac-topnav__link:hover,
+  .ac-topnav__link.is-active {
     font-size: 14px !important;
     font-weight: 500 !important;
-    color: #52525b !important;
+    color: #52525B !important;
     white-space: nowrap !important;
     text-decoration: none !important;
+    padding: 0.25rem 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
     transition: color 150ms ease !important;
   }
 
   .ac-topnav__link:hover,
   .ac-topnav__link.is-active {
-    color: #18181b !important;
+    color: #18181B !important;
   }
 
   .ac-topnav__link.is-active {
     font-weight: 700 !important;
   }
 
-  /* Zone 3 — Far Right: Compact Command Center Utility Controls ([Ai✦] | [🔍] [☀️] [👤]) */
+  /* Right utility cluster: [Ai✦] | [🔍] [☀️] [👤] [تسجيل الدخول] */
   .ac-topnav__tools {
-    order: 3 !important;
-    direction: rtl !important;
+    grid-row: 1 !important;
+    grid-column: 3 !important;
+    justify-self: end !important;
+    align-self: center !important;
+    direction: ltr !important;
+    flex-direction: row !important;
     display: inline-flex !important;
     align-items: center !important;
-    gap: 0.4rem !important;
-    flex-shrink: 0 !important;
+    gap: 0.5rem !important;
     margin: 0 !important;
     padding: 0 !important;
   }
 
-  .ac-topnav__tools .ac-burger-toggle {
+  .ac-topnav__tools .ac-burger-toggle,
+  .ac-topnav__tools .ac-search-trigger__text,
+  .ac-topnav__tools .ac-search-trigger__kbd {
     display: none !important;
   }
+
+  .ac-topnav__tools #ac-ai-trigger { order: 1 !important; }
+  .ac-topnav__tools .ac-nav-divider { order: 2 !important; width: 1px !important; height: 16px !important; background: #E5E7EB !important; margin: 0 0.125rem !important; display: inline-block !important; }
+  .ac-topnav__tools #ac-search-trigger { order: 3 !important; }
+  .ac-topnav__tools #ac-theme-toggle { order: 4 !important; }
+  .ac-topnav__tools .ac-nav-icon-btn--login { order: 5 !important; }
 
   .ac-topnav__tools .ac-nav-icon-btn,
   .ac-topnav__tools .ac-search-trigger,
   .ac-topnav__tools .ac-nav-ai-btn {
     height: 36px !important;
     min-height: 36px !important;
+    margin: 0 !important;
+    padding: 0 !important;
     border: 0 !important;
-    background: transparent !important;
     border-radius: 8px !important;
-    color: #52525b !important;
+    background: transparent !important;
+    color: #52525B !important;
+    box-shadow: none !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    padding: 0 !important;
-    box-shadow: none !important;
     transition: background-color 150ms ease, color 150ms ease !important;
   }
 
@@ -10259,24 +10217,6 @@ header.ac-topnav {
     min-width: 36px !important;
   }
 
-  .ac-topnav__tools .ac-nav-ai-btn {
-    width: auto !important;
-    padding: 0 0.5rem !important;
-    color: #18181b !important;
-  }
-
-  .ac-topnav__tools .ac-nav-icon-btn:hover,
-  .ac-topnav__tools .ac-search-trigger:hover,
-  .ac-topnav__tools .ac-nav-ai-btn:hover {
-    background: #f4f5f5 !important;
-    color: #18181b !important;
-  }
-
-  .ac-topnav__tools .ac-search-trigger__text,
-  .ac-topnav__tools .ac-search-trigger__kbd {
-    display: none !important;
-  }
-
   .ac-topnav__tools .ac-search-trigger__main {
     display: inline-flex !important;
     align-items: center !important;
@@ -10284,90 +10224,20 @@ header.ac-topnav {
     gap: 0 !important;
   }
 
-  .ac-topnav__tools .ac-nav-divider {
-    width: 1px !important;
-    height: 16px !important;
-    background: #e5e7eb !important;
-    margin: 0 0.15rem !important;
-    display: inline-block !important;
-  }
-}
-/* === PATCH 5.34: STEP 2 COMMAND CENTER DESKTOP NAVBAR (>=1024px ONLY) END === */
-
-/* === PATCH 5.34c: Breadcrumb 450-767 weight + Desktop zero-overlap navbar + zero top gap === */
-
-/* 1. Breadcrumb current item weight on 450px–767px */
-@media (min-width: 450px) and (max-width: 767px) {
-  .ac-breadcrumb__current {
-    font-weight: 500 !important;
-  }
-}
-
-/* Sweep login button hidden on mobile/tablet (<1024px) for now */
-.ac-topnav__inner .ac-nav-login-sweep {
-  display: none !important;
-}
-
-/* 2. Desktop (>=1024px): remove .ac-site-shell top padding + flex 3-zone navbar (zero overlap) */
-@media (min-width: 1024px) {
-  .ac-site-shell {
-    padding-top: 0 !important;
+  .ac-topnav__tools .ac-nav-ai-btn {
+    width: auto !important;
+    padding: 0 0.5rem !important;
+    color: #18181B !important;
   }
 
-  .ac-topnav__inner {
-    padding: 0 1.5rem !important;
-    gap: 1.5rem !important;
+  .ac-topnav__tools .ac-nav-icon-btn:hover,
+  .ac-topnav__tools .ac-search-trigger:hover,
+  .ac-topnav__tools .ac-nav-ai-btn:hover {
+    background: #F4F5F5 !important;
+    color: #18181B !important;
   }
 
-  /* Switch nav out of position:absolute into normal flex flow so it never collides with icons */
-  .ac-topnav__nav {
-    position: static !important;
-    left: auto !important;
-    transform: none !important;
-    order: 2 !important;
-    direction: rtl !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 1.25rem !important;
-    margin: 0 auto !important;
-    padding: 0 !important;
-    flex-shrink: 0 !important;
-  }
-
-  /* Remove old line-2955 0.85rem side padding & gray pill so links stay crisp like Command Center */
-  .ac-topnav__link,
-  .ac-topnav__link:hover,
-  .ac-topnav__link.is-active {
-    padding: 0.25rem 0 !important;
-    background: transparent !important;
-    border-radius: 0 !important;
-  }
-
-  /* Uniform spacing & exact LTR order for tools: [Ai✦] | [🔍] [☀️] [👤] [تسجيل الدخول] */
-  .ac-topnav__tools {
-    direction: ltr !important;
-    flex-direction: row !important;
-    align-items: center !important;
-    gap: 0.5rem !important;
-  }
-
-  .ac-topnav__tools #ac-ai-trigger,
-  .ac-topnav__tools #ac-search-trigger,
-  .ac-topnav__tools #ac-theme-toggle,
-  .ac-topnav__tools .ac-nav-icon-btn--login {
-    margin: 0 !important;
-  }
-
-  .ac-topnav__tools #ac-ai-trigger { order: 1 !important; }
-  .ac-topnav__tools .ac-nav-divider {
-    order: 2 !important;
-    margin: 0 0.125rem !important;
-  }
-  .ac-topnav__tools #ac-search-trigger { order: 3 !important; }
-  .ac-topnav__tools #ac-theme-toggle { order: 4 !important; }
-  .ac-topnav__tools .ac-nav-icon-btn--login { order: 5 !important; }
-
+  /* Animated sweep Login / Account button */
   .ac-topnav__inner .ac-nav-login-sweep {
     order: 6 !important;
     position: relative !important;
@@ -10425,333 +10295,58 @@ header.ac-topnav {
     outline: 2px solid #18181B !important;
     outline-offset: 2px !important;
   }
-}
 
-/* Wider desktop (>=1200px / >=1280px): restore generous Command Center spacing */
-@media (min-width: 1200px) {
-  .ac-topnav__nav {
-    gap: 1.75rem !important;
-  }
-}
-
-@media (min-width: 1280px) {
-  .ac-topnav__inner {
-    padding: 0 2rem !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ac-topnav__inner .ac-nav-login-sweep,
-  .ac-topnav__inner .ac-nav-login-sweep::before {
-    transition-duration: 0.01ms !important;
-  }
-}
-/* === END PATCH 5.34c === */
-
-/* === PATCH 5.34d: DRY Breakpoints + Consistent H1 + Single 920px Fluid Stage + Centered Desktop Grid Nav === */
-
-/* 1. Consistent H1 vertical rhythm across all sizes (removes 815px->816px @container 12px jump) */
-.ac-course-hero__title,
-body.academy-lms-course-page .ac-course-hero__title {
-  padding-top: 0 !important;
-  padding-bottom: 0 !important;
-}
-
-@container course-main (max-width: 679px) {
-  .ac-course-hero__title {
-    padding-top: 0 !important;
-    padding-bottom: 0 !important;
-  }
-}
-
-/* 2. Single fluid reading container (920px max) — removes 700->800->920 staircase jump at 768px & 1280px */
-.ac-content-stage,
-.ac-site-messages,
-.ac-site-help,
-.ac-page-head,
-body.academy-lms-course-page .ac-course-page {
-  width: 100% !important;
-  max-width: 920px !important;
-  margin-inline: auto !important;
-}
-
-/* Smooth mobile-first horizontal stage padding: 16px (<500) -> 24px (500-767) -> 32px (>=768) */
-@media (min-width: 768px) {
-  .ac-main-stage {
-    padding-inline: 2rem !important;
-  }
-}
-
-/* 3. Desktop (>=1024px): True dead-center nav links via 3-column CSS Grid (1fr auto 1fr, zero overlap) */
-@media (min-width: 1024px) {
-  .ac-topnav__inner {
-    display: grid !important;
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important;
-    align-items: center !important;
-    column-gap: 1.25rem !important;
-    direction: ltr !important;
-  }
-
-  .ac-topnav__brand {
-    grid-column: 1 !important;
-    justify-self: start !important;
-    order: initial !important;
-  }
-
-  .ac-topnav__nav {
-    grid-column: 2 !important;
-    justify-self: center !important;
-    order: initial !important;
-    margin: 0 !important;
-  }
-
-  .ac-topnav__tools {
-    grid-column: 3 !important;
-    justify-self: end !important;
-    order: initial !important;
-  }
-}
-/* === END PATCH 5.34d === */
-
-/* === PATCH 5.35: DRY Fluid Padding + Single-Row Grid Nav + Full-Width Hero + Docked Desktop AI Workspace === */
-
-/* 1. Single DRY fluid horizontal stage padding (eliminates 499->500px and 767->768px jumps) */
-.ac-main-stage {
-  padding-inline: clamp(1rem, 3vw, 2rem) !important;
-}
-
-/* 2. Remove 30% hero side-image placeholder completely & restore full 100% hero intro media */
-.ac-course-hero__side-image,
-.ac-course-hero__side-placeholder,
-.ac-course-hero__image-placeholder,
-.ac-course-hero__media-side,
-.ac-course-hero__cover-placeholder,
-[aria-label='صورة الكورس'],
-.ac-course-hero__side-placeholder-title {
-  display: none !important;
-}
-
-body.academy-lms-course-page .ac-course-hero__media,
-body.academy-lms-course-page .ac-course-hero__media-split,
-body.academy-lms-course-page .ac-course-hero__media-row,
-body.academy-lms-course-page .ac-course-hero__media-main,
-body.academy-lms-course-page .ac-course-hero__video-wrap {
-  display: block !important;
-  width: 100% !important;
-  max-width: 100% !important;
-  flex: 1 1 100% !important;
-}
-
-/* 3. Workspace passthrough on mobile & tablet (<1024px): keeps off-canvas drawers 100% untouched */
-.ac-workspace {
-  display: contents;
-}
-
-.ac-ai-desktop-expand {
-  display: none !important;
-}
-
-/* 4. Desktop (>=1024px): Single-row dead-centered navbar + Docked sticky push-shrink AI workspace */
-@media (min-width: 1024px) {
-  /* Use clip (not hidden) so sticky navbar & sticky AI sidebar work cleanly */
-  html,
-  body,
-  .ac-site-shell {
-    overflow-x: clip !important;
-  }
-
-  body.ac-ai-open:not(.ac-cmdk-open) {
-    overflow-y: auto !important;
-  }
-
-  /* Fix 2-row CSS Grid auto-placement: lock all 3 navbar zones onto row 1 */
-  .ac-topnav,
-  .ac-topnav__inner {
-    height: 60px !important;
-    min-height: 60px !important;
-  }
-
-  .ac-topnav__inner {
-    display: grid !important;
-    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important;
-    grid-template-rows: 1fr !important;
-    align-items: center !important;
-    column-gap: 1.25rem !important;
-    direction: ltr !important;
-  }
-
-  .ac-topnav__brand {
-    grid-row: 1 !important;
-    grid-column: 1 !important;
-    justify-self: start !important;
-    align-self: center !important;
-  }
-
-  .ac-topnav__nav {
-    grid-row: 1 !important;
-    grid-column: 2 !important;
-    justify-self: center !important;
-    align-self: center !important;
-    margin: 0 !important;
-  }
-
-  .ac-topnav__tools {
-    grid-row: 1 !important;
-    grid-column: 3 !important;
-    justify-self: end !important;
-    align-self: center !important;
-  }
-
-  /* Docked flex workspace row above the full-width footer */
+  /* Desktop Workspace: crisp 1-pass layout reflow (no width/margin animation jitter on 1024-1324px!) */
   .ac-workspace {
-    display: flex !important;
-    flex-direction: row !important;
-    align-items: stretch !important;
+    display: block !important;
     flex: 1 0 auto !important;
     width: 100% !important;
     min-width: 0 !important;
-    position: relative !important;
+    padding-top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
   }
 
-  /* Main stage shrinks/expands smoothly beside the docked AI sidebar */
-  .ac-workspace > .ac-main-stage {
-    flex: 1 1 0% !important;
+  .ac-workspace-content {
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
     min-width: 0 !important;
-    width: auto !important;
+    margin-right: 50px !important;
+    width: calc(100% - 50px) !important;
+    transition: none !important;
+  }
+
+  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-workspace-content,
+  .ac-workspace > .ac-ai-drawer.open ~ .ac-workspace-content,
+  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-workspace-content,
+  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-workspace-content,
+  body.ac-ai-open .ac-workspace > .ac-workspace-content {
+    margin-right: 28rem !important;
+    width: calc(100% - 28rem) !important;
+  }
+
+  .ac-workspace-content > .ac-main-stage {
+    flex: 1 0 auto !important;
+    width: 100% !important;
     max-width: none !important;
-    margin-inline: 0 !important;
-  }
-
-  /* Docked sticky AI sidebar (Closed state on desktop: width 0, glides closed smoothly) */
-  .ac-workspace > .ac-ai-drawer,
-  .ac-workspace > .ac-ai-drawer[hidden] {
-    position: sticky !important;
-    top: 60px !important;
-    right: auto !important;
-    left: auto !important;
-    bottom: auto !important;
-    height: calc(100vh - 60px) !important;
-    max-height: calc(100vh - 60px) !important;
-    z-index: 20 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    flex: 0 0 0px !important;
-    width: 0 !important;
     min-width: 0 !important;
-    max-width: 0 !important;
-    overflow: hidden !important;
-    background: #FFFFFF !important;
-    border: 0 !important;
-    border-left: 0 solid #E5E7EB !important;
-    box-shadow: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate3d(24px, 0, 0) !important;
-    transition:
-      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 220ms ease,
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 320ms !important;
+    padding-bottom: 3.5rem !important;
   }
 
-  /* Keep inner drawer chrome steady at 28rem while width animates (no text reflow squish) */
-  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__header,
-  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__body,
-  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__composer {
-    min-width: 28rem !important;
-    box-sizing: border-box !important;
+  .ac-workspace-content > .ac-footer {
+    margin-top: 0 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: clip !important;
   }
 
-  /* Docked sticky AI sidebar (Open state on desktop: 28rem docked right, pushes main stage) */
-  .ac-workspace > .ac-ai-drawer.is-open,
-  .ac-workspace > .ac-ai-drawer.open,
-  .ac-workspace > .ac-ai-drawer.is-active,
-  .ac-workspace > .ac-ai-drawer--open,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"],
-  body.ac-ai-open .ac-workspace > .ac-ai-drawer {
-    flex: 0 0 28rem !important;
-    width: 28rem !important;
-    max-width: 28rem !important;
-    border-left: 1px solid #E5E7EB !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate3d(0, 0, 0) !important;
-    transition:
-      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      max-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 240ms ease 40ms,
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      visibility 0s linear 0s !important;
-  }
-
-  /* Desktop floating expand button (visible top-right below navbar ONLY when AI sidebar is collapsed) */
-  .ac-ai-desktop-expand {
-    position: fixed !important;
-    top: 76px !important;
-    right: 16px !important;
-    z-index: 25 !important;
-    width: 36px !important;
-    height: 36px !important;
-    border-radius: 10px !important;
-    border: 1px solid #E5E7EB !important;
-    background: #FFFFFF !important;
-    color: #52525B !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateY(0) !important;
-    transition: opacity 180ms ease, transform 180ms ease, color 150ms ease, background-color 150ms ease !important;
-  }
-
-  .ac-ai-desktop-expand:hover {
-    background: #F4F5F5 !important;
-    color: #18181B !important;
-  }
-
-  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-expand,
-  .ac-workspace > .ac-ai-drawer.open ~ .ac-ai-desktop-expand,
-  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-ai-desktop-expand,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-ai-desktop-expand,
-  body.ac-ai-open .ac-ai-desktop-expand {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translateY(-4px) !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ac-workspace > .ac-ai-drawer,
-  .ac-ai-desktop-expand {
-    transition-duration: 0.01ms !important;
-  }
-}
-/* === END PATCH 5.35 === */
-
-/* === PATCH 5.35b: Command Center Collapsed Slim White Rail Dock (>=1024px) === */
-
-/* Hidden completely on mobile & tablet (<1024px) */
-.ac-ai-desktop-dock {
-  display: none !important;
-}
-
-@media (min-width: 1024px) {
-  /* Slim 50px full-height white rail on the right edge when AI sidebar is collapsed */
+  /* Pinned 50px slim white rail (GPU-composited transform/opacity only -> 60fps) */
   .ac-workspace > .ac-ai-desktop-dock {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    flex: 0 0 50px !important;
+    position: fixed !important;
+    top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    left: auto !important;
+    height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
     width: 50px !important;
     min-width: 50px !important;
     padding: 12px 8px !important;
@@ -10759,24 +10354,19 @@ body.academy-lms-course-page .ac-course-hero__video-wrap {
     border: 0 !important;
     border-left: 1px solid #E5E7EB !important;
     box-sizing: border-box !important;
-    overflow: visible !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    z-index: 25 !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
-    z-index: 19 !important;
-    transition:
-      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      min-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      padding-inline 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms ease,
-      visibility 0s linear 0s !important;
+    transform: translate3d(0, 0, 0) !important;
+    will-change: transform, opacity;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, visibility 0s linear 0s !important;
   }
 
-  /* Sticky borderless PanelRightOpen icon pinned neatly at top of the slim white rail */
   .ac-ai-desktop-dock__btn {
-    position: sticky !important;
-    top: 72px !important;
     width: 34px !important;
     height: 34px !important;
     padding: 0 !important;
@@ -10804,127 +10394,6 @@ body.academy-lms-course-page .ac-course-hero__video-wrap {
     outline-offset: 2px !important;
   }
 
-  /* Smoothly collapse the slim rail to 0 when the full 28rem AI sidebar is open */
-  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer.open ~ .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-ai-desktop-dock,
-  body.ac-ai-open .ac-workspace > .ac-ai-desktop-dock {
-    flex: 0 0 0px !important;
-    width: 0 !important;
-    min-width: 0 !important;
-    padding-inline: 0 !important;
-    border-left-width: 0 !important;
-    overflow: hidden !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transition:
-      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      min-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      padding-inline 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 160ms ease,
-      visibility 0s linear 320ms !important;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .ac-workspace > .ac-ai-desktop-dock {
-    transition-duration: 0.01ms !important;
-  }
-}
-/* === END PATCH 5.35b === */
-
-/* === PATCH 5.35c: Fluid Main+Footer Column + Pinned Top-to-Bottom Rail & AI Sidebar (>=1024px) === */
-
-/* Mobile & tablet (<1024px): complete passthrough so existing responsive layout is 100% untouched */
-.ac-workspace-content {
-  display: contents;
-}
-
-@media (min-width: 1024px) {
-  /* Keep top navbar cleanly above pinned desktop rail & AI sidebar */
-  .ac-topnav {
-    z-index: 40 !important;
-  }
-
-  .ac-workspace {
-    display: block !important;
-    flex: 1 0 auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-  }
-
-  /* Fluid left column containing BOTH <main> and <footer>: smoothly shifts 50px (closed) <-> 28rem (open) */
-  .ac-workspace-content {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: calc(100vh - 60px) !important;
-    min-width: 0 !important;
-    margin-right: 50px !important;
-    width: calc(100% - 50px) !important;
-    transition:
-      margin-right 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-  }
-
-  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-workspace-content,
-  .ac-workspace > .ac-ai-drawer.open ~ .ac-workspace-content,
-  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-workspace-content,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-workspace-content,
-  body.ac-ai-open .ac-workspace > .ac-workspace-content {
-    margin-right: 28rem !important;
-    width: calc(100% - 28rem) !important;
-  }
-
-  .ac-workspace-content > .ac-main-stage {
-    flex: 1 0 auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    padding-bottom: 3.5rem !important;
-  }
-
-  .ac-workspace-content > .ac-footer {
-    margin-top: 0 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: clip !important;
-  }
-
-  /* Slim 50px white rail: pinned edge-to-edge from 60px navbar to bottom of viewport (zero gap!) */
-  .ac-workspace > .ac-ai-desktop-dock {
-    position: fixed !important;
-    top: 60px !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
-    height: calc(100vh - 60px) !important;
-    width: 50px !important;
-    min-width: 50px !important;
-    padding: 12px 8px !important;
-    background: #FFFFFF !important;
-    border-left: 1px solid #E5E7EB !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    z-index: 25 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate3d(0, 0, 0) !important;
-    transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms ease,
-      visibility 0s linear 0s !important;
-  }
-
-  .ac-ai-desktop-dock__btn {
-    position: static !important;
-  }
-
-  /* Hide slim rail smoothly when full 28rem AI drawer is open */
   .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-dock,
   .ac-workspace > .ac-ai-drawer.open ~ .ac-ai-desktop-dock,
   .ac-workspace > .ac-ai-drawer.is-active ~ .ac-ai-desktop-dock,
@@ -10934,22 +10403,19 @@ body.academy-lms-course-page .ac-course-hero__video-wrap {
     visibility: hidden !important;
     pointer-events: none !important;
     transform: translate3d(100%, 0, 0) !important;
-    transition:
-      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 160ms ease,
-      visibility 0s linear 280ms !important;
+    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease, visibility 0s linear 200ms !important;
   }
 
-  /* Full 28rem AI sidebar: pinned top-to-bottom (60px -> bottom: 0), never scrolls away! */
+  /* Pinned 28rem AI sidebar (GPU-composited transform/opacity only -> crisp 60fps) */
   .ac-workspace > .ac-ai-drawer,
   .ac-workspace > .ac-ai-drawer[hidden] {
     position: fixed !important;
-    top: 60px !important;
+    top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
     right: 0 !important;
     bottom: 0 !important;
     left: auto !important;
-    height: calc(100vh - 60px) !important;
-    max-height: calc(100vh - 60px) !important;
+    height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
+    max-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
     width: 28rem !important;
     min-width: 28rem !important;
     max-width: 28rem !important;
@@ -10964,10 +10430,8 @@ body.academy-lms-course-page .ac-course-hero__video-wrap {
     visibility: hidden !important;
     pointer-events: none !important;
     transform: translate3d(100%, 0, 0) !important;
-    transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 220ms ease,
-      visibility 0s linear 320ms !important;
+    will-change: transform, opacity;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, visibility 0s linear 220ms !important;
   }
 
   .ac-workspace > .ac-ai-drawer.is-open,
@@ -10976,58 +10440,32 @@ body.academy-lms-course-page .ac-course-hero__video-wrap {
   .ac-workspace > .ac-ai-drawer--open,
   .ac-workspace > .ac-ai-drawer[aria-hidden="false"],
   body.ac-ai-open .ac-workspace > .ac-ai-drawer {
-    width: 28rem !important;
-    min-width: 28rem !important;
-    max-width: 28rem !important;
     opacity: 1 !important;
     visibility: visible !important;
     pointer-events: auto !important;
     transform: translate3d(0, 0, 0) !important;
-    transition:
-      transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 240ms ease,
-      visibility 0s linear 0s !important;
+    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease, visibility 0s linear 0s !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ac-topnav__nav {
+    gap: 1.75rem !important;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ac-topnav__inner {
+    padding: 0 2rem !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .ac-workspace-content,
+  .ac-topnav__inner .ac-nav-login-sweep,
+  .ac-topnav__inner .ac-nav-login-sweep::before,
   .ac-workspace > .ac-ai-desktop-dock,
   .ac-workspace > .ac-ai-drawer {
     transition-duration: 0.01ms !important;
   }
 }
-/* === END PATCH 5.35c === */
-
-/* === PATCH 5.35d: Rock-Solid Fixed Desktop Topnav + Clean Window Scroll (>=1024px) === */
-@media (min-width: 1024px) {
-  /* Keep window as the single scroll container on desktop (never trap scroll on body) */
-  body.ac-ai-open:not(.ac-cmdk-open) {
-    overflow-y: visible !important;
-  }
-
-  /* Fixed 60px topbar on desktop: immune to scroll-lock & never disappears when scrolled */
-  .ac-topnav {
-    position: fixed !important;
-    top: var(--drupal-displace-offset-top, 0px) !important;
-    left: 0 !important;
-    right: 0 !important;
-    width: 100% !important;
-    z-index: 80 !important;
-  }
-
-  /* Offset workspace cleanly below the fixed 60px topbar (zero extra gap above navbar) */
-  .ac-workspace {
-    padding-top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
-  }
-
-  /* Align pinned rail & AI sidebar cleanly beneath fixed topbar (respecting Drupal toolbar offset if active) */
-  .ac-workspace > .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer,
-  .ac-workspace > .ac-ai-drawer[hidden] {
-    top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
-    height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-    max-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-  }
-}
-/* === END PATCH 5.35d === */
+/* === END GLOBAL SHELL & DESKTOP WORKSPACE (DRY v1.0) === */
