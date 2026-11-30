@@ -8054,7 +8054,7 @@ samp,
   font-weight: 500 !important;
 }
 
-@media (min-width: 500px) and (max-width: 768px) {
+@media (min-width: 500px) and (max-width: 767px) {
   /* Off-canvas menu (.ac-mobile-drawer / .ac-drawer): 50% width starting at 500px */
   .ac-mobile-drawer,
   .ac-drawer {
@@ -8075,7 +8075,7 @@ samp,
   }
 }
 
-@media (min-width: 600px) and (max-width: 768px) {
+@media (min-width: 600px) and (max-width: 767px) {
   /* AI off-canvas (.ac-ai-drawer): 65% width, smooth left -> right slide open & close */
   .ac-ai-drawer,
   .ac-ai-drawer[hidden] {
@@ -8116,10 +8116,10 @@ samp,
 /* === ACADEMY-OFFCANVAS-600-768-END === */
 
 /* === ACADEMY-TABLET-769-1023-START === */
-@media (min-width: 769px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1023px) {
   /* 1. Main stage inline padding */
   .ac-main-stage {
-    padding-inline: 4.25rem !important;
+    padding-inline: 2rem !important;
   }
 
   /* 2. Off-canvas menu (.ac-drawer / .ac-mobile-drawer): 35% width + fw 500 */
@@ -10455,3 +10455,68 @@ header.ac-topnav {
   }
 }
 /* === END PATCH 5.34c === */
+
+/* === PATCH 5.34d: DRY Breakpoints + Consistent H1 + Single 920px Fluid Stage + Centered Desktop Grid Nav === */
+
+/* 1. Consistent H1 vertical rhythm across all sizes (removes 815px->816px @container 12px jump) */
+.ac-course-hero__title,
+body.academy-lms-course-page .ac-course-hero__title {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+@container course-main (max-width: 679px) {
+  .ac-course-hero__title {
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+  }
+}
+
+/* 2. Single fluid reading container (920px max) — removes 700->800->920 staircase jump at 768px & 1280px */
+.ac-content-stage,
+.ac-site-messages,
+.ac-site-help,
+.ac-page-head,
+body.academy-lms-course-page .ac-course-page {
+  width: 100% !important;
+  max-width: 920px !important;
+  margin-inline: auto !important;
+}
+
+/* Smooth mobile-first horizontal stage padding: 16px (<500) -> 24px (500-767) -> 32px (>=768) */
+@media (min-width: 768px) {
+  .ac-main-stage {
+    padding-inline: 2rem !important;
+  }
+}
+
+/* 3. Desktop (>=1024px): True dead-center nav links via 3-column CSS Grid (1fr auto 1fr, zero overlap) */
+@media (min-width: 1024px) {
+  .ac-topnav__inner {
+    display: grid !important;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr) !important;
+    align-items: center !important;
+    column-gap: 1.25rem !important;
+    direction: ltr !important;
+  }
+
+  .ac-topnav__brand {
+    grid-column: 1 !important;
+    justify-self: start !important;
+    order: initial !important;
+  }
+
+  .ac-topnav__nav {
+    grid-column: 2 !important;
+    justify-self: center !important;
+    order: initial !important;
+    margin: 0 !important;
+  }
+
+  .ac-topnav__tools {
+    grid-column: 3 !important;
+    justify-self: end !important;
+    order: initial !important;
+  }
+}
+/* === END PATCH 5.34d === */
