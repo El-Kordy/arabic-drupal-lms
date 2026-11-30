@@ -604,9 +604,9 @@
       }
       aiDrawer.classList.toggle("is-open", open);
       aiDrawer.setAttribute("aria-hidden", open ? "false" : "true");
-      document.body.classList.toggle("ac-scroll-locked", open);
+      document.body.classList.toggle("ac-scroll-locked", open && window.innerWidth < 1024);
       if (open && aiInput) {
-        setTimeout(function () { aiInput.focus(); }, 220);
+        setTimeout(function () { try { aiInput.focus({ preventScroll: true }); } catch (e) { aiInput.focus(); } }, 220);
       }
     }
 
