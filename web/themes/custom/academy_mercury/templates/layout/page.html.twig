@@ -193,14 +193,16 @@
     </form>
   </aside>
 
-  {# Desktop-only floating expand toggle (visible only when AI sidebar is collapsed on >=1024px) #}
-  <button type="button" id="ac-ai-desktop-expand" class="ac-ai-desktop-expand" aria-label="فتح المساعد الذكي AI" title="فتح المساعد الذكي AI">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-      <rect width="18" height="18" x="3" y="3" rx="2"></rect>
-      <path d="M15 3v18"></path>
-      <path d="m10 15-3-3 3-3"></path>
-    </svg>
-  </button>
+  {# Desktop-only collapsed slim white sidebar rail (matches Command Center on >=1024px) #}
+  <div class="ac-ai-desktop-dock" aria-label="فتح الشريط الجانبي">
+    <button type="button" id="ac-ai-desktop-expand" class="ac-ai-desktop-dock__btn" aria-label="فتح الشريط الجانبي" title="فتح شريط المساعد الذكي ومنهج الكورس">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M15 3v18"></path>
+        <path d="m10 15-3-3 3-3"></path>
+      </svg>
+    </button>
+  </div>
 
   {# === ARABIC RTL COMMAND PALETTE SEARCH MODAL (Docus / Nuxt UI Style) === #}
   <div id="ac-cmdk-backdrop" class="ac-cmdk-backdrop" hidden>

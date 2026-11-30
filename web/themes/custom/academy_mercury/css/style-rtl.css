@@ -10737,3 +10737,101 @@ body.academy-lms-course-page .ac-course-hero__video-wrap {
   }
 }
 /* === END PATCH 5.35 === */
+
+/* === PATCH 5.35b: Command Center Collapsed Slim White Rail Dock (>=1024px) === */
+
+/* Hidden completely on mobile & tablet (<1024px) */
+.ac-ai-desktop-dock {
+  display: none !important;
+}
+
+@media (min-width: 1024px) {
+  /* Slim 50px full-height white rail on the right edge when AI sidebar is collapsed */
+  .ac-workspace > .ac-ai-desktop-dock {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    flex: 0 0 50px !important;
+    width: 50px !important;
+    min-width: 50px !important;
+    padding: 12px 8px !important;
+    background: #FFFFFF !important;
+    border: 0 !important;
+    border-left: 1px solid #E5E7EB !important;
+    box-sizing: border-box !important;
+    overflow: visible !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    z-index: 19 !important;
+    transition:
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding-inline 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease,
+      visibility 0s linear 0s !important;
+  }
+
+  /* Sticky borderless PanelRightOpen icon pinned neatly at top of the slim white rail */
+  .ac-ai-desktop-dock__btn {
+    position: sticky !important;
+    top: 72px !important;
+    width: 34px !important;
+    height: 34px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    border: 0 !important;
+    border-radius: 8px !important;
+    background: transparent !important;
+    color: #52525B !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    box-shadow: none !important;
+    transition: background-color 150ms ease, color 150ms ease !important;
+  }
+
+  .ac-ai-desktop-dock__btn:hover,
+  .ac-ai-desktop-dock__btn:focus-visible {
+    background: #F4F5F5 !important;
+    color: #18181B !important;
+  }
+
+  .ac-ai-desktop-dock__btn:focus-visible {
+    outline: 2px solid #18181B !important;
+    outline-offset: 2px !important;
+  }
+
+  /* Smoothly collapse the slim rail to 0 when the full 28rem AI sidebar is open */
+  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-dock,
+  .ac-workspace > .ac-ai-drawer.open ~ .ac-ai-desktop-dock,
+  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-ai-desktop-dock,
+  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-ai-desktop-dock,
+  body.ac-ai-open .ac-workspace > .ac-ai-desktop-dock {
+    flex: 0 0 0px !important;
+    width: 0 !important;
+    min-width: 0 !important;
+    padding-inline: 0 !important;
+    border-left-width: 0 !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
+    transition:
+      width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      min-width 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      flex-basis 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      padding-inline 320ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease,
+      visibility 0s linear 320ms !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-workspace > .ac-ai-desktop-dock {
+    transition-duration: 0.01ms !important;
+  }
+}
+/* === END PATCH 5.35b === */
