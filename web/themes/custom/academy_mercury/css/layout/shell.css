@@ -20,35 +20,28 @@ body.ac-scroll-locked {
   overscroll-behavior: none;
 }
 
-/* 2. Shared dimmed overlay backdrop (<1024px) */
+/* 2. Shared transparent tap-outside overlay (<1024px — zero background dimming/blur) */
 .ac-drawer-backdrop {
   position: fixed;
   top: calc(60px + var(--drupal-displace-offset-top, 0px));
   inset-inline: 0;
   bottom: 0;
   z-index: 70;
-  background: rgba(24, 24, 27, 0.34);
-  backdrop-filter: blur(1px);
-  -webkit-backdrop-filter: blur(1px);
-  opacity: 0;
+  background: transparent;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 220ms ease, visibility 0s linear 220ms;
 }
 
 .ac-drawer-backdrop.is-open {
-  opacity: 1;
   visibility: visible;
   pointer-events: auto;
-  transition: opacity 220ms ease, visibility 0s linear 0s;
 }
 
-/* Phone bottom-sheet backdrop covers the top gap including navbar cleanly */
+/* Phone bottom-sheet tap-outside catcher covers the top gap including navbar cleanly */
 @media (max-width: 499px) {
   .ac-drawer-backdrop.is-sheet {
     top: 0;
     z-index: 90;
-    background: rgba(24, 24, 27, 0.42);
   }
 }
 
@@ -66,6 +59,8 @@ body.ac-scroll-locked {
 }
 
 .ac-footer {
+  position: relative;
+  z-index: 45;
   width: 100%;
   margin-top: 0 !important;
 }
@@ -74,13 +69,36 @@ body.ac-scroll-locked {
   display: none;
 }
 
-/* 4. Mobile & Tablet Navigation Drawer (<1024px) — always below 60px navbar */
+/* 4. Mobile & Tablet Navigation Drawer (<1024px) — fixed off-canvas below 60px navbar */
 .ac-drawer,
 .ac-mobile-drawer {
-  top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
-  height: calc(100dvh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-  border-top: 1px solid #ececec !important;
-  z-index: 75 !important;
+  position: fixed;
+  top: calc(60px + var(--drupal-displace-offset-top, 0px));
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  max-width: none;
+  height: calc(100dvh - 60px - var(--drupal-displace-offset-top, 0px));
+  background: #ffffff;
+  border-top: 1px solid #ececec;
+  z-index: 75;
+  overflow-y: auto;
+  transform: translateX(100%);
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 340ms;
+}
+
+.ac-drawer.is-open,
+.ac-mobile-drawer.is-open {
+  transform: translateX(0);
+  visibility: visible;
+  pointer-events: auto;
+  transition:
+    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0s;
 }
 
 @media (min-width: 500px) and (max-width: 767px) {
@@ -89,6 +107,8 @@ body.ac-scroll-locked {
     width: 50% !important;
     max-width: 50% !important;
     min-width: 0 !important;
+    border-left: 1px solid #e5e7eb;
+    box-shadow: -12px 0 32px rgba(24, 24, 27, 0.08);
   }
 
   .ac-drawer a,
@@ -225,6 +245,8 @@ body.ac-scroll-locked {
     width: 35% !important;
     max-width: 35% !important;
     min-width: 0 !important;
+    border-left: 1px solid #e5e7eb;
+    box-shadow: -12px 0 32px rgba(24, 24, 27, 0.08);
   }
 
   .ac-drawer a,
@@ -288,12 +310,15 @@ body.ac-scroll-locked {
 }
 
 /* ==========================================================================
-   8. Desktop (>= 1024px) — Command Center Split-Pane:
-   - Sticky 28rem right AI sidebar OR 50px slim white rail
-   - Both dock cleanly above the 100% full-width dark footer (zero gap/overlap)
+   8. Desktop (>= 1024px) — Fluid 60fps GPU AI Drawer + Constant 50px Rail:
+   - Responsive --ac-ai-w keeps course + AI side-by-side at EVERY desktop width
+   - Solid white GPU transform slide (zero opacity ghosting, zero reflow lag)
+   - Flush between 60px topbar and dark footer via --ac-footer-visible (0px gap)
    ========================================================================== */
 @media (min-width: 1024px) {
-  .ac-drawer-backdrop {
+  .ac-drawer-backdrop,
+  .ac-drawer,
+  .ac-mobile-drawer {
     display: none !important;
   }
 
@@ -302,6 +327,7 @@ body.ac-scroll-locked {
   }
 
   .ac-workspace {
+    --ac-ai-w: 19rem;
     display: flex;
     flex-direction: row;
     align-items: stretch;
@@ -311,84 +337,83 @@ body.ac-scroll-locked {
     box-sizing: border-box;
   }
 
+  .ac-workspace.is-init .ac-ai-drawer,
+  .ac-workspace.is-init .ac-main-stage {
+    transition: none !important;
+  }
+
   .ac-main-stage {
     flex: 1 1 auto;
     min-width: 0;
     max-width: none !important;
+    padding-inline: 1.5rem;
     padding-bottom: 3.5rem !important;
+    transform: translate3d(0, 0, 0);
+    transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  /* Guarantee >=28px symmetric breathing room beside open AI drawer at every desktop width */
+  .ac-main-stage > .ac-content-stage {
+    max-width: min(var(--ac-stage-max), calc(100% - var(--ac-ai-w) + 42px));
+  }
+
+  /* Pure 60fps GPU side-by-side centering across all desktop widths (>=1024px) */
+  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-main-stage {
+    transform: translate3d(calc((var(--ac-ai-w) - 50px) / -2), 0, 0);
   }
 
   .ac-ai-drawer__sheet-handle {
     display: none;
   }
 
-  /* Closed on Desktop: smooth 280ms flex-slot collapse (matching 500-1023px easing) */
+  /* Closed on Desktop: solid white fixed panel parked off-screen on the GPU */
   .ac-workspace > .ac-ai-drawer,
   .ac-workspace > .ac-ai-drawer[hidden] {
     display: flex;
-    position: sticky;
+    position: fixed;
     top: calc(60px + var(--drupal-displace-offset-top, 0px));
-    bottom: auto;
+    right: 0;
     left: auto;
-    right: auto;
-    align-self: flex-start;
-    width: 0;
-    min-width: 0;
-    max-width: 0;
-    flex: 0 0 0px;
-    height: max(320px, calc(100vh - 60px - var(--drupal-displace-offset-top, 0px) - var(--ac-footer-visible, 0px)));
-    max-height: max(320px, calc(100vh - 60px - var(--drupal-displace-offset-top, 0px) - var(--ac-footer-visible, 0px)));
-    z-index: 20;
+    bottom: var(--ac-footer-visible, 0px);
+    width: var(--ac-ai-w);
+    min-width: var(--ac-ai-w);
+    max-width: var(--ac-ai-w);
+    height: auto;
+    max-height: none;
+    z-index: 40;
     background: #ffffff;
     border: 0;
     border-top: 1px solid #ececec;
-    border-right: 0;
-    border-left: 0 solid #e5e7eb;
+    border-left: 1px solid #e5e7eb;
     border-radius: 0;
     box-shadow: none;
     overflow: hidden;
-    transform: none;
-    opacity: 0;
+    opacity: 1;
     visibility: hidden;
     pointer-events: none;
+    transform: translate3d(100%, 0, 0);
+    will-change: transform;
     transition:
-      flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 180ms ease,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s linear 280ms;
   }
 
-  /* Open on Desktop: sticky right sidebar gliding smoothly to 28rem above dark footer */
+  /* Open on Desktop: solid 60fps GPU glide flush between topbar and dark footer */
   .ac-workspace > .ac-ai-drawer.is-open {
-    width: 28rem;
-    max-width: 28rem;
-    flex: 0 0 28rem;
-    border-left-width: 1px;
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
+    transform: translate3d(0, 0, 0);
     transition:
-      flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 200ms ease 40ms,
+      transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
       visibility 0s linear 0s;
-  }
-
-  /* Lock inner width during slide so Arabic text never wraps or squishes mid-transition */
-  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__scroll,
-  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__composer {
-    width: 28rem;
-    min-width: 28rem;
-    box-sizing: border-box;
   }
 
   .ac-ai-drawer__close-icon--desktop {
     transform: none;
   }
 
-  /* Slim 50px white rail glides smoothly in lockstep (overflow: clip preserves sticky icon) */
+  /* Constant 50px slim white rail stays in flow (zero layout shift or footer gap) */
   .ac-workspace > .ac-ai-desktop-dock {
     display: flex;
     flex: 0 0 50px;
@@ -402,19 +427,6 @@ body.ac-scroll-locked {
     box-sizing: border-box;
     flex-shrink: 0;
     overflow: clip;
-    opacity: 1;
-    transition:
-      flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 160ms ease;
-  }
-
-  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-dock {
-    flex-basis: 0px;
-    width: 0;
-    border-left-width: 0;
-    opacity: 0;
-    pointer-events: none;
   }
 
   .ac-ai-desktop-dock__btn {
@@ -450,10 +462,37 @@ body.ac-scroll-locked {
   }
 }
 
+/* Responsive AI drawer width scaling across desktop tiers */
+@media (min-width: 1140px) {
+  .ac-workspace {
+    --ac-ai-w: 20.5rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ac-workspace {
+    --ac-ai-w: 22rem;
+  }
+}
+
+@media (min-width: 1340px) {
+  .ac-workspace {
+    --ac-ai-w: 24rem;
+  }
+}
+
+@media (min-width: 1440px) {
+  .ac-workspace {
+    --ac-ai-w: 28rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ac-drawer-backdrop,
+  .ac-drawer,
   .ac-ai-drawer,
-  .ac-ai-desktop-dock {
+  .ac-ai-desktop-dock,
+  .ac-main-stage {
     transition-duration: 0.01ms !important;
   }
 }

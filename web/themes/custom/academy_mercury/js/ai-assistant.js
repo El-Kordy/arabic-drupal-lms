@@ -6,7 +6,9 @@
   'use strict';
 
   var DESKTOP_BP = 1024;
+  var AUTO_OPEN_BP = 1280;
   var SHEET_MAX_BP = 500;
+  var DESKTOP_PREF_KEY = 'ac_ai_desktop_pref';
 
   Drupal.behaviors.academyAiAssistant = {
     attach: function (context) {
@@ -31,6 +33,27 @@
           return window.innerWidth >= DESKTOP_BP;
         }
 
+        function isAutoOpenDesktop() {
+          return window.innerWidth >= AUTO_OPEN_BP;
+        }
+
+        function readDesktopPref() {
+          try {
+            return window.localStorage.getItem(DESKTOP_PREF_KEY);
+          } catch (e) {
+            return null;
+          }
+        }
+
+        function saveDesktopPref(open) {
+          if (!isDesktop()) return;
+          try {
+            window.localStorage.setItem(DESKTOP_PREF_KEY, open ? 'open' : 'closed');
+          } catch (e) {
+            // Ignore storage errors in private browsing
+          }
+        }
+
         function isMobileSheet() {
           return window.innerWidth < SHEET_MAX_BP;
         }
@@ -42,6 +65,7 @@
         }
 
         var workspace = drawer.closest('.ac-workspace');
+        var mainStage = workspace ? workspace.querySelector('.ac-main-stage') : null;
         var footerEl = document.querySelector('.ac-footer');
         var footerRaf = 0;
 
@@ -51,8 +75,13 @@
             workspace.style.setProperty('--ac-footer-visible', '0px');
             return;
           }
+          var displaceTop = parseFloat(
+            window.getComputedStyle(document.documentElement).getPropertyValue('--drupal-displace-offset-top')
+          ) || 0;
           var rect = footerEl.getBoundingClientRect();
-          var visible = Math.max(0, Math.round(window.innerHeight - rect.top));
+          var rawVisible = Math.max(0, Math.ceil(window.innerHeight - rect.top));
+          var maxVisible = Math.max(0, Math.floor(window.innerHeight - 60 - displaceTop - 180));
+          var visible = Math.min(rawVisible, maxVisible);
           workspace.style.setProperty('--ac-footer-visible', visible + 'px');
         }
 
@@ -66,6 +95,12 @@
 
         window.addEventListener('scroll', scheduleFooterSync, { passive: true });
         window.addEventListener('resize', scheduleFooterSync, { passive: true });
+
+        if (typeof window.ResizeObserver === 'function') {
+          var footerResizeObserver = new window.ResizeObserver(scheduleFooterSync);
+          if (mainStage) footerResizeObserver.observe(mainStage);
+          if (footerEl) footerResizeObserver.observe(footerEl);
+        }
 
         // Mobile virtual keyboard docking via visualViewport (iOS Safari + Android Chrome)
         var vvRaf = 0;
@@ -190,27 +225,37 @@
           if (scrollBox) scrollBox.scrollTop = 0;
         }
 
-        // Open by default on Desktop (>=1024px) without stealing focus/scroll
-        if (isDesktop()) {
-          setOpen(true, false);
-        } else {
-          setOpen(false, false);
+        // Initial desktop state: auto-open >=1280px unless user explicitly closed it (no first-paint jump)
+        var savedPref = readDesktopPref();
+        var initialOpen = isDesktop() && (savedPref === 'open' || (savedPref !== 'closed' && isAutoOpenDesktop()));
+        if (workspace) workspace.classList.add('is-init');
+        setOpen(initialOpen, false);
+        if (workspace) {
+          window.requestAnimationFrame(function () {
+            window.requestAnimationFrame(function () {
+              workspace.classList.remove('is-init');
+            });
+          });
         }
 
         if (trigger) {
           trigger.addEventListener('click', function () {
-            setOpen(!drawer.classList.contains('is-open'), true);
+            var next = !drawer.classList.contains('is-open');
+            saveDesktopPref(next);
+            setOpen(next, true);
           });
         }
 
         if (desktopExpand) {
           desktopExpand.addEventListener('click', function () {
+            saveDesktopPref(true);
             setOpen(true, true);
           });
         }
 
         if (closeBtn) {
           closeBtn.addEventListener('click', function () {
+            saveDesktopPref(false);
             setOpen(false, false);
           });
         }
@@ -265,7 +310,14 @@
 
         document.addEventListener('keydown', function (e) {
           if (e.key !== 'Escape') return;
-          if (drawer.classList.contains('is-open') && !isDesktop()) {
+          if (
+            (cmdkBackdrop && !cmdkBackdrop.hidden) ||
+            document.querySelector('.ac-coffee-overlay.is-open, .ac-rating-modal-backdrop')
+          ) {
+            return;
+          }
+          if (drawer.classList.contains('is-open')) {
+            saveDesktopPref(false);
             setOpen(false, false);
           } else if (navDrawer && navDrawer.classList.contains('is-open')) {
             closeNavDrawer();

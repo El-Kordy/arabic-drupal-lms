@@ -1,0 +1,225 @@
+/**
+ * @file
+ * Academy Mercury — Design Tokens, Base Typography & Global Stage Rhythm.
+ * Mobile-first RTL foundation for Drupal CMS 2.x LMS.
+ */
+
+:root {
+  /* Layout & Geometry */
+  --ac-nav-h: 60px;
+  --ac-nav-card-gap: 26px;
+  --ac-stage-max: 920px;
+
+  /* Surfaces & Borders */
+  --ac-canvas: #F4F5F5;
+  --ac-surface: #FFFFFF;
+  --ac-surface-subtle: #F2F2F2;
+  --ac-border: #E5E7EB;
+  --ac-divider: #ECECEC;
+
+  /* Typography & Ink */
+  --ac-ink: #18181B;
+  --ac-ink-soft: #52525B;
+  --ac-ink-muted: #71717A;
+  --ac-muted: #71717A;
+  --ac-burger-color: #52525B;
+  --ac-burger-hover: #27272A;
+
+  /* Font Stacks */
+  --ac-font-sans: 'Plus Jakarta Sans', 'Tajawal', system-ui, -apple-system, sans-serif;
+  --ac-font-ar: var(--ac-font-sans);
+  --ac-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Compatibility Aliases (used by remaining slices until fully tokenized) */
+  --ac-bg-canvas: var(--ac-canvas);
+  --bg-canvas: var(--ac-canvas);
+  --bg-surface: var(--ac-surface);
+  --border-card: #E2E8F0;
+  --border-divider: var(--ac-divider);
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+  --accent-blue: #2563EB;
+  --academy-code-bg: #0F172A;
+  --academy-code-fg: #E2E8F0;
+  --font-sans: var(--ac-font-sans);
+  --font-heading: var(--ac-font-sans);
+  --font-mono: var(--ac-font-mono);
+}
+
+/* Keep browser viewport scrollbar on the RIGHT edge while body renders Arabic RTL */
+html {
+  direction: ltr !important;
+  overflow-y: scroll;
+  box-sizing: border-box;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  direction: rtl;
+  background-color: var(--ac-canvas);
+  color: var(--ac-ink);
+  margin: 0;
+}
+
+html,
+body,
+button,
+input,
+select,
+textarea,
+h1, h2, h3, h4, h5, h6,
+.ac-site-shell,
+.ac-course-shell,
+.ac-topnav,
+.ac-breadcrumb,
+.ac-course-hero,
+.ac-footer {
+  font-family: var(--ac-font-sans) !important;
+}
+
+code,
+pre,
+kbd,
+samp,
+.font-mono {
+  font-family: var(--ac-font-mono) !important;
+}
+
+html.ac-scroll-locked,
+body.ac-scroll-locked,
+body.ac-nav-open {
+  overflow: hidden;
+}
+
+/* Auto LTR/RTL direction for password fields (English = LTR, Arabic = RTL) */
+input[type="password"],
+input[name="pass"],
+input[name^="pass["] {
+  unicode-bidi: plaintext;
+}
+
+/* Global Page Shell & Container-Query Content Stage */
+.ac-site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  background-color: var(--ac-canvas);
+  padding-top: var(--ac-nav-h);
+}
+
+.ac-main-stage {
+  flex: 1 0 auto;
+  width: 100%;
+  margin: 0;
+  padding-top: var(--ac-nav-card-gap);
+  padding-inline: clamp(1rem, 3vw, 2rem);
+  padding-bottom: 1.75rem;
+  box-sizing: border-box;
+}
+
+.ac-content-stage {
+  container-type: inline-size;
+  container-name: course-main;
+  width: 100%;
+  max-width: var(--ac-stage-max);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.ac-site-messages,
+.ac-site-help,
+.ac-page-head,
+body.academy-lms-course-page .ac-course-page {
+  width: 100%;
+  max-width: var(--ac-stage-max);
+  margin-inline: auto;
+  box-sizing: border-box;
+}
+
+.ac-site-messages {
+  margin-top: 0.75rem;
+}
+
+/* Neutralize Mercury parent theme bottom/mobile padding on main content region */
+.region-content,
+.ac-region-content {
+  padding-bottom: 0 !important;
+}
+
+@media (max-width: 767px) {
+  .region-content,
+  .ac-region-content {
+    padding-inline: 0 !important;
+  }
+}
+
+@media (min-width: 1024px) {
+  html,
+  body,
+  .ac-site-shell {
+    overflow-x: clip;
+  }
+
+  /* On Desktop, .ac-workspace in shell.css applies the 60px top offset */
+  .ac-site-shell {
+    padding-top: 0;
+  }
+}
+
+/* Shared Animated RTL Sweep Primary Login CTA */
+.ac-course-hero__cta-primary .ac-btn-primary,
+a.ac-btn-primary[href*="/user/login"],
+a.ac-btn[href*="/user/login"],
+.user-login-form .form-submit {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #F2F2F2 !important;
+  background-image: linear-gradient(#18181B, #18181B) !important;
+  background-repeat: no-repeat !important;
+  background-position: right center !important;
+  background-size: 0% 100% !important;
+  color: #0F172A !important;
+  border: 0 !important;
+  border-radius: 8px !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  padding: 14px 20px 12px 20px !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  opacity: 1 !important;
+  transition:
+    background-size 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.ac-course-hero__cta-primary .ac-btn-primary:hover,
+.ac-course-hero__cta-primary .ac-btn-primary:focus-visible,
+.ac-course-hero__cta-primary .ac-btn-primary:active,
+a.ac-btn-primary[href*="/user/login"]:hover,
+a.ac-btn-primary[href*="/user/login"]:focus-visible,
+a.ac-btn-primary[href*="/user/login"]:active,
+a.ac-btn[href*="/user/login"]:hover,
+a.ac-btn[href*="/user/login"]:focus-visible,
+a.ac-btn[href*="/user/login"]:active,
+.user-login-form .form-submit:hover,
+.user-login-form .form-submit:focus-visible,
+.user-login-form .form-submit:active {
+  background-color: #F2F2F2 !important;
+  background-size: 100% 100% !important;
+  color: #FFFFFF !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-course-hero__cta-primary .ac-btn-primary,
+  a.ac-btn-primary[href*="/user/login"],
+  a.ac-btn[href*="/user/login"],
+  .user-login-form .form-submit {
+    transition-duration: 0.01ms !important;
+  }
+}

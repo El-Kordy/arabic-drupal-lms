@@ -1,0 +1,585 @@
+/**
+ * @file
+ * Academy Mercury — Mobile-First Top Navigation Bar, Animated SVG Burger & Drawer Interior.
+ * Consolidates all mobile/tablet utility bar and desktop 3-column navbar rules.
+ * Outer drawer & workspace shell geometry is owned by css/layout/shell.css.
+ */
+
+/* === 1. FIXED BORDERLESS TOPBAR (All Viewports) === */
+.ac-topnav {
+  position: fixed;
+  top: var(--drupal-displace-offset-top, 0px);
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: var(--ac-nav-h);
+  min-height: var(--ac-nav-h);
+  background: var(--ac-surface);
+  border: 0;
+  box-shadow: none;
+  z-index: 80;
+}
+
+.ac-topnav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 1440px;
+  height: var(--ac-nav-h);
+  min-height: var(--ac-nav-h);
+  margin: 0 auto;
+  padding: 0 0.85rem;
+  border: 0;
+  box-sizing: border-box;
+}
+
+/* === 2. BRAND LOGO (Logo-Only, 40x40 Transparent) === */
+.ac-topnav__brand {
+  order: 2;
+  margin-right: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  line-height: 1;
+  text-decoration: none;
+  color: var(--ac-ink);
+  flex-shrink: 0;
+}
+
+.ac-topnav__logo-img,
+.ac-topnav__brand img {
+  width: 40px;
+  height: 40px;
+  max-width: 40px;
+  max-height: 40px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  box-shadow: none;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}
+
+:is(html.dark, [data-theme="dark"], body.ac-dark) .ac-topnav__logo-img,
+:is(html.dark, [data-theme="dark"], body.ac-dark) .ac-topnav__brand img {
+  filter: invert(1) brightness(1.1);
+}
+
+.ac-topnav__logo-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: #18181B;
+  color: #FFFFFF;
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+}
+
+.ac-topnav__brand span,
+.ac-topnav__brand-name,
+.ac-topnav__brand-text {
+  display: none;
+}
+
+/* Desktop-only elements hidden on Mobile & Tablet (<1024px) */
+.ac-topnav__nav,
+.ac-topnav__inner .ac-nav-login-sweep {
+  display: none;
+}
+
+/* === 3. UTILITY CLUSTER (Mobile/Tablet Base: 30px Borderless Icons) === */
+.ac-topnav__tools {
+  order: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ac-nav-icon-btn,
+.ac-search-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #3F3F46;
+  box-shadow: none;
+  text-decoration: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ac-nav-icon-btn--login,
+.ac-nav-icon-btn--google {
+  color: #18181B;
+}
+
+.ac-nav-icon-btn:hover,
+.ac-search-trigger:hover {
+  background: #F4F5F5;
+  color: #18181B;
+}
+
+.ac-nav-icon-btn--google svg {
+  width: 14px;
+  height: 14px;
+}
+
+.ac-nav-icon-btn--theme svg,
+.ac-search-trigger__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.ac-search-trigger__main {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ac-search-trigger__text,
+.ac-search-trigger__kbd {
+  display: none;
+}
+
+.ac-nav-divider {
+  display: inline-block;
+  width: 1px;
+  height: 16px;
+  background: #E5E7EB;
+  margin-inline: 1px;
+  flex-shrink: 0;
+}
+
+.ac-nav-ai-btn,
+.ac-topnav__ai-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  min-height: 30px;
+  min-width: 34px;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: #18181B;
+  box-shadow: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ac-nav-ai-btn:hover,
+.ac-topnav__ai-btn:hover {
+  background: #F4F5F5;
+  color: #18181B;
+}
+
+.ac-nav-ai-btn svg,
+.ac-topnav__ai-btn svg {
+  width: 19px;
+  height: 16px;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .ac-nav-ai-btn svg,
+  .ac-topnav__ai-btn svg {
+    width: 22px;
+    height: 18px;
+  }
+}
+
+/* === 4. ANIMATED CIRCLE-MORPH SVG HAMBURGER (<1024px) === */
+.ac-burger-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  min-width: 30px;
+  min-height: 30px;
+  margin: 0;
+  padding: 0;
+  border-radius: 8px;
+  background: transparent;
+  box-shadow: none;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.ac-burger-toggle:hover,
+.ac-burger-toggle:focus,
+.ac-burger-toggle:active {
+  background: transparent;
+  box-shadow: none;
+  --ac-burger-color: var(--ac-burger-hover);
+}
+
+.ac-burger-toggle input {
+  display: none;
+}
+
+.ac-burger-toggle input + div {
+  width: 20px;
+  height: 14px;
+  position: relative;
+  transform: scale(0.72);
+  transform-origin: center center;
+}
+
+.ac-burger-toggle input + div div {
+  position: absolute;
+  inset: 0;
+}
+
+.ac-burger-toggle input + div div span {
+  display: block;
+  position: absolute;
+  left: 0;
+  width: 20px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--ac-burger-color);
+  transform-origin: center center;
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.2s ease;
+}
+
+.ac-burger-toggle input + div div span:first-child {
+  top: 0;
+}
+
+.ac-burger-toggle input + div div span:last-child {
+  bottom: 0;
+}
+
+.ac-burger-toggle input + div svg {
+  display: block;
+  fill: none;
+  stroke: var(--ac-burger-color);
+  stroke-width: 2px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  width: 44px;
+  height: 44px;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -22px 0 0 -22px;
+  stroke-dasharray: 9 90;
+  stroke-dashoffset: 0;
+  transform: scale(1) translateZ(0);
+  transform-origin: center center;
+  transition:
+    stroke-dasharray 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    stroke-width 0.3s ease,
+    stroke 0.2s ease;
+}
+
+.ac-burger-toggle input + div svg:nth-of-type(2) {
+  transform: rotate(180deg) scale(1) translateZ(0);
+}
+
+.ac-burger-toggle input:checked + div div span:first-child {
+  transform: translateY(6px) rotate(45deg) scaleX(0.66);
+}
+
+.ac-burger-toggle input:checked + div div span:last-child {
+  transform: translateY(-6px) rotate(-45deg) scaleX(0.66);
+}
+
+.ac-burger-toggle input:checked + div svg {
+  stroke-width: 2.6px;
+  stroke-dasharray: 63 90;
+  stroke-dashoffset: -20;
+  transform: scale(0.66) translateZ(0);
+}
+
+.ac-burger-toggle input:checked + div svg:nth-of-type(2) {
+  transform: rotate(180deg) scale(0.66) translateZ(0);
+}
+
+/* === 5. MOBILE NAVIGATION DRAWER INTERIOR (<1024px) === */
+.ac-drawer__inner {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 1.25rem 1.25rem 2rem;
+  max-width: 640px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.ac-drawer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.ac-drawer__link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.95rem 1rem;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #27272A;
+  text-decoration: none;
+  border-bottom: 1px solid #F4F4F5;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.ac-drawer__link:hover,
+.ac-drawer__link.is-active {
+  background-color: #F4F4F5;
+  color: #18181B;
+}
+
+.ac-drawer__link svg {
+  color: #A1A1AA;
+}
+
+.ac-drawer__foot {
+  margin-top: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid #E5E7EB;
+}
+
+.ac-drawer__tagline {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.7;
+  color: #71717A;
+}
+
+/* === 6. DESKTOP NAVBAR (>=1024px): 3-Column Dead-Centered Grid === */
+@media (min-width: 1024px) {
+  .ac-topnav__inner {
+    max-width: 100%;
+    margin: 0;
+    padding: 0 1.5rem;
+    display: grid;
+    grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr);
+    grid-template-rows: 1fr;
+    align-items: center;
+    column-gap: 1.25rem;
+    direction: ltr;
+  }
+
+  .ac-topnav__inner a,
+  .ac-topnav__inner button,
+  .ac-topnav__inner span {
+    unicode-bidi: isolate;
+  }
+
+  .ac-topnav__brand {
+    grid-row: 1;
+    grid-column: 1;
+    justify-self: start;
+    align-self: center;
+    order: 0;
+    margin: 0;
+  }
+
+  .ac-topnav__nav {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: center;
+    align-self: center;
+    direction: rtl;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ac-topnav__link {
+    font-size: 14px;
+    font-weight: 500;
+    color: #52525B;
+    white-space: nowrap;
+    text-decoration: none;
+    padding: 0.25rem 0;
+    background: transparent;
+    border-radius: 0;
+    transition: color 150ms ease;
+  }
+
+  .ac-topnav__link:hover,
+  .ac-topnav__link.is-active {
+    color: #18181B;
+  }
+
+  .ac-topnav__link.is-active {
+    font-weight: 700;
+  }
+
+  /* Right utility cluster: [Ai✦] | [🔍] [☀️] [👤] [تسجيل الدخول] */
+  .ac-topnav__tools {
+    grid-row: 1;
+    grid-column: 3;
+    justify-self: end;
+    align-self: center;
+    order: 0;
+    direction: ltr;
+    flex-direction: row;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ac-burger-toggle {
+    display: none;
+  }
+
+  .ac-topnav__tools #ac-ai-trigger { order: 1; }
+  .ac-topnav__tools .ac-nav-divider { order: 2; margin: 0 0.125rem; }
+  .ac-topnav__tools #ac-search-trigger { order: 3; }
+  .ac-topnav__tools #ac-theme-toggle { order: 4; }
+  .ac-topnav__tools .ac-nav-icon-btn--login { order: 5; }
+
+  .ac-topnav__tools .ac-nav-icon-btn,
+  .ac-topnav__tools .ac-search-trigger,
+  .ac-topnav__tools .ac-nav-ai-btn {
+    height: 36px;
+    min-height: 36px;
+    border-radius: 8px;
+    color: #52525B;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn,
+  .ac-topnav__tools .ac-search-trigger {
+    width: 36px;
+    min-width: 36px;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn--google svg,
+  .ac-topnav__tools .ac-search-trigger__icon {
+    width: 17px;
+    height: 17px;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn--theme svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .ac-topnav__tools .ac-nav-ai-btn {
+    width: auto;
+    padding: 0 0.5rem;
+    color: #18181B;
+  }
+
+  .ac-topnav__tools .ac-nav-icon-btn:hover,
+  .ac-topnav__tools .ac-search-trigger:hover,
+  .ac-topnav__tools .ac-nav-ai-btn:hover {
+    background: #F4F5F5;
+    color: #18181B;
+  }
+
+  /* Animated Sweep Login / Account Button */
+  .ac-topnav__inner .ac-nav-login-sweep {
+    order: 6;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 36px;
+    padding: 0 16px;
+    margin: 0 0 0 0.25rem;
+    border: 0;
+    border-radius: 8px;
+    background-color: #F2F2F2;
+    color: #0F172A;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-decoration: none;
+    direction: rtl;
+    cursor: pointer;
+    transition: color 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background-color: #18181B;
+    transform: scaleX(0);
+    transform-origin: right center;
+    transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep:hover,
+  .ac-topnav__inner .ac-nav-login-sweep:focus-visible,
+  .ac-topnav__inner .ac-nav-login-sweep:active {
+    color: #FFFFFF;
+    text-decoration: none;
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep:hover::before,
+  .ac-topnav__inner .ac-nav-login-sweep:focus-visible::before,
+  .ac-topnav__inner .ac-nav-login-sweep:active::before {
+    transform: scaleX(1);
+  }
+
+  .ac-topnav__inner .ac-nav-login-sweep:focus-visible {
+    outline: 2px solid #18181B;
+    outline-offset: 2px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .ac-topnav__nav {
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1280px) {
+  .ac-topnav__inner {
+    padding: 0 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-topnav__inner .ac-nav-login-sweep,
+  .ac-topnav__inner .ac-nav-login-sweep::before {
+    transition-duration: 0.01ms;
+  }
+}
