@@ -1,10 +1,14 @@
 global:
-  version: 1.1.0
+  version: 1.3.0
   css:
+    component:
+      css/components/ai-drawer.css: {}
     theme:
       https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap: { type: external, minified: true }
       css/style-rtl.css: { weight: 200 }
+      css/layout/shell.css: { weight: 210 }
   js:
+    js/ai-assistant.js: {}
     js/academy-command-center.js: {}
   dependencies:
     - core/drupal

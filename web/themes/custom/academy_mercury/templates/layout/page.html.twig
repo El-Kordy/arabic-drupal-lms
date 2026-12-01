@@ -108,6 +108,9 @@
     </div>
   </header>
 
+  {# === SHARED OVERLAY BACKDROP (<1024px) === #}
+  <div id="ac-drawer-backdrop" class="ac-drawer-backdrop" aria-hidden="true"></div>
+
   {# === FULL-SCREEN SLIDE-FROM-RIGHT MOBILE DRAWER (<1024px) === #}
   <aside id="ac-mobile-drawer" class="ac-drawer" aria-label="قائمة الجوال" aria-hidden="true">
     <div class="ac-drawer__inner">
@@ -144,49 +147,87 @@
 
   {# === FULL-SCREEN LEFT-TO-RIGHT AI CHAT OVERLAY === #}
   <aside id="ac-ai-drawer" class="ac-ai-drawer" role="dialog" aria-modal="true" aria-label="المساعد الذكي AI" aria-hidden="true">
-    <div class="ac-ai-drawer__header">
-      <div class="ac-ai-drawer__title-group">
-        <span class="ac-ai-drawer__badge" aria-hidden="true"><img src="/themes/custom/academy_mercury/images/wnm-avatar-ai.png?v=3" alt="المساعد الذكي" class="ac-ai-drawer__badge-img" /></span>
-        <div>
-          <h2 class="ac-ai-drawer__title">{% if logged_in and ac_greeting_name %}مرحباً بك : {{ ac_greeting_name }}، أنا <bdi>W</bdi> مساعدك الشخصي.{% else %}مرحباً بك، أنا <bdi>W</bdi> مساعدك الشخصي.{% endif %}</h2>
-          <p class="ac-ai-drawer__sub">اسأل عن أي محاضرة، أمر لينكس، أو تمرين عملي</p>
-        </div>
-      </div>
-      <button type="button" id="ac-ai-close" class="ac-ai-drawer__close" aria-label="إغلاق المساعد الذكي">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M18 6 6 18"></path>
-          <path d="m6 6 12 12"></path>
-        </svg>
-      </button>
-    </div>
+    <div class="ac-ai-drawer__sheet-handle" aria-hidden="true"><span></span></div>
+    <button type="button" id="ac-ai-close" class="ac-ai-drawer__close" aria-label="إغلاق المساعد الذكي" title="إغلاق المساعد الذكي">
+      <svg class="ac-ai-drawer__close-icon--mobile" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 6 6 18"></path>
+        <path d="m6 6 12 12"></path>
+      </svg>
+      <svg class="ac-ai-drawer__close-icon--desktop" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="18" height="18" x="3" y="3" rx="2"></rect>
+        <path d="M15 3v18"></path>
+        <path d="m8 9 3 3-3 3"></path>
+      </svg>
+    </button>
 
-    <div class="ac-ai-drawer__body" id="ac-ai-messages">
-      <div class="ac-ai-drawer__welcome">
-        <div class="ac-ai-msg ac-ai-msg--assistant">
-          مرحباً بك! أنا المساعد الذكي لأكاديمية دروبال. يمكنك سؤالي عن أي مفهوم في هذا الكورس، شرح أوامر الطرفية، أو طلب أمثلة وتمارين تطبيقية.
+    <div class="ac-ai-drawer__scroll" id="ac-ai-scroll" dir="ltr">
+      <div class="ac-ai-drawer__body" id="ac-ai-messages" dir="rtl">
+        <div class="ac-ai-drawer__welcome" id="ac-ai-welcome">
+          <div class="ac-ai-drawer__hero">
+            <span class="ac-ai-drawer__logo-badge" aria-hidden="true">
+              <img src="/themes/custom/academy_mercury/images/logo-transparent.png" alt="المساعد الذكي W" class="ac-ai-drawer__logo" />
+            </span>
+            <p class="ac-ai-drawer__greeting">{% if logged_in and ac_greeting_name %}مرحباً بك : {{ ac_greeting_name }}، أنا <bdi>W</bdi> مساعدك الشخصي.{% else %}مرحباً بك، أنا <bdi>W</bdi> مساعدك الشخصي.{% endif %}</p>
+          </div>
+
+          <div class="ac-ai-groups">
+            <section class="ac-ai-group" aria-labelledby="ac-ai-grp-start">
+              <h3 id="ac-ai-grp-start" class="ac-ai-group__title">البداية السريعة</h3>
+              <ul class="ac-ai-group__list">
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="ما الفرق بين Ubuntu و Debian وأيهما أنسب للتعلم؟">ما الفرق بين Ubuntu و Debian وأيهما أنسب للتعلم؟</button></li>
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="اشرح لي بنية المجلدات الأساسية في لينكس ببساطة">اشرح لي بنية المجلدات الأساسية في لينكس ببساطة</button></li>
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="كيف أتجنب الأخطاء الخطيرة عند استخدام sudo و rm؟">كيف أتجنب الأخطاء الخطيرة عند استخدام sudo و rm؟</button></li>
+              </ul>
+            </section>
+
+            <section class="ac-ai-group" aria-labelledby="ac-ai-grp-perms">
+              <h3 id="ac-ai-grp-perms" class="ac-ai-group__title">الصلاحيات والملفات</h3>
+              <ul class="ac-ai-group__list">
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="كيف أقرأ صلاحيات مثل rwxr-xr-x وأحوّلها لأرقام؟">كيف أقرأ صلاحيات مثل rwxr-xr-x وأحوّلها لأرقام؟</button></li>
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="ما الفرق بين chmod و chown مع مثال عملي؟">ما الفرق بين chmod و chown مع مثال عملي؟</button></li>
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="كيف أبحث عن كلمة داخل جميع ملفات مجلد بـ grep؟">كيف أبحث عن كلمة داخل جميع ملفات مجلد بـ grep؟</button></li>
+              </ul>
+            </section>
+
+            <section class="ac-ai-group" aria-labelledby="ac-ai-grp-practice">
+              <h3 id="ac-ai-grp-practice" class="ac-ai-group__title">التدريب والاختبارات</h3>
+              <ul class="ac-ai-group__list">
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="اختبرني بـ 3 أسئلة سريعة حول الوحدة الأولى">اختبرني بـ 3 أسئلة سريعة حول الوحدة الأولى</button></li>
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="أعطني تمريناً عملياً على إدارة خدمات systemd">أعطني تمريناً عملياً على إدارة خدمات systemd</button></li>
+                <li><button type="button" class="ac-ai-prompt" data-ai-prompt="لخّص أهم 10 أوامر أحتاج حفظها يومياً في لينكس">لخّص أهم 10 أوامر أحتاج حفظها يومياً في لينكس</button></li>
+              </ul>
+            </section>
+          </div>
         </div>
-        <div class="ac-ai-starters">
-          <button type="button" class="ac-ai-starter-chip" data-ai-prompt="لخّص لي أبرز محاور هذا الكورس وخطة دراسته">لخّص لي محاور هذا الكورس</button>
-          <button type="button" class="ac-ai-starter-chip" data-ai-prompt="اشرح لي أهم 10 أوامر لينكس للمبتدئين مع أمثلة">أهم 10 أوامر لينكس للمبتدئين</button>
-          <button type="button" class="ac-ai-starter-chip" data-ai-prompt="أعطني تمريناً عملياً سريعاً لاختبار فهمي لسطر الأوامر">تمرين عملي سريع في الطرفية</button>
+
+        <div class="ac-ai-thread" id="ac-ai-thread" hidden>
+          <div class="ac-ai-thread__bar">
+            <span class="ac-ai-thread__label">محادثة الكورس</span>
+            <button type="button" id="ac-ai-clear" class="ac-ai-thread__clear">مسح</button>
+          </div>
+          <div class="ac-ai-thread__list" id="ac-ai-thread-list" aria-live="polite"></div>
         </div>
       </div>
     </div>
 
     <form class="ac-ai-drawer__composer" id="ac-ai-form">
-      <div class="ac-ai-drawer__composer-inner">
-        <input
-          type="text"
-          id="ac-ai-input"
-          class="ac-ai-drawer__input"
-          placeholder="اكتب سؤالك للمساعد الذكي هنا..."
-          autocomplete="off"
-          required
-        />
-        <button type="submit" class="ac-ai-drawer__send" aria-label="إرسال">
+      <textarea
+        id="ac-ai-input"
+        class="ac-ai-drawer__input"
+        rows="2"
+        placeholder="اطرح سؤالك حول هذا الكورس..."
+        aria-label="اطرح سؤالك للمساعد الذكي"
+      ></textarea>
+      <div class="ac-ai-drawer__composer-bar">
+        <div class="ac-ai-drawer__hint" aria-hidden="true">
+          <span>سطر جديد</span>
+          <kbd class="ac-ai-drawer__kbd">⇧</kbd>
+          <kbd class="ac-ai-drawer__kbd">↵</kbd>
+        </div>
+        <button type="submit" class="ac-ai-drawer__send" aria-label="إرسال السؤال">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
-            <path d="m21.854 2.147-10.94 10.939"></path>
+            <path d="m5 12 7-7 7 7"></path>
+            <path d="M12 19V5"></path>
           </svg>
         </button>
       </div>
@@ -241,7 +282,6 @@
     </div>
   </div>
 
-  <div class="ac-workspace-content">
   {# === MAIN CONTENT STAGE === #}
   <main class="ac-main-stage" role="main">
     <a id="main-content" tabindex="-1"></a>
@@ -276,6 +316,7 @@
       {{ page.content }}
     </div>
   </main>
+  </div>
 
   {# === GLOBAL DARK ARABIC FOOTER (1440px Inner Rails) === #}
   <footer class="ac-footer ac-site-footer" role="contentinfo" dir="rtl">
@@ -413,8 +454,5 @@
     </div>
   </section>
 </footer>
-
-  </div>
-  </div>
 
 </div>

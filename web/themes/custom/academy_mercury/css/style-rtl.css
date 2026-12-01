@@ -34,7 +34,7 @@ html[dir="rtl"] body.academy-lms-page {
   background-color: var(--bg-canvas) !important;
   color: var(--text-primary);
   margin: 0;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body.academy-lms-page .dialog-off-canvas-main-canvas,
@@ -1763,7 +1763,7 @@ html[dir="rtl"] .top-bar [role="menu"] {
 
 .ac-breadcrumb__current {
   color: #18181B;
-  font-weight: 600;
+  font-weight: 500;
 }
 
 .ac-breadcrumb__home {
@@ -3586,7 +3586,7 @@ body.ac-scroll-locked {
 
 .ac-breadcrumb__current {
   color: #18181b;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 /* Track Bar: Equal top & bottom optical padding */
@@ -4968,212 +4968,8 @@ body,
   }
 }
 
-/* --- FULL-SCREEN LEFT-TO-RIGHT AI CHAT DRAWER --- */
-.ac-ai-drawer {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100vh;
-  height: 100dvh;
-  z-index: 130;
-  background: #ffffff;
-  display: flex;
-  flex-direction: column;
-  direction: rtl;
-  transform: translateX(-100%);
-  visibility: hidden;
-  pointer-events: none;
-  transition:
-    transform 340ms cubic-bezier(0.22, 1, 0.36, 1),
-    visibility 340ms;
-}
-
-.ac-ai-drawer.is-open {
-  transform: translateX(0);
-  visibility: visible;
-  pointer-events: auto;
-}
-
-.ac-ai-drawer__header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.9rem clamp(1rem, 3vw, 2rem);
-  border-bottom: 1px solid #e4e4e7;
-  background: #ffffff;
-  flex-shrink: 0;
-}
-
-.ac-ai-drawer__title-group {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-}
-
-.ac-ai-drawer__badge {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 9px;
-  background: #18181b;
-  color: #ffffff;
-  flex-shrink: 0;
-}
-
-.ac-ai-drawer__title {
-  margin: 0;
-  font-size: 0.96rem;
-  font-weight: 700;
-  color: #18181b;
-}
-
-.ac-ai-drawer__sub {
-  margin: 0.1rem 0 0;
-  font-size: 0.76rem;
-  color: #71717a;
-}
-
-.ac-ai-drawer__close {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 36px;
-  height: 36px;
-  border: 1px solid #e4e4e7;
-  border-radius: 9px;
-  background: #ffffff;
-  color: #52525b;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
-}
-
-.ac-ai-drawer__close:hover {
-  background: #f4f4f5;
-  color: #18181b;
-}
-
-.ac-ai-drawer__body {
-  flex: 1 1 auto;
-  overflow-y: auto;
-  padding: 1.5rem clamp(1rem, 3vw, 2rem);
-  display: flex;
-  flex-direction: column;
-  gap: 0.85rem;
-  width: 100%;
-  max-width: 780px;
-  margin: 0 auto;
-  box-sizing: border-box;
-}
-
-.ac-ai-drawer__welcome {
-  display: flex;
-  flex-direction: column;
-  gap: 0.9rem;
-}
-
-.ac-ai-msg {
-  max-width: 86%;
-  padding: 0.85rem 1rem;
-  border-radius: 12px;
-  font-size: 0.88rem;
-  line-height: 1.75;
-}
-
-.ac-ai-msg--assistant {
-  align-self: flex-start;
-  background: #f4f4f5;
-  color: #18181b;
-  border: 1px solid #ececec;
-}
-
-.ac-ai-msg--user {
-  align-self: flex-end;
-  background: #18181b;
-  color: #ffffff;
-}
-
-.ac-ai-starters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.ac-ai-starter-chip {
-  padding: 0.5rem 0.85rem;
-  border-radius: 9px;
-  border: 1px solid #e4e4e7;
-  background: #ffffff;
-  color: #3f3f46;
-  font-family: inherit;
-  font-size: 0.8rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
-}
-
-.ac-ai-starter-chip:hover {
-  background: #f4f4f5;
-  border-color: #d4d4d8;
-  color: #18181b;
-}
-
-.ac-ai-drawer__composer {
-  border-top: 1px solid #e4e4e7;
-  background: #fafafa;
-  padding: 0.9rem clamp(1rem, 3vw, 2rem);
-  flex-shrink: 0;
-}
-
-.ac-ai-drawer__composer-inner {
-  max-width: 780px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: #ffffff;
-  border: 1px solid #e4e4e7;
-  border-radius: 12px;
-  padding: 0.35rem 0.5rem 0.35rem 0.35rem;
-}
-
-.ac-ai-drawer__input {
-  flex: 1;
-  min-width: 0;
-  border: 0 !important;
-  outline: none !important;
-  box-shadow: none !important;
-  background: transparent !important;
-  font-family: inherit;
-  font-size: 0.86rem;
-  color: #18181b;
-  padding: 0.45rem 0.5rem;
-}
-
-.ac-ai-drawer__input::placeholder {
-  color: #a1a1aa;
-}
-
-.ac-ai-drawer__send {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 38px;
-  height: 38px;
-  border: 0;
-  border-radius: 9px;
-  background: #18181b;
-  color: #ffffff;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: background-color 0.15s ease;
-}
-
-.ac-ai-drawer__send:hover {
-  background: #27272a;
-}
+/* Outer AI drawer layout migrated to css/layout/shell.css */
+/* AI Drawer interior migrated to css/components/ai-drawer.css */
 
 /* --- AUTHOR AVATAR OPTICAL ALIGNMENT WITH TEXT BESIDE IT --- */
 .ac-author-byline {
@@ -6824,7 +6620,7 @@ footer.ac-footer,
 .ac-site-footer {
   width: 100% !important;
   max-width: none !important;
-  margin: 2.5rem 0 0 0 !important;
+  margin: 0 !important;
   padding: 0 !important;
   border-radius: 0 !important;
   border-top-left-radius: 0 !important;
@@ -8041,140 +7837,7 @@ samp,
 }
 /* === ACADEMY-FONT-PLUS-JAKARTA-END === */
 
-/* === ACADEMY-OFFCANVAS-600-768-START === */
-.ac-ai-msg {
-  font-weight: 500 !important;
-}
-
-@media (min-width: 500px) and (max-width: 767px) {
-  /* Off-canvas menu (.ac-mobile-drawer / .ac-drawer): 50% width starting at 500px */
-  .ac-mobile-drawer,
-  .ac-drawer {
-    width: 50% !important;
-    max-width: 50% !important;
-    min-width: 0 !important;
-  }
-
-  .ac-mobile-drawer a,
-  .ac-mobile-drawer li,
-  .ac-mobile-drawer button,
-  .ac-drawer a,
-  .ac-drawer li,
-  .ac-drawer button,
-  .ac-drawer [class*="link"],
-  .ac-drawer [class*="item"] {
-    font-weight: 500 !important;
-  }
-}
-
-@media (min-width: 600px) and (max-width: 767px) {
-  /* AI off-canvas (.ac-ai-drawer): 65% width, smooth left -> right slide open & close */
-  .ac-ai-drawer,
-  .ac-ai-drawer[hidden] {
-    display: flex !important;
-    width: 65% !important;
-    max-width: 65% !important;
-    min-width: 0 !important;
-    left: 0 !important;
-    right: auto !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    will-change: transform, opacity;
-    transform: translateX(-100%) !important;
-    transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 300ms ease,
-      visibility 0s linear 380ms !important;
-  }
-
-  .ac-ai-drawer--open,
-  .ac-ai-drawer.is-active,
-  .ac-ai-drawer.is-open,
-  .ac-ai-drawer.open,
-  .ac-ai-drawer[aria-hidden="false"],
-  .ac-ai-drawer[data-open="true"],
-  body.ac-ai-open .ac-ai-drawer {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateX(0) !important;
-    transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 260ms ease,
-      visibility 0s linear 0s !important;
-  }
-}
-/* === ACADEMY-OFFCANVAS-600-768-END === */
-
-/* === ACADEMY-TABLET-769-1023-START === */
-@media (min-width: 768px) and (max-width: 1023px) {
-  /* 1. Main stage inline padding */
-  .ac-main-stage {
-    padding-inline: 2rem !important;
-  }
-
-  /* 2. Off-canvas menu (.ac-drawer / .ac-mobile-drawer): 35% width + fw 500 */
-  .ac-drawer,
-  .ac-drawer.is-open,
-  .ac-mobile-drawer,
-  .ac-mobile-drawer.is-open {
-    width: 35% !important;
-    max-width: 35% !important;
-    min-width: 0 !important;
-  }
-
-  .ac-drawer a,
-  .ac-drawer li,
-  .ac-drawer button,
-  .ac-drawer [class*="link"],
-  .ac-drawer [class*="item"],
-  .ac-mobile-drawer a,
-  .ac-mobile-drawer li,
-  .ac-mobile-drawer button {
-    font-weight: 500 !important;
-  }
-
-  /* 3. AI off-canvas (.ac-ai-drawer): 52% width, closed by default, smooth left -> right slide */
-  .ac-ai-drawer,
-  .ac-ai-drawer[hidden] {
-    display: flex !important;
-    width: 52% !important;
-    max-width: 52% !important;
-    min-width: 0 !important;
-    left: 0 !important;
-    right: auto !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    will-change: transform, opacity;
-    transform: translateX(-100%) !important;
-    transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 300ms ease,
-      visibility 0s linear 380ms !important;
-  }
-
-  .ac-ai-drawer.is-open,
-  .ac-ai-drawer.open,
-  .ac-ai-drawer.is-active,
-  .ac-ai-drawer--open,
-  .ac-ai-drawer[data-open="true"],
-  .ac-ai-drawer[aria-hidden="false"],
-  body.ac-ai-open .ac-ai-drawer {
-    width: 52% !important;
-    max-width: 52% !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translateX(0) !important;
-    transition:
-      transform 380ms cubic-bezier(0.22, 1, 0.36, 1),
-      opacity 260ms ease,
-      visibility 0s linear 0s !important;
-  }
-}
-/* === ACADEMY-TABLET-769-1023-END === */
+/* Mobile & Tablet drawer geometry migrated to css/layout/shell.css */
 
 /* === ACADEMY-COFFEE-MODAL-START === */
 /* Author Box Coffee Trigger Button (label on right of cup icon in RTL) */
@@ -9815,30 +9478,6 @@ body.academy-lms-course-page .ac-course-hero__media {
   color: #18181b !important;
 }
 
-/* 5. AI drawer avatar badge 60x60 */
-.ac-ai-drawer__badge {
-  border-radius: 12px !important;
-  width: 60px !important;
-  height: 60px !important;
-  min-width: 60px !important;
-  min-height: 60px !important;
-  padding: 0 !important;
-  background: transparent !important;
-  border: 0 !important;
-  box-shadow: none !important;
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  overflow: hidden !important;
-}
-
-.ac-ai-drawer__badge-img {
-  width: 60px !important;
-  height: 60px !important;
-  border-radius: 12px !important;
-  object-fit: cover !important;
-  display: block !important;
-}
 /* === PATCH 5.29: HELP TEXT 13.5px + SINGLE-LINE ICON ACTIONS + 60px AI AVATAR BADGE END === */
 
 /* === PATCH 5.30: READ-LATER WARM AMBER CHECKMARK STATE START === */
@@ -9883,132 +9522,6 @@ header.ac-topnav {
     unicode-bidi: isolate;
   }
 
-  /* Base/closed state pinned to RIGHT edge (tucked off-screen right at +100%) */
-  .ac-ai-drawer,
-  .ac-ai-drawer[hidden] {
-    position: fixed !important;
-    top: 60px !important;
-    right: 0 !important;
-    left: auto !important;
-    bottom: 0 !important;
-    width: 28rem !important;
-    max-width: 28rem !important;
-    height: calc(100vh - 60px) !important;
-    max-height: calc(100vh - 60px) !important;
-    background: #ffffff !important;
-    border: 0 !important;
-    border-left: 1px solid #e5e7eb !important;
-    border-top: 1px solid #ececec !important;
-    border-radius: 0 !important;
-    box-shadow: none !important;
-    display: flex !important;
-    flex-direction: column !important;
-    z-index: 40 !important;
-    overflow: hidden !important;
-    transform: translate3d(100%, 0, 0) !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    opacity: 1 !important;
-    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), visibility 320ms cubic-bezier(0.22, 1, 0.36, 1) !important;
-    will-change: transform;
-  }
-
-  /* Open state: slides smoothly from RIGHT to LEFT into view */
-  .ac-ai-drawer.is-open {
-    width: 28rem !important;
-    max-width: 28rem !important;
-    transform: translate3d(0, 0, 0) !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-  }
-
-  .ac-ai-drawer__backdrop,
-  .ac-ai-backdrop {
-    display: none !important;
-    pointer-events: none !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__header,
-  .ac-ai-drawer .ac-ai-drawer__head {
-    min-height: 56px !important;
-    padding: 0.75rem 1rem !important;
-    background: #ffffff !important;
-    border-bottom: 1px solid #ececec !important;
-    box-shadow: none !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__body,
-  .ac-ai-drawer .ac-ai-drawer__content,
-  .ac-ai-drawer .ac-ai-drawer__messages {
-    flex: 1 1 auto !important;
-    min-height: 0 !important;
-    overflow-y: auto !important;
-    background: #ffffff !important;
-    padding: 1.25rem !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__prompt,
-  .ac-ai-drawer .ac-ai-drawer__suggestion,
-  .ac-ai-drawer [data-ai-prompt] {
-    background: transparent !important;
-    border: 0 !important;
-    border-radius: 0 !important;
-    padding: 0.25rem 0 !important;
-    color: #71717a !important;
-    font-size: 13.5px !important;
-    line-height: 1.65 !important;
-    text-align: start !important;
-    box-shadow: none !important;
-    transition: color 150ms ease !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__prompt:hover,
-  .ac-ai-drawer .ac-ai-drawer__suggestion:hover,
-  .ac-ai-drawer [data-ai-prompt]:hover {
-    color: #18181b !important;
-    background: transparent !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__footer,
-  .ac-ai-drawer .ac-ai-drawer__composer,
-  .ac-ai-drawer .ac-ai-drawer__form {
-    background: #ffffff !important;
-    border-top: 1px solid #ececec !important;
-    padding: 0.75rem 1rem !important;
-    flex-shrink: 0 !important;
-    box-shadow: none !important;
-  }
-
-  .ac-ai-drawer textarea,
-  .ac-ai-drawer .ac-ai-drawer__input {
-    background: transparent !important;
-    border: 0 !important;
-    box-shadow: none !important;
-    font-size: 13.5px !important;
-    color: #18181b !important;
-    resize: none !important;
-    outline: none !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__send,
-  .ac-ai-drawer button[type="submit"] {
-    width: 32px !important;
-    height: 32px !important;
-    min-width: 32px !important;
-    padding: 0 !important;
-    border-radius: 8px !important;
-    background: #18181b !important;
-    color: #ffffff !important;
-    border: 0 !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-  }
-
-  .ac-ai-drawer .ac-ai-drawer__send:hover,
-  .ac-ai-drawer button[type="submit"]:hover {
-    background: #27272a !important;
-  }
 }
 /* === PATCH 5.31: BORDERLESS TOPNAV + DESKTOP LTR + COMMAND CENTER AI DRAWER CLONE END === */
 
@@ -10049,19 +9562,8 @@ body.academy-lms-course-page .ac-course-hero__title {
   }
 }
 
-@media (min-width: 450px) and (max-width: 767px) {
-  .ac-breadcrumb__current {
-    font-weight: 500 !important;
-  }
-}
 
-/* Mobile & Tablet (<1024px): complete passthrough so off-canvas drawers & navbar stay untouched */
-.ac-workspace,
-.ac-workspace-content {
-  display: contents;
-}
-
-.ac-ai-desktop-dock,
+/* Mobile & Tablet (<1024px): hide desktop sweep login button (workspace/rail handled by css/layout/shell.css) */
 .ac-topnav__inner .ac-nav-login-sweep {
   display: none !important;
 }
@@ -10296,156 +9798,6 @@ body.academy-lms-course-page .ac-course-hero__title {
     outline-offset: 2px !important;
   }
 
-  /* Desktop Workspace: crisp 1-pass layout reflow (no width/margin animation jitter on 1024-1324px!) */
-  .ac-workspace {
-    display: block !important;
-    flex: 1 0 auto !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    padding-top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
-  }
-
-  .ac-workspace-content {
-    display: flex !important;
-    flex-direction: column !important;
-    min-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-    min-width: 0 !important;
-    margin-right: 50px !important;
-    width: calc(100% - 50px) !important;
-    transition: none !important;
-  }
-
-  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-workspace-content,
-  .ac-workspace > .ac-ai-drawer.open ~ .ac-workspace-content,
-  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-workspace-content,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-workspace-content,
-  body.ac-ai-open .ac-workspace > .ac-workspace-content {
-    margin-right: 28rem !important;
-    width: calc(100% - 28rem) !important;
-  }
-
-  .ac-workspace-content > .ac-main-stage {
-    flex: 1 0 auto !important;
-    width: 100% !important;
-    max-width: none !important;
-    min-width: 0 !important;
-    padding-bottom: 3.5rem !important;
-  }
-
-  .ac-workspace-content > .ac-footer {
-    margin-top: 0 !important;
-    width: 100% !important;
-    min-width: 0 !important;
-    overflow-x: clip !important;
-  }
-
-  /* Pinned 50px slim white rail (GPU-composited transform/opacity only -> 60fps) */
-  .ac-workspace > .ac-ai-desktop-dock {
-    position: fixed !important;
-    top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
-    height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-    width: 50px !important;
-    min-width: 50px !important;
-    padding: 12px 8px !important;
-    background: #FFFFFF !important;
-    border: 0 !important;
-    border-left: 1px solid #E5E7EB !important;
-    box-sizing: border-box !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    z-index: 25 !important;
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate3d(0, 0, 0) !important;
-    will-change: transform, opacity;
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, visibility 0s linear 0s !important;
-  }
-
-  .ac-ai-desktop-dock__btn {
-    width: 34px !important;
-    height: 34px !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    border: 0 !important;
-    border-radius: 8px !important;
-    background: transparent !important;
-    color: #52525B !important;
-    display: inline-flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    cursor: pointer !important;
-    box-shadow: none !important;
-    transition: background-color 150ms ease, color 150ms ease !important;
-  }
-
-  .ac-ai-desktop-dock__btn:hover,
-  .ac-ai-desktop-dock__btn:focus-visible {
-    background: #F4F5F5 !important;
-    color: #18181B !important;
-  }
-
-  .ac-ai-desktop-dock__btn:focus-visible {
-    outline: 2px solid #18181B !important;
-    outline-offset: 2px !important;
-  }
-
-  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer.open ~ .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer.is-active ~ .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"] ~ .ac-ai-desktop-dock,
-  body.ac-ai-open .ac-workspace > .ac-ai-desktop-dock {
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate3d(100%, 0, 0) !important;
-    transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1), opacity 140ms ease, visibility 0s linear 200ms !important;
-  }
-
-  /* Pinned 28rem AI sidebar (GPU-composited transform/opacity only -> crisp 60fps) */
-  .ac-workspace > .ac-ai-drawer,
-  .ac-workspace > .ac-ai-drawer[hidden] {
-    position: fixed !important;
-    top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
-    right: 0 !important;
-    bottom: 0 !important;
-    left: auto !important;
-    height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-    max-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
-    width: 28rem !important;
-    min-width: 28rem !important;
-    max-width: 28rem !important;
-    z-index: 30 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    background: #FFFFFF !important;
-    border: 0 !important;
-    border-left: 1px solid #E5E7EB !important;
-    box-shadow: none !important;
-    opacity: 0 !important;
-    visibility: hidden !important;
-    pointer-events: none !important;
-    transform: translate3d(100%, 0, 0) !important;
-    will-change: transform, opacity;
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 160ms ease, visibility 0s linear 220ms !important;
-  }
-
-  .ac-workspace > .ac-ai-drawer.is-open,
-  .ac-workspace > .ac-ai-drawer.open,
-  .ac-workspace > .ac-ai-drawer.is-active,
-  .ac-workspace > .ac-ai-drawer--open,
-  .ac-workspace > .ac-ai-drawer[aria-hidden="false"],
-  body.ac-ai-open .ac-workspace > .ac-ai-drawer {
-    opacity: 1 !important;
-    visibility: visible !important;
-    pointer-events: auto !important;
-    transform: translate3d(0, 0, 0) !important;
-    transition: transform 220ms cubic-bezier(0.16, 1, 0.3, 1), opacity 180ms ease, visibility 0s linear 0s !important;
-  }
 }
 
 @media (min-width: 1200px) {
@@ -10462,9 +9814,7 @@ body.academy-lms-course-page .ac-course-hero__title {
 
 @media (prefers-reduced-motion: reduce) {
   .ac-topnav__inner .ac-nav-login-sweep,
-  .ac-topnav__inner .ac-nav-login-sweep::before,
-  .ac-workspace > .ac-ai-desktop-dock,
-  .ac-workspace > .ac-ai-drawer {
+  .ac-topnav__inner .ac-nav-login-sweep::before {
     transition-duration: 0.01ms !important;
   }
 }

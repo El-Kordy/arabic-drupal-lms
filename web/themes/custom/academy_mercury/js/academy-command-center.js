@@ -166,9 +166,15 @@
     }
 
     function syncScrollLock() {
+      if (typeof window.acSyncShellOverlays === "function") {
+        window.acSyncShellOverlays();
+        return;
+      }
       var drawerOpen = drawer && drawer.classList.contains("is-open");
       var cmdkOpen = backdrop && !backdrop.hidden;
-      body.classList.toggle("ac-scroll-locked", !!(drawerOpen || cmdkOpen));
+      var locked = !!(drawerOpen || cmdkOpen);
+      document.documentElement.classList.toggle("ac-scroll-locked", locked);
+      body.classList.toggle("ac-scroll-locked", locked);
     }
 
     if (toggle && drawer) {
@@ -585,81 +591,7 @@
 
   function initPatch46() {
     // 1. Full-Screen AI Chat Drawer (slides Left -> Right covering the whole page)
-    var aiTrigger = document.getElementById("ac-ai-trigger");
-    var aiDrawer = document.getElementById("ac-ai-drawer");
-    var aiClose = document.getElementById("ac-ai-close");
-    var aiForm = document.getElementById("ac-ai-form");
-    var aiInput = document.getElementById("ac-ai-input");
-    var aiMessages = document.getElementById("ac-ai-messages");
-
-    function setAiOpen(open) {
-      if (!aiDrawer) return;
-      // Close mobile nav drawer if open
-      var navToggle = document.getElementById("ac-nav-toggle");
-      var navDrawer = document.getElementById("ac-mobile-drawer");
-      if (open && navToggle && navDrawer) {
-        navToggle.checked = false;
-        navDrawer.classList.remove("is-open");
-        navDrawer.setAttribute("aria-hidden", "true");
-      }
-      aiDrawer.classList.toggle("is-open", open);
-      aiDrawer.setAttribute("aria-hidden", open ? "false" : "true");
-      document.body.classList.toggle("ac-scroll-locked", open && window.innerWidth < 1024);
-      if (open && aiInput) {
-        setTimeout(function () { try { aiInput.focus({ preventScroll: true }); } catch (e) { aiInput.focus(); } }, 220);
-      }
-    }
-
-    function appendAiBubble(role, text) {
-      if (!aiMessages) return;
-      var div = document.createElement("div");
-      div.className = "ac-ai-msg ac-ai-msg--" + role;
-      div.textContent = text;
-      aiMessages.appendChild(div);
-      aiMessages.scrollTop = aiMessages.scrollHeight;
-    }
-
-    function sendAiPrompt(promptText) {
-      var q = (promptText || "").trim();
-      if (!q) return;
-      appendAiBubble("user", q);
-      if (aiInput) aiInput.value = "";
-      setTimeout(function () {
-        var courseTitle = document.querySelector(".ac-course-hero__title");
-        var ctx = courseTitle ? " في كورس «" + courseTitle.textContent.trim() + "»" : "";
-        appendAiBubble("assistant", "تم استلام سؤالك" + ctx + ": «" + q + "». واجهة المحادثة جاهزة الآن وسيتم ربطها مباشرة بمحرك الذكاء الاصطناعي في الخطوة القادمة.");
-      }, 320);
-    }
-
-    if (aiTrigger && aiDrawer) {
-      aiTrigger.addEventListener("click", function () {
-        setAiOpen(true);
-      });
-    }
-    if (aiClose) {
-      aiClose.addEventListener("click", function () {
-        setAiOpen(false);
-      });
-    }
-    if (aiForm && aiInput) {
-      aiForm.addEventListener("submit", function (e) {
-        e.preventDefault();
-        sendAiPrompt(aiInput.value);
-      });
-    }
-    if (aiDrawer) {
-      aiDrawer.querySelectorAll("[data-ai-prompt]").forEach(function (chip) {
-        chip.addEventListener("click", function () {
-          sendAiPrompt(chip.getAttribute("data-ai-prompt"));
-        });
-      });
-    }
-
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape" && aiDrawer && aiDrawer.classList.contains("is-open")) {
-        setAiOpen(false);
-      }
-    });
+    // 1. AI Assistant drawer logic migrated to js/ai-assistant.js (Drupal.behaviors.academyAiAssistant)
 
     // 2. Light / Dark Mode Toggle Hook (persisted, visual icon switch ready for dark palette later)
     var themeBtn = document.getElementById("ac-theme-toggle");
@@ -2228,14 +2160,4 @@
       attach: function () { openAiDrawerOnDesktopDefault(); }
     };
   }
-})();
-
-/* === PATCH 5.35: DESKTOP AI EXPAND BTN === */
-(function () {
-  document.addEventListener('click', function (e) {
-    var btn = e.target && e.target.closest ? e.target.closest('#ac-ai-desktop-expand') : null;
-    if (!btn) return;
-    var trigger = document.getElementById('ac-ai-trigger');
-    if (trigger) trigger.click();
-  });
 })();

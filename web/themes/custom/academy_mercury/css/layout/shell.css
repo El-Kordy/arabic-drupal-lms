@@ -1,0 +1,459 @@
+/* ==========================================================================
+   Global Responsive Shell & Workspace Layout (Mobile-First, Drupal CMS 2.x)
+   - Phones (<500px): Native bottom-sheet AI drawer (visualViewport keyboard-safe)
+   - Wide Phones (500-767px): Left-side AI drawer + 50% right nav drawer below navbar
+   - Tablet (768-1023px): Left 50px slim rail + left AI drawer + 35% right nav drawer
+   - Desktop (>=1024px): Command Center split-pane + full-width dark footer
+   ========================================================================== */
+
+/* 1. Sticky-safe horizontal clipping & strict background scroll lock */
+html,
+body,
+.dialog-off-canvas-main-canvas,
+.ac-site-shell {
+  overflow-x: clip !important;
+}
+
+html.ac-scroll-locked,
+body.ac-scroll-locked {
+  overflow: hidden !important;
+  overscroll-behavior: none;
+}
+
+/* 2. Shared dimmed overlay backdrop (<1024px) */
+.ac-drawer-backdrop {
+  position: fixed;
+  top: calc(60px + var(--drupal-displace-offset-top, 0px));
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 70;
+  background: rgba(24, 24, 27, 0.34);
+  backdrop-filter: blur(1px);
+  -webkit-backdrop-filter: blur(1px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 220ms ease, visibility 0s linear 220ms;
+}
+
+.ac-drawer-backdrop.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transition: opacity 220ms ease, visibility 0s linear 0s;
+}
+
+/* Phone bottom-sheet backdrop covers the top gap including navbar cleanly */
+@media (max-width: 499px) {
+  .ac-drawer-backdrop.is-sheet {
+    top: 0;
+    z-index: 90;
+    background: rgba(24, 24, 27, 0.42);
+  }
+}
+
+/* 3. Workspace & Footer base (<768px) */
+.ac-workspace {
+  display: block;
+  flex: 1 0 auto;
+  width: 100%;
+  min-width: 0;
+}
+
+.ac-main-stage {
+  min-width: 0;
+  padding-bottom: 3rem !important;
+}
+
+.ac-footer {
+  width: 100%;
+  margin-top: 0 !important;
+}
+
+.ac-ai-desktop-dock {
+  display: none;
+}
+
+/* 4. Mobile & Tablet Navigation Drawer (<1024px) — always below 60px navbar */
+.ac-drawer,
+.ac-mobile-drawer {
+  top: calc(60px + var(--drupal-displace-offset-top, 0px)) !important;
+  height: calc(100dvh - 60px - var(--drupal-displace-offset-top, 0px)) !important;
+  border-top: 1px solid #ececec !important;
+  z-index: 75 !important;
+}
+
+@media (min-width: 500px) and (max-width: 767px) {
+  .ac-drawer,
+  .ac-mobile-drawer {
+    width: 50% !important;
+    max-width: 50% !important;
+    min-width: 0 !important;
+  }
+
+  .ac-drawer a,
+  .ac-drawer li,
+  .ac-drawer button {
+    font-weight: 500;
+  }
+}
+
+/* 5. Phone AI Drawer (<500px): Native Bottom Sheet + visualViewport Keyboard Safe */
+.ac-ai-drawer__sheet-handle {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+  background: #ffffff;
+  flex-shrink: 0;
+}
+
+.ac-ai-drawer__sheet-handle > span {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 999px;
+  background: #d4d4d8;
+}
+
+.ac-ai-drawer,
+.ac-ai-drawer[hidden] {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: var(--ac-vvb, 0px);
+  top: auto;
+  width: 100%;
+  max-width: 100%;
+  height: min(76dvh, calc(var(--ac-vvh, 100dvh) - 24px));
+  max-height: calc(var(--ac-vvh, 100dvh) - 16px);
+  z-index: 95;
+  display: flex;
+  flex-direction: column;
+  direction: rtl;
+  background: #ffffff;
+  border-top: 1px solid #e5e7eb;
+  border-radius: 20px 20px 0 0;
+  box-shadow: 0 -12px 36px rgba(24, 24, 27, 0.16);
+  overflow: hidden;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 100%, 0);
+  will-change: transform, opacity;
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    bottom 180ms ease,
+    height 180ms ease,
+    visibility 0s linear 280ms;
+}
+
+.ac-ai-drawer.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+  transition:
+    transform 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 200ms ease,
+    bottom 180ms ease,
+    height 180ms ease,
+    visibility 0s linear 0s;
+}
+
+/* ==========================================================================
+   6. Wide Phones & Tablet (500px – 1023px):
+   - Shared left-side AI drawer starting strictly below 60px navbar
+   - Flips collapse icon to PanelLeftClose (bar on left, arrow pointing left)
+   ========================================================================== */
+@media (min-width: 500px) and (max-width: 1023px) {
+  .ac-ai-drawer__sheet-handle {
+    display: none;
+  }
+
+  .ac-ai-drawer,
+  .ac-ai-drawer[hidden] {
+    position: fixed;
+    top: calc(60px + var(--drupal-displace-offset-top, 0px));
+    left: 0;
+    right: auto;
+    bottom: 0;
+    width: min(24rem, 76vw);
+    max-width: min(24rem, 76vw);
+    height: calc(100dvh - 60px - var(--drupal-displace-offset-top, 0px));
+    max-height: calc(100dvh - 60px - var(--drupal-displace-offset-top, 0px));
+    z-index: 75;
+    border-top: 1px solid #ececec;
+    border-right: 1px solid #e5e7eb;
+    border-radius: 0;
+    box-shadow: 12px 0 32px rgba(24, 24, 27, 0.1);
+    transform: translate3d(-100%, 0, 0);
+  }
+
+  .ac-ai-drawer.is-open {
+    transform: translate3d(0, 0, 0);
+  }
+
+  .ac-ai-drawer__close-icon--desktop {
+    transform: scaleX(-1);
+  }
+}
+
+/* ==========================================================================
+   7. Tablet (768px – 1023px):
+   - Left-side 50px slim white rail (flush to footer, sticky expand icon)
+   - Slightly wider left AI drawer + 35% right nav drawer
+   ========================================================================== */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .ac-workspace {
+    display: flex;
+    flex-direction: row-reverse;
+    align-items: stretch;
+    min-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px));
+  }
+
+  .ac-main-stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .ac-drawer,
+  .ac-drawer.is-open,
+  .ac-mobile-drawer,
+  .ac-mobile-drawer.is-open {
+    width: 35% !important;
+    max-width: 35% !important;
+    min-width: 0 !important;
+  }
+
+  .ac-drawer a,
+  .ac-drawer li,
+  .ac-drawer button {
+    font-weight: 500;
+  }
+
+  .ac-ai-drawer,
+  .ac-ai-drawer[hidden] {
+    width: min(26rem, 78vw);
+    max-width: min(26rem, 78vw);
+  }
+
+  /* Left-side slim white rail */
+  .ac-ai-desktop-dock {
+    display: flex;
+    flex: 0 0 50px;
+    width: 50px;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0;
+    background: #ffffff;
+    border-right: 1px solid #e5e7eb;
+    border-top: 1px solid #ececec;
+    box-sizing: border-box;
+    flex-shrink: 0;
+  }
+
+  .ac-ai-desktop-dock__btn {
+    position: sticky;
+    top: calc(72px + var(--drupal-displace-offset-top, 0px));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #52525b;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .ac-ai-desktop-dock__btn svg {
+    transform: scaleX(-1);
+  }
+
+  .ac-ai-desktop-dock__btn:hover,
+  .ac-ai-desktop-dock__btn:focus-visible {
+    background: #f4f5f5;
+    color: #18181b;
+  }
+
+  .ac-ai-desktop-dock__btn:focus-visible {
+    outline: 2px solid #18181b;
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   8. Desktop (>= 1024px) — Command Center Split-Pane:
+   - Sticky 28rem right AI sidebar OR 50px slim white rail
+   - Both dock cleanly above the 100% full-width dark footer (zero gap/overlap)
+   ========================================================================== */
+@media (min-width: 1024px) {
+  .ac-drawer-backdrop {
+    display: none !important;
+  }
+
+  .ac-site-shell {
+    padding-top: 0 !important;
+  }
+
+  .ac-workspace {
+    display: flex;
+    flex-direction: row;
+    align-items: stretch;
+    width: 100%;
+    min-height: calc(100vh - 60px - var(--drupal-displace-offset-top, 0px));
+    padding-top: calc(60px + var(--drupal-displace-offset-top, 0px));
+    box-sizing: border-box;
+  }
+
+  .ac-main-stage {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: none !important;
+    padding-bottom: 3.5rem !important;
+  }
+
+  .ac-ai-drawer__sheet-handle {
+    display: none;
+  }
+
+  /* Closed on Desktop: smooth 280ms flex-slot collapse (matching 500-1023px easing) */
+  .ac-workspace > .ac-ai-drawer,
+  .ac-workspace > .ac-ai-drawer[hidden] {
+    display: flex;
+    position: sticky;
+    top: calc(60px + var(--drupal-displace-offset-top, 0px));
+    bottom: auto;
+    left: auto;
+    right: auto;
+    align-self: flex-start;
+    width: 0;
+    min-width: 0;
+    max-width: 0;
+    flex: 0 0 0px;
+    height: max(320px, calc(100vh - 60px - var(--drupal-displace-offset-top, 0px) - var(--ac-footer-visible, 0px)));
+    max-height: max(320px, calc(100vh - 60px - var(--drupal-displace-offset-top, 0px) - var(--ac-footer-visible, 0px)));
+    z-index: 20;
+    background: #ffffff;
+    border: 0;
+    border-top: 1px solid #ececec;
+    border-right: 0;
+    border-left: 0 solid #e5e7eb;
+    border-radius: 0;
+    box-shadow: none;
+    overflow: hidden;
+    transform: none;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 180ms ease,
+      visibility 0s linear 280ms;
+  }
+
+  /* Open on Desktop: sticky right sidebar gliding smoothly to 28rem above dark footer */
+  .ac-workspace > .ac-ai-drawer.is-open {
+    width: 28rem;
+    max-width: 28rem;
+    flex: 0 0 28rem;
+    border-left-width: 1px;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transition:
+      flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      max-width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 200ms ease 40ms,
+      visibility 0s linear 0s;
+  }
+
+  /* Lock inner width during slide so Arabic text never wraps or squishes mid-transition */
+  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__scroll,
+  .ac-workspace > .ac-ai-drawer > .ac-ai-drawer__composer {
+    width: 28rem;
+    min-width: 28rem;
+    box-sizing: border-box;
+  }
+
+  .ac-ai-drawer__close-icon--desktop {
+    transform: none;
+  }
+
+  /* Slim 50px white rail glides smoothly in lockstep (overflow: clip preserves sticky icon) */
+  .ac-workspace > .ac-ai-desktop-dock {
+    display: flex;
+    flex: 0 0 50px;
+    width: 50px;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.75rem 0;
+    background: #ffffff;
+    border-top: 1px solid #ececec;
+    border-left: 1px solid #e5e7eb;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    overflow: clip;
+    opacity: 1;
+    transition:
+      flex-basis 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 160ms ease;
+  }
+
+  .ac-workspace > .ac-ai-drawer.is-open ~ .ac-ai-desktop-dock {
+    flex-basis: 0px;
+    width: 0;
+    border-left-width: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .ac-ai-desktop-dock__btn {
+    position: sticky;
+    top: calc(72px + var(--drupal-displace-offset-top, 0px));
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #52525b;
+    cursor: pointer;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .ac-ai-desktop-dock__btn svg {
+    transform: none;
+  }
+
+  .ac-ai-desktop-dock__btn:hover,
+  .ac-ai-desktop-dock__btn:focus-visible {
+    background: #f4f5f5;
+    color: #18181b;
+  }
+
+  .ac-ai-desktop-dock__btn:focus-visible {
+    outline: 2px solid #18181b;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ac-drawer-backdrop,
+  .ac-ai-drawer,
+  .ac-ai-desktop-dock {
+    transition-duration: 0.01ms !important;
+  }
+}
