@@ -1,18 +1,22 @@
 global:
-  version: 1.4.0
+  version: 1.6.0
   css:
     base:
       css/base/tokens.css: {}
+    layout:
+      css/layout/shell.css: {}
     component:
       css/components/topnav.css: {}
       css/components/breadcrumbs.css: {}
       css/components/course-hero.css: {}
       css/components/course-curriculum.css: {}
       css/components/ai-drawer.css: {}
+      css/components/content-blocks.css: {}
+      css/components/search-cmdk.css: {}
+      css/components/footer.css: {}
+      css/components/modals.css: {}
     theme:
       https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap: { type: external, minified: true }
-      css/style-rtl.css: { weight: 200 }
-      css/layout/shell.css: { weight: 210 }
   js:
     js/ai-assistant.js: {}
     js/academy-command-center.js: {}
