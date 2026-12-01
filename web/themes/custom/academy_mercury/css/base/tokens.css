@@ -87,9 +87,9 @@ samp,
 }
 
 html.ac-scroll-locked,
-body.ac-scroll-locked,
-body.ac-nav-open {
+html:has(body.ac-nav-open) {
   overflow: hidden;
+  overscroll-behavior: none;
 }
 
 /* Auto LTR/RTL direction for password fields (English = LTR, Arabic = RTL) */

@@ -15,7 +15,7 @@ body,
 }
 
 html.ac-scroll-locked,
-body.ac-scroll-locked {
+html:has(body.ac-nav-open) {
   overflow: hidden !important;
   overscroll-behavior: none;
 }
@@ -261,8 +261,10 @@ body.ac-scroll-locked {
     max-width: min(26rem, 78vw);
   }
 
-  /* Left-side slim white rail */
+  /* Left-side slim white rail (z-index 72: above backdrop 70 for 1-click switch, below drawers 75) */
   .ac-ai-desktop-dock {
+    position: relative;
+    z-index: 72;
     display: flex;
     flex: 0 0 50px;
     width: 50px;
