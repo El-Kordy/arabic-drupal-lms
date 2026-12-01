@@ -139,7 +139,8 @@
           var navOpen = !!(navDrawer && navDrawer.classList.contains('is-open'));
           var cmdkOpen = !!(cmdkBackdrop && !cmdkBackdrop.hidden);
           var overlayAiOpen = aiOpen && !isDesktop();
-          var anyModalOverlay = overlayAiOpen || navOpen || cmdkOpen;
+          var modalOpen = !!document.querySelector('.ac-coffee-overlay.is-open, .ac-rating-modal-backdrop.is-open');
+          var anyModalOverlay = overlayAiOpen || navOpen || cmdkOpen || modalOpen;
 
           document.documentElement.classList.toggle('ac-scroll-locked', anyModalOverlay);
 

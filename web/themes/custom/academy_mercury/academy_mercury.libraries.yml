@@ -1,5 +1,5 @@
 global:
-  version: 1.6.0
+  version: 2.0.0
   css:
     base:
       css/base/tokens.css: {}
@@ -19,7 +19,11 @@ global:
       https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&family=Tajawal:wght@400;500;700;800&display=swap: { type: external, minified: true }
   js:
     js/ai-assistant.js: {}
-    js/academy-command-center.js: {}
+    js/code-blocks.js: {}
+    js/shell-nav.js: {}
+    js/course-interactions.js: {}
+    js/course-rating.js: {}
+    js/coffee-modal.js: {}
   dependencies:
     - core/drupal
     - core/once
