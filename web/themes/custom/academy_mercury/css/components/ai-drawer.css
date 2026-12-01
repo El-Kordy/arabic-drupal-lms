@@ -110,14 +110,14 @@
 }
 
 .ac-ai-drawer__logo-badge {
-  width: 60px;
-  height: 60px;
-  border-radius: 14px;
-  background: #18181b;
+  width: 88px;
+  height: 80px;
+  border-radius: 0;
+  background: transparent;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 11px;
+  padding: 0;
   box-sizing: border-box;
   flex-shrink: 0;
 }
@@ -127,7 +127,7 @@
   height: 100%;
   object-fit: contain;
   display: block;
-  filter: brightness(0) invert(1);
+  border-radius: 8px;
 }
 
 .ac-ai-drawer__greeting {

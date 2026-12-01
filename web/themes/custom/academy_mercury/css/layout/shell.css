@@ -6,18 +6,12 @@
    - Desktop (>=1024px): Command Center split-pane + full-width dark footer
    ========================================================================== */
 
-/* 1. Sticky-safe horizontal clipping & strict background scroll lock */
+/* 1. Sticky-safe horizontal clipping (scroll-lock lives in base/tokens.css) */
 html,
 body,
 .dialog-off-canvas-main-canvas,
 .ac-site-shell {
   overflow-x: clip !important;
-}
-
-html.ac-scroll-locked,
-html:has(body.ac-nav-open) {
-  overflow: hidden !important;
-  overscroll-behavior: none;
 }
 
 /* 2. Shared transparent tap-outside overlay (<1024px — zero background dimming/blur) */

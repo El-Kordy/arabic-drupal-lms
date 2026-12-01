@@ -100,7 +100,7 @@ body.academy-lms-course-page .ac-breadcrumb {
 }
 
 .ac-breadcrumb__current {
-  color: var(--ac-ink);
+  color: var(--ac-ink-muted) !important;
   font-weight: 500;
 }
 
@@ -132,7 +132,7 @@ nav[aria-label="Breadcrumb"] li,
   gap: 0.45rem;
   font-size: 0.85rem !important;
   font-weight: 500;
-  color: var(--ac-ink-soft);
+  color: var(--ac-ink-muted) !important;
 }
 
 nav[aria-label="Breadcrumb"] a,

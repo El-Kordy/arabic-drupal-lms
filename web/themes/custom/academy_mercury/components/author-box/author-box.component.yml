@@ -1,7 +1,40 @@
 '$schema': 'https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json'
 name: Author Box
 status: stable
-description: Reusable instructor/author profile box with 110x130 avatar, name, justified bio, and action buttons.
+description: Reusable instructor/author profile box with 110x150 portrait avatar, name, dynamic profile bio, and follow/like/coffee actions.
 props:
   type: object
-  properties: {}
+  properties:
+    author_id:
+      type:
+        - integer
+        - string
+      title: Author User ID
+      default: 1
+    course_id:
+      type:
+        - integer
+        - string
+      title: Course ID
+      default: 0
+    author_name:
+      type: string
+      title: Author Name
+      default: 'فريق الأكاديمية'
+    author_url:
+      type: string
+      title: Author Profile URL
+      default: '/user/1'
+    author_avatar_url:
+      type: string
+      title: Author Avatar URL
+      default: ''
+    author_bio:
+      type: string
+      title: Author Biography
+      description: 'Reads automatically from the instructor user profile (field_user_bio), or pass custom text per course.'
+      default: ''
+    show_coffee:
+      type: boolean
+      title: Show Buy Me a Coffee Button
+      default: true

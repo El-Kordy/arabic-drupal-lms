@@ -339,19 +339,11 @@ function _academy_mercury_get_course_card_data(GroupInterface $group): array {
  * Implements hook_preprocess_html().
  */
 function academy_mercury_preprocess_html(array &$variables): void {
-  // Patch 4.10: Expose uploaded brand avatar (user #1 user_picture) globally for the navbar logo.
-  $brand_logo_url = '';
-  try {
-    $u1 = \Drupal\user\Entity\User::load(1);
-    if ($u1 && $u1->hasField('user_picture') && !$u1->get('user_picture')->isEmpty() && $u1->get('user_picture')->entity) {
-      $brand_logo_url = \Drupal::service('file_url_generator')->generateString($u1->get('user_picture')->entity->getFileUri());
-    }
-  }
-  catch (\Throwable $e) {
-  }
-  $variables['ac_brand_logo_url'] = $brand_logo_url;
+  $route_name = (string) \Drupal::routeMatch()->getRouteName();
+  $group = \Drupal::routeMatch()->getParameter('group');
+  $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url();
 
-  // Patch 4.3: Ensure native Drupal breadcrumb is always available globally (mobile + desktop) except front page.
+  // Ensure native Drupal breadcrumb is always available globally except on the front page.
   if (!\Drupal::service('path.matcher')->isFrontPage()) {
     try {
       $bc_obj = \Drupal::service('breadcrumb')->build(\Drupal::routeMatch());
@@ -383,9 +375,6 @@ function academy_mercury_preprocess_html(array &$variables): void {
     $variables['attributes']['class'][] = 'academy-lms-bundle--' . str_replace('_', '-', $bundle);
     $variables['html_attributes']->setAttribute('dir', 'rtl');
   }
-
-  $route_name = (string) \Drupal::routeMatch()->getRouteName();
-  $group = \Drupal::routeMatch()->getParameter('group');
   if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
     $variables['attributes']['class'][] = 'academy-sage-canvas';
     $variables['attributes']['class'][] = 'academy-lms-course-page';
@@ -402,45 +391,40 @@ function academy_mercury_preprocess_html(array &$variables): void {
  * Implements hook_preprocess_group().
  */
 function academy_mercury_preprocess_group(array &$variables): void {
-  $group = $variables['group'] ?? NULL;
+  $group = $variables['group'] ?? ($variables['elements']['#group'] ?? NULL);
+  if (!$group instanceof GroupInterface) {
+    $route_group = \Drupal::routeMatch()->getParameter('group');
+    if ($route_group instanceof GroupInterface) {
+      $group = $route_group;
+    }
+  }
   if (!$group instanceof GroupInterface || $group->bundle() !== 'lms_course') {
     return;
   }
+
   $variables['course_meta'] = _academy_mercury_get_course_card_data($group);
+  $variables['ac_modules'] = _academy_mercury_build_course_modules($group);
+  $variables['ac_lms_toggle_csrf'] = \Drupal::csrfToken()->get('academy_lms_toggle_activity');
+
+  // Sync Hero progress bar % with granular activity completion across modules.
+  $total_acts = 0;
+  $done_acts = 0;
+  foreach ($variables['ac_modules'] as $mod) {
+    foreach (($mod['activities'] ?? []) as $act) {
+      $total_acts++;
+      if (!empty($act['is_completed'])) {
+        $done_acts++;
+      }
+    }
+  }
+  if ($total_acts > 0) {
+    $variables['course_meta']['progress_percent'] = (int) round(($done_acts / $total_acts) * 100);
+  }
+
   $variables['#cache']['contexts'][] = 'user';
   $variables['#cache']['tags'][] = 'lms_course_status_list';
   $variables['#cache']['tags'][] = 'lms_lesson_list';
   $variables['#cache']['tags'][] = 'lms_activity_list';
-
-  // Patch 5: Expose structured module accordions globally for all lms_course groups.
-  $p5_group = $variables['group'] ?? ($variables['elements']['#group'] ?? NULL);
-  if (!($p5_group instanceof \Drupal\group\Entity\GroupInterface)) {
-    $route_group = \Drupal::routeMatch()->getParameter('group');
-    if ($route_group instanceof \Drupal\group\Entity\GroupInterface) {
-      $p5_group = $route_group;
-    }
-  }
-  if ($p5_group instanceof \Drupal\group\Entity\GroupInterface && $p5_group->bundle() === 'lms_course') {
-    $variables['ac_modules'] = _academy_mercury_build_course_modules($p5_group);
-    $variables['ac_lms_toggle_csrf'] = \Drupal::csrfToken()->get('academy_lms_toggle_activity');
-    // Patch 5.4: Sync Hero progress bar % with granular activity completion across modules.
-    $p54_total_acts = 0;
-    $p54_done_acts = 0;
-    foreach ($variables['ac_modules'] as $p54_mod) {
-      foreach (($p54_mod['activities'] ?? []) as $p54_act) {
-        $p54_total_acts++;
-        if (!empty($p54_act['is_completed'])) {
-          $p54_done_acts++;
-        }
-      }
-    }
-    if ($p54_total_acts > 0 && isset($variables['course_meta']) && is_array($variables['course_meta'])) {
-      $variables['course_meta']['progress_percent'] = (int) round(($p54_done_acts / $p54_total_acts) * 100);
-    }
-    $variables['#cache']['tags'][] = 'lms_lesson_list';
-    $variables['#cache']['tags'][] = 'lms_activity_list';
-    $variables['#cache']['contexts'][] = 'user';
-  }
 }
 
 /**
@@ -525,8 +509,7 @@ function academy_mercury_preprocess_page(array &$variables): void {
   $variables['ac_greeting_name'] = $ac_user->isAuthenticated() ? $ac_user->getDisplayName() : '';
   $variables['#cache']['contexts'][] = 'user';
 
-  $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url(); // PATCH 5.13.1 PAGE_BRAND_LOGO
-  if (empty($variables['ac_brand_logo_url'])) { $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url(); } // PATCH 5.13
+  $variables['ac_brand_logo_url'] = _academy_mercury_resolve_brand_logo_url();
   $route_name = (string) \Drupal::routeMatch()->getRouteName();
   $group = \Drupal::routeMatch()->getParameter('group');
   if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
@@ -603,30 +586,6 @@ function academy_mercury_preprocess_page(array &$variables): void {
     ],
   ];
 
-  // Expose uploaded brand avatar globally as navbar brand logo in page.html.twig.
-  $ac_logo_url = '';
-  try {
-    $u1 = \Drupal\user\Entity\User::load(1);
-    if (!$u1 || !$u1->hasField('user_picture') || $u1->get('user_picture')->isEmpty()) {
-      $uids = \Drupal::entityTypeManager()->getStorage('user')->getQuery()
-        ->accessCheck(FALSE)
-        ->exists('user_picture')
-        ->sort('uid', 'ASC')
-        ->range(0, 1)
-        ->execute();
-      if (!empty($uids)) {
-        $u1 = \Drupal\user\Entity\User::load(reset($uids));
-      }
-    }
-    if ($u1 && $u1->hasField('user_picture') && !$u1->get('user_picture')->isEmpty() && $u1->get('user_picture')->entity) {
-      $ac_logo_url = \Drupal::service('file_url_generator')->generateString($u1->get('user_picture')->entity->getFileUri());
-    }
-  }
-  catch (\Throwable $e) {}
-  if (file_exists(DRUPAL_ROOT . '/themes/custom/academy_mercury/images/logo-transparent.png')) {
-    $ac_logo_url = '/themes/custom/academy_mercury/images/logo-transparent.png';
-  }
-  $variables['ac_brand_logo_url'] = $ac_logo_url;
 }
 
 // === PATCH 5: MODULE ACCORDION DATA ===

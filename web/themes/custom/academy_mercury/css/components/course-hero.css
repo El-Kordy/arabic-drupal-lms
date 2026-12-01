@@ -100,8 +100,7 @@ body.academy-lms-course-page .ac-course-shell {
 .ac-card__track--lavender { background-color: #f0ecf9; color: #4a396e; }
 .ac-card__track--amber    { background-color: #f7efe2; color: #6b4b19; }
 
-.ac-course-hero .ac-card__track,
-.ac-card__track--amber {
+.ac-course-hero .ac-card__track {
   display: flex !important;
   align-items: center !important;
   justify-content: space-between !important;
@@ -924,22 +923,7 @@ body.academy-lms-course-page .ac-course-hero__body {
   margin-top: 0.65rem !important;
 }
 
-.ac-course-actions-footer {
-  margin-top: 1.15rem;
-  padding-top: 0.85rem;
-  border-top: 1px solid var(--ac-divider);
-}
 
-.ac-course-actions-footer .ac-course-actions {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.35rem;
-}
-
-.ac-course-actions-footer .ac-course-feedback-box {
-  margin-top: 0.85rem;
-}
 
 .ac-guest-auth-alert {
   margin-top: 0.65rem;
@@ -1393,7 +1377,6 @@ body.academy-lms-course-page .ac-course-hero__body {
 /* Shared 32px height, 10px radius & optical centering for all author action buttons */
 .ac-author-follow-btn,
 .ac-author-social-btn,
-.ac-author-pm-btn,
 .ac-author-like-btn,
 .ac-coffee-trigger,
 [data-ac-coffee-trigger] {
@@ -1413,7 +1396,6 @@ body.academy-lms-course-page .ac-course-hero__body {
 
 .ac-author-follow-btn svg,
 .ac-author-social-btn svg,
-.ac-author-pm-btn svg,
 .ac-author-like-btn svg,
 .ac-coffee-trigger svg,
 [data-ac-coffee-trigger] svg {
@@ -1426,7 +1408,6 @@ body.academy-lms-course-page .ac-course-hero__body {
 .ac-author-follow-btn [data-follow-label],
 .ac-author-follow-btn span,
 .ac-author-social-btn span,
-.ac-author-pm-btn span,
 .ac-coffee-trigger__label {
   font-size: 12.5px !important;
   font-weight: 500 !important;
@@ -1523,22 +1504,7 @@ body.academy-lms-course-page .ac-course-hero__body {
   color: var(--ac-ink) !important;
 }
 
-.ac-author-bell-btn,
-.ac-author-pm-btn:not(.ac-coffee-trigger):not([data-ac-coffee-trigger]) {
-  width: 32px !important;
-  padding-inline: 0 !important;
-  background-color: var(--ac-surface-subtle) !important;
-  border: 1px solid #e4e4e7 !important;
-  color: #3f3f46 !important;
-  text-decoration: none !important;
-  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
-}
 
-.ac-author-bell-btn:hover,
-.ac-author-pm-btn:not(.ac-coffee-trigger):not([data-ac-coffee-trigger]):hover {
-  background-color: #e4e4e7 !important;
-  color: var(--ac-ink) !important;
-}
 
 /* Coffee trigger button (auto width fits Arabic label + cup icon cleanly at all widths) */
 .ac-coffee-trigger,
@@ -1566,23 +1532,7 @@ body.academy-lms-course-page .ac-course-hero__body {
   color: var(--ac-ink) !important;
 }
 
-.ac-author-bell-btn.is-ringing {
-  background-color: var(--ac-ink) !important;
-  border-color: var(--ac-ink) !important;
-  color: #ffffff !important;
-}
 
-.ac-author-bell-btn.is-ringing .ac-bell-icon--on {
-  animation: ac-bell-wiggle 0.45s ease;
-}
-
-@keyframes ac-bell-wiggle {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(15deg); }
-  45% { transform: rotate(-13deg); }
-  70% { transform: rotate(8deg); }
-  100% { transform: rotate(0deg); }
-}
 
 .ac-author-actions__sep {
   display: inline-block;
@@ -1770,6 +1720,10 @@ body.academy-lms-course-page .ac-course-hero__body {
   border-radius: 10px;
   background: #fafafa;
   border: 1px solid var(--ac-divider);
+}
+
+.ac-notes-box--resources {
+  margin-top: 0.9rem;
 }
 
 .ac-notes-box__title {

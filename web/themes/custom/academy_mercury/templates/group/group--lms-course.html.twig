@@ -119,21 +119,21 @@
             <div class="ac-share-popover" role="menu">
               <div class="ac-share-popover__title">مشاركة الكورس</div>
               <div class="ac-share-popover__grid">
-                <button type="button" class="ac-share-link" data-share-net="facebook">Facebook</button>
-                <button type="button" class="ac-share-link" data-share-net="x">X</button>
-                <button type="button" class="ac-share-link" data-share-net="reddit">Reddit</button>
-                <button type="button" class="ac-share-link" data-share-net="linkedin">LinkedIn</button>
-                <button type="button" class="ac-share-link" data-share-net="whatsapp">WhatsApp</button>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="ac-share-link" data-share-net="facebook">Facebook</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="ac-share-link" data-share-net="x">X</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="ac-share-link" data-share-net="reddit">Reddit</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="ac-share-link" data-share-net="linkedin">LinkedIn</a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="ac-share-link" data-share-net="whatsapp">WhatsApp</a>
                 <button type="button" class="ac-share-link" data-share-net="copy"><span data-copy-label>نسخ الرابط</span></button>
               </div>
             </div>
           </div>
 
-          <button type="button" class="ac-icon-action" data-ac-action="bookmark" aria-pressed="false" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة" data-ac-auth-guard="favorite">
+          <button type="button" class="ac-icon-action" data-ac-action="bookmark" aria-pressed="false" aria-label="حفظ في المحفوظات" title="حفظ في المحفوظات" data-ac-auth-guard="bookmark">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z"/></svg>
           </button>
 
-          <button type="button" class="ac-icon-action" data-ac-action="favorite" aria-pressed="false" aria-label="إعجاب" title="إعجاب" data-ac-auth-guard="like">
+          <button type="button" class="ac-icon-action" data-ac-action="favorite" aria-pressed="false" aria-label="إضافة إلى المفضلة" title="إضافة إلى المفضلة" data-ac-auth-guard="favorite">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
           </button>
             <button type="button" class="ac-icon-action ac-icon-action--read-later" data-ac-read-later="" data-ac-auth-guard="read_later" aria-pressed="false" aria-label="إضافة للقراءة لاحقاً" title="إضافة للقراءة لاحقاً">
@@ -207,9 +207,16 @@
             {% endif %}
           </div>
 
-          {# Author Byline: Sharp 48px square avatar + المحاضر : Name + Follow (#f2f2f2) & Thumbs-Up #}
-          {# Reusable Author Box SDC #}
-{% include 'academy_mercury:author-box' %}
+          {# Reusable Author Box SDC (dynamic profile bio via field_user_bio, overridable per course) #}
+          {% include 'academy_mercury:author-box' with {
+            author_id: (owner ? owner.id() : 1) + 0,
+            course_id: (meta.course_id|default(group.id())) + 0,
+            author_name: author_name,
+            author_url: author_url,
+            author_avatar_url: meta.author_avatar_url|default(''),
+            author_bio: meta.author_bio|default(''),
+            show_coffee: true
+          } only %}
         </div>
       </div>
     </div>
@@ -288,7 +295,7 @@
         {% endif %}
 
         {% if meta.resources|length > 0 %}
-          <div class="ac-notes-box" style="margin-top: 0.9rem;">
+          <div class="ac-notes-box ac-notes-box--resources">
             <h3 class="ac-notes-box__title">مصادر وملفات إضافية</h3>
             <div class="ac-notes-resources__list">
               {% for res in meta.resources %}
@@ -341,7 +348,9 @@
     </div>
   </section>
 
-  {# === PATCH 5: MODULE ACCORDIONS === #}
+  <div class="ac-progress-toast" role="status" aria-live="polite" hidden></div>
+
+  {# === MODULE ACCORDIONS === #}
 {% if ac_modules is not empty %}
   <section class="ac-curriculum-modules" aria-label="منهج الكورس">
     {% for module in ac_modules %}
@@ -481,7 +490,8 @@
                     type="button"
                     class="ac-lesson-check{{ item.is_completed ? ' is-completed' : '' }}"
                     data-ac-toggle-item
-                    data-course-id="{{ course_meta.course_id|default(group.id) }}"
+                    data-group-id="{{ meta.course_id|default(group.id()) }}"
+                    data-course-id="{{ meta.course_id|default(group.id()) }}"
                     data-lesson-id="{{ module.id }}"
                     data-activity-id="{{ item.id }}"
                     data-completed="{{ item.is_completed ? '1' : '0' }}"

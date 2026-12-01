@@ -2,7 +2,7 @@
 .ck-content {
   direction: rtl;
   text-align: right;
-  font-family: 'Tajawal', system-ui, -apple-system, sans-serif;
+  font-family: 'Plus Jakarta Sans', 'Tajawal', system-ui, -apple-system, sans-serif !important;
   line-height: 1.8;
 }
 
@@ -11,7 +11,7 @@
   direction: ltr;
   unicode-bidi: isolate;
   text-align: left;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace !important;
 }
 
 /* === ACADEMY-UI-STYLES-START === */
@@ -219,12 +219,4 @@ a.btn-academy:hover {
 }
 /* === ACADEMY-UI-STYLES-END === */
 
-/* === ACADEMY-FONT-PLUS-JAKARTA-START === */
-.ck-content {
-  font-family: 'Plus Jakarta Sans', 'Tajawal', system-ui, -apple-system, sans-serif !important;
-}
-.ck-content code,
-.ck-content pre {
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace !important;
-}
-/* === ACADEMY-FONT-PLUS-JAKARTA-END === */
+

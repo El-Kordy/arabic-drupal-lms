@@ -142,7 +142,6 @@
           var anyModalOverlay = overlayAiOpen || navOpen || cmdkOpen;
 
           document.documentElement.classList.toggle('ac-scroll-locked', anyModalOverlay);
-          document.body.classList.toggle('ac-scroll-locked', anyModalOverlay);
 
           if (backdrop) {
             var showBackdrop = overlayAiOpen || navOpen;

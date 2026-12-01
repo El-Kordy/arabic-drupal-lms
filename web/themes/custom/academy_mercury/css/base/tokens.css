@@ -156,12 +156,6 @@ body.academy-lms-course-page .ac-course-page {
 }
 
 @media (min-width: 1024px) {
-  html,
-  body,
-  .ac-site-shell {
-    overflow-x: clip;
-  }
-
   /* On Desktop, .ac-workspace in shell.css applies the 60px top offset */
   .ac-site-shell {
     padding-top: 0;
