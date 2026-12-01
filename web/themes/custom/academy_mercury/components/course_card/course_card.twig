@@ -13,7 +13,7 @@
 
   <a href="{{ url|default('#') }}" class="ac-card__media" aria-label="{{ title|default('دورة تدريبية') }}">
     {% if img_src %}
-      <img src="{{ img_src }}" alt="{{ title|default('') }}" loading="lazy" />
+      <img src="{{ img_src }}" alt="{{ title ? 'صورة دورة ' ~ title : 'صورة الدورة التدريبية' }}" loading="lazy" />
     {% else %}
       <div class="ac-card__media-placeholder" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">

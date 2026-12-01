@@ -1600,7 +1600,7 @@
     if (profileLink) profileLink.setAttribute('href', state.author.url || '#');
 
     if (state.author.avatar) {
-      avatarEl.innerHTML = '<img src="' + state.author.avatar + '" alt="' + state.author.name + '" />';
+      avatarEl.innerHTML = '<img src="' + state.author.avatar + '" alt="صورة المحاضر ' + state.author.name + '" />';
     } else {
       avatarEl.textContent = state.author.name.charAt(0) || 'م';
     }
@@ -1780,7 +1780,7 @@
         '<button type="button" class="ac-rating-modal__close" data-rating-close aria-label="إغلاق" title="إغلاق">' +
           '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>' +
         '</button>' +
-        '<img src="/themes/custom/academy_mercury/images/logo-transparent.png" alt="شعار الأكاديمية" class="ac-rating-modal__logo" />' +
+        '<img src="/themes/custom/academy_mercury/images/logo-transparent.png" alt="شعار webnd.me" class="ac-rating-modal__logo" />' +
         '<div class="ac-rating-modal__stars" aria-hidden="true">' + starsHtml + '</div>' +
         '<h3 id="ac-rating-modal-title" class="ac-rating-modal__title">رأيك يهمنا جداً!</h3>' +
         '<p class="ac-rating-modal__desc">نقدّر صراحتك وتقييمك' + courseLabel + ' — ملاحظاتك مهمة للغاية وتساعدنا على تحسين الشرح وتطوير المحتوى. هل يمكنك إخبارنا بسبب تقييمك؟</p>' +

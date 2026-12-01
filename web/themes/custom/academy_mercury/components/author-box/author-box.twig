@@ -10,7 +10,7 @@
 <div class="ac-author-byline" data-author-id="{{ uid }}" data-course-id="{{ cid }}">
   <a href="{{ url }}" class="ac-author-byline__avatar-link" aria-label="{{ name }}">
     {% if avatar %}
-      <img src="{{ avatar }}" alt="{{ name }}" class="ac-author-byline__avatar-img" loading="lazy" />
+      <img src="{{ avatar }}" alt="صورة المحاضر {{ name }}" class="ac-author-byline__avatar-img" loading="lazy" />
     {% else %}
       <span class="ac-author-byline__avatar-fallback">{{ initial }}</span>
     {% endif %}

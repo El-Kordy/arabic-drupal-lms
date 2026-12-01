@@ -89,7 +89,7 @@
       {# Brand Logo: Far LEFT on Mobile (<1024px) | Far RIGHT on Desktop (>=1024px) #}
       <a href="{{ path('<front>') }}" class="ac-topnav__brand" aria-label="webnd.me - الرئيسية">
         {% if ac_brand_logo_url %}
-          <img src="{{ ac_brand_logo_url }}" alt="webnd.me" class="ac-topnav__logo-img" />
+          <img src="{{ ac_brand_logo_url }}" alt="شعار webnd.me" class="ac-topnav__logo-img" />
         {% else %}
           <span class="ac-topnav__logo-mark" aria-hidden="true">W</span>
         {% endif %}
@@ -165,7 +165,7 @@
         <div class="ac-ai-drawer__welcome" id="ac-ai-welcome">
           <div class="ac-ai-drawer__hero">
             <span class="ac-ai-drawer__logo-badge" aria-hidden="true">
-              <img src="/themes/custom/academy_mercury/images/wnm-avatar-ai.png" alt="المساعد الذكي W" class="ac-ai-drawer__logo" />
+              <img src="/themes/custom/academy_mercury/images/wnm-avatar-ai.png" alt="صورة المساعد الذكي W" class="ac-ai-drawer__logo" />
             </span>
             <p class="ac-ai-drawer__greeting">{% if logged_in and ac_greeting_name %}مرحباً بك : {{ ac_greeting_name }}، أنا <bdi>W</bdi> مساعدك الشخصي.{% else %}مرحباً بك، أنا <bdi>W</bdi> مساعدك الشخصي.{% endif %}</p>
           </div>
@@ -326,7 +326,7 @@
       <div class="ac-footer__brand-col">
         <a href="{{ path('<front>') }}" class="ac-footer__brand" aria-label="webnd.me">
           {% if ac_brand_logo_url %}
-            <img src="{{ ac_brand_logo_url }}" alt="webnd.me" class="ac-footer__logo-img" />
+            <img src="{{ ac_brand_logo_url }}" alt="شعار webnd.me" class="ac-footer__logo-img" />
           {% else %}
             <span class="ac-footer__logo-fallback" aria-hidden="true">W</span>
           {% endif %}
