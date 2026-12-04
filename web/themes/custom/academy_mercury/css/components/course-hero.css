@@ -740,15 +740,15 @@ body.academy-lms-course-page .ac-course-hero__body {
 }
 
 .ac-icon-action--read-later.is-active {
-  background: #f4ebdd !important;
-  color: #7c4d12 !important;
-  border: 1px solid #e7d5b8 !important;
+  background: var(--ac-read-later-bg) !important;
+  color: var(--ac-read-later-ink) !important;
+  border: 1px solid var(--ac-read-later-border) !important;
   border-radius: 8px !important;
 }
 
 .ac-icon-action--read-later.is-active:hover {
-  background: #eddcc2 !important;
-  color: #663d0c !important;
+  background: var(--ac-read-later-hover-bg) !important;
+  color: var(--ac-read-later-hover-ink) !important;
 }
 
 /* Mobile Polish #1: Clean 2-row stack on narrow phones (<=520px)
@@ -2100,7 +2100,7 @@ body.academy-lms-course-page .ac-course-hero__body {
   padding: 0.55rem 1.25rem;
   border-radius: 10px;
   background-color: #b91c1c !important;
-  color: var(--ac-on-ink) !important;
+  color: #ffffff !important;
   border: 1px solid #b91c1c !important;
   font-weight: 700;
   cursor: pointer;

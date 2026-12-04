@@ -38,6 +38,13 @@
   --ac-track-amber-bg: #F7EFE2;
   --ac-track-amber-ink: #6B4B19;
 
+  /* Read-Later Active Button (Light) */
+  --ac-read-later-bg: #F4EBDD;
+  --ac-read-later-ink: #7C4D12;
+  --ac-read-later-border: #E7D5B8;
+  --ac-read-later-hover-bg: #EDDCC2;
+  --ac-read-later-hover-ink: #663D0C;
+
   /* Typography & Ink (Light) */
   --ac-ink: #18181B;
   --ac-ink-hover: #27272A;
@@ -98,6 +105,13 @@ html[data-ac-theme="dark"] {
   --ac-track-lavender-ink: #D9C6FA;
   --ac-track-amber-bg: #31281B;
   --ac-track-amber-ink: #E8C589;
+
+  /* Read-Later Active Button (Ubuntu 26.04 Yaru Dark) */
+  --ac-read-later-bg: rgba(217, 119, 6, 0.18);
+  --ac-read-later-ink: #FCD34D;
+  --ac-read-later-border: rgba(251, 191, 36, 0.30);
+  --ac-read-later-hover-bg: rgba(217, 119, 6, 0.28);
+  --ac-read-later-hover-ink: #FDE68A;
 
   --ac-ink: #EEEEEE;
   --ac-ink-hover: #FFFFFF;

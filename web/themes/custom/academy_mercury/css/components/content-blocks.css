@@ -275,7 +275,7 @@ span.kbd-key {
   padding: 0.15rem 0.5rem;
   background-color: var(--ac-canvas);
   color: var(--ac-ink);
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--ac-border-strong);
   border-bottom-width: 2px;
   border-radius: 0.375rem;
 }
@@ -286,15 +286,16 @@ a.btn-academy {
   gap: 0.5rem;
   padding: 0.65rem 1.25rem;
   background-color: var(--ac-ink);
-  color: #ffffff !important;
+  color: var(--ac-on-ink) !important;
   text-decoration: none !important;
   font-weight: 600;
   border-radius: 0.5rem;
-  transition: background-color 150ms ease;
+  transition: background-color 150ms ease, color 150ms ease;
 }
 
 a.btn-academy:hover {
   background-color: var(--accent-blue);
+  color: #ffffff !important;
 }
 
 /* 5. Drupal Navigation Top Bar ⋮ Dropdown RTL Clipping Fix */
