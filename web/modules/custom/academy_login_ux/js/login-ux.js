@@ -514,6 +514,71 @@
     });
   }
 
+  function enhanceRegisterPasswordTip() {
+    var pass1 = document.querySelector('form.user-register-form input[name="pass[pass1]"]');
+    if (!pass1) return;
+    var formItem = pass1.closest('.form-item--pass-pass1, .js-form-type-password, .form-item');
+    if (!formItem || formItem.querySelector('.ac-pass-label-row')) return;
+    var label = formItem.querySelector('label[for="' + pass1.id + '"], label.form-item__label');
+    if (!label) return;
+
+    var row = document.createElement('div');
+    row.className = 'ac-pass-label-row';
+    label.parentNode.insertBefore(row, label);
+    row.appendChild(label);
+
+    var tip = document.createElement('span');
+    tip.className = 'ac-pass-tip';
+
+    var text = document.createElement('span');
+    text.className = 'ac-pass-tip__text';
+    text.textContent = 'جرّب استخدام كلمة مرور عربية لحماية أقوى';
+
+    var help = document.createElement('span');
+    help.className = 'ac-pass-tip__help';
+
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'ac-pass-tip__trigger';
+    trigger.setAttribute('aria-label', 'لماذا كلمة المرور العربية أكثر أماناً؟');
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.textContent = '؟';
+
+    var pop = document.createElement('span');
+    pop.className = 'ac-pass-tip__popover';
+    pop.setAttribute('role', 'tooltip');
+    pop.textContent =
+      'معظم هجمات التخمين وكلمات المرور المسرّبة تعتمد على قواميس وأحرف إنجليزية فقط. استخدام الحروف العربية يوسّع نطاق الاحتمالات بشكل هائل ويجعل كسر كلمة المرور أصعب بكثير، خصوصاً عند دمجها مع أرقام ورموز.';
+
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var open = help.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (help.classList.contains('is-open') && !help.contains(e.target)) {
+        help.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && help.classList.contains('is-open')) {
+        help.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+        trigger.focus();
+      }
+    });
+
+    help.appendChild(trigger);
+    help.appendChild(pop);
+    tip.appendChild(text);
+    tip.appendChild(help);
+    row.appendChild(tip);
+  }
+
   function wrapAndStylePasswordToggle() {
     document.querySelectorAll('input#edit-pass, input[name="pass"], input[name^="pass["]').forEach(function (passInput) {
       var formItem = passInput.closest('.form-item-pass, .form-type-password, .js-form-type-password, .form-item') || passInput.parentElement;
@@ -618,6 +683,9 @@
     var logoUrl = (window.drupalSettings && window.drupalSettings.academyLoginUx && window.drupalSettings.academyLoginUx.logoUrl) || '/themes/custom/academy_mercury/images/logo-transparent.png';
     replaceLoginBrandLogo(logoUrl);
     wrapAndStylePasswordToggle();
+    if (isRegisterPage) {
+      enhanceRegisterPasswordTip();
+    }
 
     // Clean Arabic UI copy across Login, Register & Password Reset
     document.querySelectorAll('label').forEach(function (lbl) {

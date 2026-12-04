@@ -509,9 +509,105 @@ input[name="name"][dir="rtl"] {
   color: #000000 !important;
 }
 
+/* 9. Arabic password tip (14px gray) + dotted-circle ? hover/tap popover */
+.ac-pass-label-row {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 8px;
+  margin-bottom: 6px;
+}
+
+.ac-pass-label-row > label {
+  margin: 0 !important;
+}
+
+.ac-pass-tip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  position: static;
+}
+
+.ac-pass-tip__text {
+  font-size: 14px !important;
+  font-weight: 400 !important;
+  color: #71717a !important;
+  line-height: 1.4 !important;
+}
+
+.ac-pass-tip__help {
+  display: inline-flex;
+  align-items: center;
+  position: static;
+}
+
+.ac-pass-tip__trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  min-height: 19px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border-radius: 50% !important;
+  border: 1.5px dotted #71717a !important;
+  background: transparent !important;
+  color: #71717a !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease !important;
+}
+
+.ac-pass-tip__trigger:hover,
+.ac-pass-tip__help.is-open .ac-pass-tip__trigger {
+  color: #18181b !important;
+  border-color: #18181b !important;
+  background: #f4f4f5 !important;
+}
+
+.ac-pass-tip__popover {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  width: 295px;
+  max-width: 100%;
+  box-sizing: border-box;
+  padding: 10px 12px;
+  border-radius: 9px;
+  background: #18181b;
+  color: #f4f4f5 !important;
+  font-size: 12px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  text-align: right;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
+  z-index: 40;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  pointer-events: none;
+  transition: opacity 160ms ease, transform 160ms ease, visibility 160ms ease;
+}
+
+.ac-pass-tip__help:hover .ac-pass-tip__popover,
+.ac-pass-tip__help:focus-within .ac-pass-tip__popover,
+.ac-pass-tip__help.is-open .ac-pass-tip__popover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .user-register-form .form-actions input[type="submit"],
-  .user-login-form a.register-button {
+  .user-login-form a.register-button,
+  .ac-pass-tip__popover {
     transition-duration: 0.01ms !important;
   }
 }
