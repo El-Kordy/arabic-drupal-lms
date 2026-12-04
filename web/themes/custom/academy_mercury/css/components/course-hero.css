@@ -269,7 +269,7 @@ body.academy-lms-course-page .ac-course-shell {
   overflow: visible !important;
 }
 
-@media (max-width: 479px) {
+@container course-main (max-width: 450px) {
   .ac-card.ac-course-hero {
     padding-inline: 0.9rem !important;
   }
@@ -356,13 +356,6 @@ body.academy-lms-course-page .ac-course-hero__body {
   display: flex;
   flex-direction: column;
   min-width: 0;
-}
-
-.ac-course-hero__desc-label {
-  font-size: 0.75rem;
-  font-weight: 700;
-  color: var(--ac-ink-muted);
-  margin-bottom: 0.25rem;
 }
 
 .ac-course-hero__desc {
@@ -488,32 +481,14 @@ body.academy-lms-course-page .ac-course-hero__body {
   margin-bottom: 0.25rem;
 }
 
-.ac-course-actions {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  padding: 0.35rem 0;
-  margin-right: auto;
-}
-
 .ac-course-hero__icon-bar .ac-course-actions {
   display: flex !important;
   align-items: center !important;
   justify-content: flex-end !important;
   width: 100% !important;
   margin: 0 !important;
-  padding-inline: 0 !important;
+  padding: 0.35rem 0 !important;
   gap: 0.35rem;
-}
-
-.ac-course-tabs__actions,
-.ac-course-actions__icons,
-.ac-icon-actions {
-  display: inline-flex !important;
-  flex-wrap: nowrap !important;
-  align-items: center !important;
-  gap: 0.25rem !important;
-  flex-shrink: 0 !important;
 }
 
 /* 5-Star Rating (RTL dual-layer SVG half-star fill) */
@@ -685,23 +660,6 @@ body.academy-lms-course-page .ac-course-hero__body {
   color: #b91c1c;
 }
 
-.ac-course-rating__change-btn {
-  border: 0;
-  background: transparent;
-  padding: 0;
-  margin: 0;
-  font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ac-ink);
-  text-decoration: underline;
-  cursor: pointer;
-}
-
-.ac-course-rating__change-btn:hover {
-  color: var(--ac-ink-soft);
-}
-
 /* Monochrome Action Icon Buttons */
 .ac-icon-action {
   display: inline-flex !important;
@@ -751,10 +709,9 @@ body.academy-lms-course-page .ac-course-hero__body {
   color: var(--ac-read-later-hover-ink) !important;
 }
 
-/* Mobile Polish #1: Clean 2-row stack on narrow phones (<=520px)
-   Row 1: Rating label + 5 stars (RTL right) | Row 2: 5 action icons (RTL left)
-   Share popover anchors to .ac-course-actions left edge so it never clips off-screen (320px–520px) */
-@media (max-width: 520px) {
+/* Clean 2-row stack when course card narrows (<=490px container):
+   Row 1: Rating label + 5 stars (RTL right) | Row 2: 5 action icons (RTL left) */
+@container course-main (max-width: 490px) {
   .ac-course-hero__icon-bar .ac-course-actions {
     position: relative;
     flex-wrap: wrap !important;
@@ -918,7 +875,7 @@ body.academy-lms-course-page .ac-course-hero__body {
   margin-bottom: 0.6rem;
 }
 
-@media (min-width: 520px) {
+@container course-main (min-width: 491px) {
   .ac-course-feedback-box__guest-row {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1118,34 +1075,21 @@ body.academy-lms-course-page .ac-course-hero__body {
 }
 
 .ac-course-hero .ac-progress {
-  display: flex !important;
-  flex-direction: row !important;
-  align-items: center !important;
   gap: 0.45rem !important;
-  width: 100% !important;
   max-width: none !important;
   margin: 0 !important;
 }
 
 .ac-course-hero .ac-progress__track {
-  flex: 1 1 auto !important;
-  width: auto !important;
-  max-width: none !important;
   height: 7px !important;
-  background: var(--ac-divider) !important;
-  border-radius: 999px !important;
-  overflow: hidden;
+  max-width: none !important;
 }
 
 .ac-course-hero .ac-progress__pct {
   flex-shrink: 0;
-  font-family: "JetBrains Mono", "Inter", system-ui, -apple-system, sans-serif !important;
   font-variant-numeric: tabular-nums !important;
   font-size: 0.8rem !important;
-  font-weight: 700 !important;
-  color: var(--ac-ink) !important;
   min-width: auto !important;
-  width: auto !important;
   padding: 0 !important;
   margin: 0 !important;
   line-height: 1 !important;
@@ -1163,13 +1107,6 @@ body.academy-lms-course-page .ac-course-hero__body {
 
 .ac-course-hero__cta-primary {
   display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.ac-course-hero__buttons {
-  display: inline-flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: 0.5rem;
 }
@@ -1397,17 +1334,6 @@ body.academy-lms-course-page .ac-course-hero__body {
   text-decoration: none !important;
 }
 
-.ac-author-byline__dash {
-  color: #a1a1aa;
-  margin-inline: 0.1rem;
-}
-
-.ac-author-byline__date {
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--ac-ink-muted);
-}
-
 .ac-author-byline__bio {
   flex: none !important;
   width: 100% !important;
@@ -1588,15 +1514,6 @@ body.academy-lms-course-page .ac-course-hero__body {
 }
 
 
-
-.ac-author-actions__sep {
-  display: inline-block;
-  width: 1px;
-  height: 14px;
-  background: var(--ac-border);
-  margin: 0 0.15rem;
-  flex-shrink: 0;
-}
 
 /* Responsive Author Box (Container-Query Driven — Option 1: 2 Clean States)
    - <= 550px container (~<= 585px viewport, or 1024px desktop with AI drawer open):
