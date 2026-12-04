@@ -385,15 +385,32 @@
     var EMAIL_STRIP_RE = /[^A-Za-z0-9._%+\-@]/g;
 
     document.querySelectorAll('[data-ac-email-input], .user-register-form input[type="email"]').forEach(function (input) {
-      function sanitizeEmail() {
+      var formItem = input.closest('.form-item, .js-form-item') || input.parentElement;
+      var warn = formItem ? formItem.querySelector('.ac-email-warning') : null;
+      if (!warn) {
+        warn = document.createElement('div');
+        warn.className = 'ac-email-warning';
+        warn.setAttribute('role', 'alert');
+        warn.textContent = 'أنت تحاول الكتابة بالعربية';
+        warn.hidden = true;
+        input.insertAdjacentElement('afterend', warn);
+      }
+
+      function sanitizeEmail(showWarningOnArabic) {
         var raw = String(input.value || '');
+        var hadArabic = ARABIC_RE.test(raw);
         var clean = raw.replace(EMAIL_STRIP_RE, '');
         if (raw !== clean) {
           input.value = clean;
         }
+        if (showWarningOnArabic && hadArabic) {
+          warn.hidden = false;
+        } else if (showWarningOnArabic && clean.length > 0 && !hadArabic) {
+          warn.hidden = true;
+        }
       }
 
-      sanitizeEmail();
+      sanitizeEmail(false);
 
       if (input.dataset.acEmailBound) return;
       input.dataset.acEmailBound = '1';
@@ -402,14 +419,32 @@
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         var nav = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
         if (nav.indexOf(e.key) !== -1) return;
+        if (e.key && e.key.length === 1 && ARABIC_RE.test(e.key)) {
+          e.preventDefault();
+          warn.hidden = false;
+          return;
+        }
         if (!EMAIL_CHAR_RE.test(e.key)) {
           e.preventDefault();
+          return;
+        }
+        warn.hidden = true;
+      });
+
+      input.addEventListener('paste', function (e) {
+        var clip = e.clipboardData || window.clipboardData;
+        var pasted = clip ? clip.getData('text') : '';
+        if (pasted && ARABIC_RE.test(pasted)) {
+          warn.hidden = false;
         }
       });
 
-      input.addEventListener('input', sanitizeEmail);
-      input.addEventListener('change', sanitizeEmail);
-      input.addEventListener('blur', sanitizeEmail);
+      input.addEventListener('input', function () { sanitizeEmail(true); });
+      input.addEventListener('change', function () { sanitizeEmail(true); });
+      input.addEventListener('blur', function () {
+        sanitizeEmail(false);
+        warn.hidden = true;
+      });
     });
   }
 

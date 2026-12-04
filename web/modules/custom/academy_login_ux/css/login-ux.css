@@ -195,7 +195,8 @@ input[name="name"][dir="rtl"] {
   pointer-events: none !important;
 }
 
-.ac-caps-warning {
+.ac-caps-warning,
+.ac-email-warning {
   margin-top: 6px;
   font-size: 12px;
   font-weight: 600;
@@ -203,7 +204,8 @@ input[name="name"][dir="rtl"] {
   line-height: 1.4;
 }
 
-.ac-caps-warning[hidden] {
+.ac-caps-warning[hidden],
+.ac-email-warning[hidden] {
   display: none !important;
 }
 
@@ -417,6 +419,94 @@ input[name="name"][dir="rtl"] {
 .user-login-form a.register-button:focus-visible {
   outline: 2px solid #18181b !important;
   outline-offset: 2px !important;
+}
+
+/* 8. Terms & Privacy agreement row (checkbox on LEFT, Arabic text RTL on RIGHT) */
+.user-register-form .ac-terms-item {
+  display: flex !important;
+  flex-direction: row-reverse !important;
+  align-items: flex-start !important;
+  gap: 10px !important;
+  margin-block: 14px !important;
+}
+
+.user-register-form .ac-terms-item input[type="checkbox"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  flex: 0 0 19px !important;
+  width: 19px !important;
+  height: 19px !important;
+  min-width: 19px !important;
+  min-height: 19px !important;
+  margin: 2px 0 0 0 !important;
+  padding: 0 !important;
+  border-radius: 5px !important;
+  border: 1.5px solid #9ca3af !important;
+  background-color: #ffffff !important;
+  background-image: none !important;
+  box-shadow: none !important;
+  cursor: pointer !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+.user-register-form .ac-terms-item input[type="checkbox"]::before,
+.user-register-form .ac-terms-item input[type="checkbox"]::after {
+  display: none !important;
+  content: none !important;
+}
+
+.user-register-form .ac-terms-item input[type="checkbox"]:hover {
+  background-color: #e4e4e7 !important;
+  border-color: #71717a !important;
+  box-shadow: none !important;
+}
+
+.user-register-form .ac-terms-item input[type="checkbox"]:checked {
+  background-color: #18181b !important;
+  border-color: #18181b !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.8' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 13px 13px !important;
+  box-shadow: none !important;
+}
+
+.user-register-form .ac-terms-item input[type="checkbox"]:checked:hover {
+  background-color: #71717a !important;
+  border-color: #52525b !important;
+  box-shadow: none !important;
+}
+
+.user-register-form .ac-terms-item input[type="checkbox"]:focus-visible {
+  outline: 2px solid #18181b !important;
+  outline-offset: 2px !important;
+}
+
+.user-register-form .ac-terms-item label {
+  flex: 1 1 auto !important;
+  margin: 0 !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+  color: #52525b !important;
+  text-align: right !important;
+  cursor: pointer !important;
+}
+
+.user-register-form .ac-terms-item label.form-required::after {
+  display: none !important;
+  content: none !important;
+}
+
+.user-register-form .ac-terms-item a {
+  color: #18181b !important;
+  font-weight: 600 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+}
+
+.user-register-form .ac-terms-item a:hover {
+  color: #000000 !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -344,6 +344,21 @@ function academy_login_ux_form_user_register_form_alter(array &$form, FormStateI
   if (isset($form['user_picture'])) {
     $form['user_picture']['#access'] = FALSE;
   }
+
+  $form['ac_terms_agree'] = [
+    '#type' => 'checkbox',
+    '#title' => t('بإنشاء حساب، فإنك توافق على <a href=":terms" target="_blank" rel="noopener">الشروط والأحكام</a> وتقرّ بأنك قد قرأت <a href=":privacy" target="_blank" rel="noopener">سياسة الخصوصية</a>.', [
+      ':terms' => '/terms',
+      ':privacy' => '/privacy',
+    ]),
+    '#required' => TRUE,
+    '#required_error' => t('يرجى الموافقة على الشروط والأحكام وسياسة الخصوصية للمتابعة.'),
+    '#weight' => 95,
+    '#wrapper_attributes' => [
+      'class' => ['ac-terms-item'],
+    ],
+  ];
+
   if (isset($form['actions']['submit'])) {
     $form['actions']['submit']['#value'] = t('إنشاء حساب جديد');
   }
