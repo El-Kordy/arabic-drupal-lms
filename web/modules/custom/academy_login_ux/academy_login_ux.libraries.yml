@@ -1,9 +1,9 @@
 login_ux:
-  version: 3.0.9
+  version: 3.1.2
   css:
     theme:
       'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap': { type: external, minified: true }
-      css/login-ux.css: {}
+      css/login-ux.css: { weight: 200 }
   js:
     js/country-codes.js: {}
     js/login-ux.js: {}

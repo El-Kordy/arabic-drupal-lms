@@ -214,6 +214,11 @@
   color: var(--ac-ink);
 }
 
+.ac-coffee-section-title--spaced {
+  display: block;
+  margin-bottom: 10px;
+}
+
 .ac-coffee-field label,
 .ac-coffee-field__label {
   display: block;

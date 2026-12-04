@@ -228,12 +228,12 @@
           '<div class="ac-coffee-amount-section">' +
             '<div class="ac-coffee-amount-grid">' +
               '<div>' +
-                '<div class="ac-coffee-section-title" style="margin-bottom:10px;">اختر حجم كوب القهوة</div>' +
+                '<div class="ac-coffee-section-title ac-coffee-section-title--spaced">اختر حجم كوب القهوة</div>' +
                 '<div class="ac-coffee-presets">' + presetsHtml + '</div>' +
               '</div>' +
               '<div class="ac-coffee-or">أو</div>' +
               '<div>' +
-                '<label for="ac-coffee-custom" class="ac-coffee-section-title" style="display:block;margin-bottom:10px;">اشترِ له عبوة قهوة (مبلغ مخصص)</label>' +
+                '<label for="ac-coffee-custom" class="ac-coffee-section-title ac-coffee-section-title--spaced">اشترِ له عبوة قهوة (مبلغ مخصص)</label>' +
                 '<div class="ac-coffee-custom-box" id="ac-coffee-custom-box">' +
                   '<input id="ac-coffee-custom" type="number" inputmode="numeric" min="100" step="10" placeholder="أدخل المبلغ (مثال: 150)" />' +
                   '<span class="ac-coffee-currency">ج.م</span>' +

@@ -1,5 +1,5 @@
 global:
-  version: 2.0.10
+  version: 2.0.11
   css:
     base:
       css/base/tokens.css: {}
@@ -29,7 +29,7 @@ global:
     - core/once
 
 design-system:
-  version: 1.0.0
+  version: 1.0.1
   css:
     component:
       css/components/design-system.css: {}

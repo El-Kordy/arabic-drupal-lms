@@ -69,14 +69,14 @@ final class DesignSystemController extends ControllerBase {
           <button type="button" class="ac-ds__icon-btn" aria-label="حفظ">★</button>
           <button type="button" class="ac-ds__icon-btn" aria-label="إعجاب">♥</button>
           <button type="button" class="ac-ds__icon-btn" aria-label="مشاركة">↗</button>
-          <button type="button" class="ac-author-follow-btn" style="height:36px;border-radius:9px;">متابعة المدرب</button>
-          <button type="button" class="ac-coffee-trigger" style="height:36px;border-radius:9px;">ادعمني بقهوة</button>
+          <button type="button" class="ac-author-follow-btn ac-ds__demo-btn">متابعة المدرب</button>
+          <button type="button" class="ac-coffee-trigger ac-ds__demo-btn">ادعمني بقهوة</button>
         </div>
         <div class="ac-ds__row">
-          <span class="ac-card__track ac-card__track--sage" style="margin:0;padding:6px 12px;border-radius:8px;">مسار لينكس</span>
-          <span class="ac-card__track ac-card__track--slate" style="margin:0;padding:6px 12px;border-radius:8px;">السحابة و Docker</span>
-          <span class="ac-card__track ac-card__track--lavender" style="margin:0;padding:6px 12px;border-radius:8px;">دروبال CMS</span>
-          <span class="ac-card__track ac-card__track--amber" style="margin:0;padding:6px 12px;border-radius:8px;">المختبرات</span>
+          <span class="ac-card__track ac-card__track--sage ac-ds__track-chip">مسار لينكس</span>
+          <span class="ac-card__track ac-card__track--slate ac-ds__track-chip">السحابة و Docker</span>
+          <span class="ac-card__track ac-card__track--lavender ac-ds__track-chip">دروبال CMS</span>
+          <span class="ac-card__track ac-card__track--amber ac-ds__track-chip">المختبرات</span>
         </div>
       </div>
 

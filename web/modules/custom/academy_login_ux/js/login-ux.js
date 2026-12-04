@@ -380,103 +380,59 @@
     });
   }
 
-  function enhancePictureWidget() {
-    var wrapper = document.querySelector('#edit-user-picture-wrapper');
-    if (!wrapper) return;
+  function bindEmailGuard() {
+    var EMAIL_CHAR_RE = /^[A-Za-z0-9._%+\-@]$/;
+    var EMAIL_STRIP_RE = /[^A-Za-z0-9._%+\-@]/g;
 
-    // Close Picture collapsible box by default on first render
-    var details = wrapper.querySelector('details.claro-details');
-    if (details && !details.dataset.acClosedInit) {
-      details.dataset.acClosedInit = '1';
-      details.removeAttribute('open');
-      var summary = details.querySelector('summary');
-      if (summary) summary.setAttribute('aria-expanded', 'false');
-    }
-
-    wrapper.querySelectorAll('summary, legend, label').forEach(function (el) {
-      var raw = (el.textContent || '').replace(/\*/g, '').trim();
-      if (/^picture$/i.test(raw)) el.textContent = 'الصورة الشخصية';
-      else if (/^add a new file$/i.test(raw)) el.textContent = 'أضف صورة شخصية.';
-    });
-
-    wrapper.querySelectorAll('input[type="submit"], button').forEach(function (btn) {
-      var val = (btn.value || btn.textContent || '').trim();
-      if (/^upload$/i.test(val)) {
-        if (btn.tagName === 'INPUT') btn.value = 'رفع الصورة';
-        else btn.textContent = 'رفع الصورة';
-      } else if (/^remove$/i.test(val)) {
-        if (btn.tagName === 'INPUT') btn.value = 'إزالة الصورة';
-        else btn.textContent = 'إزالة الصورة';
-      }
-    });
-
-    wrapper.querySelectorAll('.form-item__description, .description').forEach(function (desc) {
-      var txt = (desc.textContent || '').trim();
-      if (/virtual face|one file only|allowed types|2 mb limit|72x72/i.test(txt)) {
-        desc.innerHTML =
-          'صورتك الشخصية (اختياري).<br>' +
-          'ملف واحد فقط • الحد الأقصى 2 ميجابايت.<br>' +
-          'الصيغ المسموحة: png، gif، jpg، jpeg، webp.<br>' +
-          'يجب أن تكون أبعاد الصورة أكبر من <strong>72×72</strong> بكسل.';
-      }
-    });
-
-    wrapper.querySelectorAll('input[type="file"]').forEach(function (fileInput) {
-      if (fileInput.dataset.acFileWrapped) return;
-      fileInput.dataset.acFileWrapped = '1';
-      fileInput.classList.add('ac-file-native-hidden');
-
-      var bar = document.createElement('div');
-      bar.className = 'ac-file-picker';
-
-      var btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'ac-file-picker__btn';
-      btn.textContent = 'اختر صورة';
-
-      var nameSpan = document.createElement('span');
-      nameSpan.className = 'ac-file-picker__name';
-      nameSpan.textContent = 'لم يتم اختيار ملف';
-
-      btn.addEventListener('click', function () {
-        fileInput.click();
-      });
-
-      fileInput.addEventListener('change', function () {
-        if (fileInput.files && fileInput.files.length > 0) {
-          nameSpan.textContent = fileInput.files[0].name;
-        } else {
-          nameSpan.textContent = 'لم يتم اختيار ملف';
+    document.querySelectorAll('[data-ac-email-input], .user-register-form input[type="email"]').forEach(function (input) {
+      function sanitizeEmail() {
+        var raw = String(input.value || '');
+        var clean = raw.replace(EMAIL_STRIP_RE, '');
+        if (raw !== clean) {
+          input.value = clean;
         }
-      });
+      }
 
-      bar.appendChild(btn);
-      bar.appendChild(nameSpan);
-      fileInput.parentNode.insertBefore(bar, fileInput.nextSibling);
-    });
+      sanitizeEmail();
 
-    if (!wrapper.dataset.acObserverBound && window.MutationObserver) {
-      wrapper.dataset.acObserverBound = '1';
-      var obs = new MutationObserver(function () {
-        enhancePictureWidget();
-      });
-      obs.observe(wrapper, { childList: true, subtree: true });
-    }
-  }
-
-  function bindNamePartGuards() {
-    var NAME_ALLOWED_RE = /[\u0621-\u064A\u0660-\u0669\u06F0-\u06F9A-Za-z0-9]/g;
-    var NAME_CHAR_RE = /^[\u0621-\u064A\u0660-\u0669\u06F0-\u06F9A-Za-z0-9]$/;
-
-    document.querySelectorAll('[data-ac-name-part]').forEach(function (input) {
-      if (input.dataset.acNameBound) return;
-      input.dataset.acNameBound = '1';
-      input.maxLength = 10;
+      if (input.dataset.acEmailBound) return;
+      input.dataset.acEmailBound = '1';
 
       input.addEventListener('keydown', function (e) {
         if (e.ctrlKey || e.metaKey || e.altKey) return;
         var nav = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
         if (nav.indexOf(e.key) !== -1) return;
+        if (!EMAIL_CHAR_RE.test(e.key)) {
+          e.preventDefault();
+        }
+      });
+
+      input.addEventListener('input', sanitizeEmail);
+      input.addEventListener('change', sanitizeEmail);
+      input.addEventListener('blur', sanitizeEmail);
+    });
+  }
+
+  function bindNamePartGuards() {
+    var NAME_ALLOWED_RE = /[\u0621-\u064A\u0660-\u0669\u06F0-\u06F9A-Za-z0-9 ]/g;
+    var NAME_CHAR_RE = /^[\u0621-\u064A\u0660-\u0669\u06F0-\u06F9A-Za-z0-9 ]$/;
+
+    document.querySelectorAll('[data-ac-name-part]').forEach(function (input) {
+      if (input.dataset.acNameBound) return;
+      input.dataset.acNameBound = '1';
+      input.maxLength = 25;
+
+      input.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var nav = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+        if (nav.indexOf(e.key) !== -1) return;
+        if (e.key === ' ') {
+          var pos = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
+          if (pos === 0 || input.value.charAt(pos - 1) === ' ') {
+            e.preventDefault();
+          }
+          return;
+        }
         if (!NAME_CHAR_RE.test(e.key)) {
           e.preventDefault();
         }
@@ -484,8 +440,14 @@
 
       input.addEventListener('input', function () {
         var m = String(input.value || '').match(NAME_ALLOWED_RE);
-        var clean = m ? m.join('').slice(0, 10) : '';
+        var clean = m ? m.join('') : '';
+        clean = clean.replace(/^\s+/, '').replace(/\s{2,}/g, ' ').slice(0, 25);
         if (input.value !== clean) input.value = clean;
+      });
+
+      input.addEventListener('blur', function () {
+        var trimmed = String(input.value || '').trim();
+        if (input.value !== trimmed) input.value = trimmed;
       });
     });
   }
@@ -605,6 +567,7 @@
     });
 
     bindNamePartGuards();
+    bindEmailGuard();
     enhanceMobileSplitField();
 
     var path = window.location.pathname || '';
@@ -665,8 +628,6 @@
       else if (/back to login/i.test(raw)) a.textContent = 'العودة إلى تسجيل الدخول';
       else if (/^log\s*in$/i.test(raw)) a.textContent = 'تسجيل الدخول';
     });
-
-    enhancePictureWidget();
   }
 
   function runAll() {

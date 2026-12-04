@@ -3,3 +3,17 @@ services:
     class: Drupal\academy_login_ux\EventSubscriber\LoginFailedResponseSubscriber
     tags:
       - { name: event_subscriber }
+
+  academy_login_ux.auth_string_translator:
+    class: Drupal\Core\StringTranslation\Translator\StaticTranslation
+    arguments:
+      - ar:
+          '':
+            'Create new account': 'إنشاء حساب جديد'
+            'Log in': 'تسجيل الدخول'
+            'Reset your password': 'إعادة تعيين كلمة المرور'
+            'Already have an account? Log in': 'لديك حساب بالفعل؟ تسجيل الدخول'
+            'Forgot your password?': 'هل نسيت كلمة المرور؟'
+            'Back to login': 'العودة إلى تسجيل الدخول'
+    tags:
+      - { name: string_translator, priority: 40 }

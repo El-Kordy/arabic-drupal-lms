@@ -2,6 +2,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Core\Asset\AttachedAssetsInterface;
 use Drupal\Core\Form\FormStateInterface;
 
 /**
@@ -225,29 +226,46 @@ function _academy_login_ux_enhance_mobile_field(array &$form): void {
 }
 
 /**
- * Validates first/last name (letters & numbers, max 10 chars) and populates username.
+ * Enforces English/ASCII-only email format on registration.
+ */
+function _academy_login_ux_validate_register_email(array &$form, FormStateInterface $form_state): void {
+  $mail = trim((string) ($form_state->getValue('mail') ?? ''));
+  if ($mail === '') {
+    return;
+  }
+  $form_state->setValue('mail', $mail);
+  if (!preg_match('/^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/', $mail) || !filter_var($mail, FILTER_VALIDATE_EMAIL)) {
+    $form_state->setErrorByName('mail', t('يرجى إدخال بريد إلكتروني صحيح باللغة الإنجليزية فقط (مثل: name@example.com).'));
+  }
+}
+
+/**
+ * Validates first/last name (supports compound Arabic names, max 25 chars) and populates username.
  */
 function _academy_login_ux_validate_register_names(array &$form, FormStateInterface $form_state): void {
-  $first = trim((string) ($form_state->getValue(['field_first_name', 0, 'value']) ?? ''));
-  $last  = trim((string) ($form_state->getValue(['field_last_name', 0, 'value']) ?? ''));
+  $first = preg_replace('/\s+/u', ' ', trim((string) ($form_state->getValue(['field_first_name', 0, 'value']) ?? '')));
+  $last  = preg_replace('/\s+/u', ' ', trim((string) ($form_state->getValue(['field_last_name', 0, 'value']) ?? '')));
 
-  $pattern = '/^[\p{Arabic}A-Za-z0-9٠-٩۰-۹]+$/u';
+  $form_state->setValue(['field_first_name', 0, 'value'], $first);
+  $form_state->setValue(['field_last_name', 0, 'value'], $last);
+
+  $pattern = '/^[\p{Arabic}A-Za-z0-9٠-٩۰-۹]+(?: [\p{Arabic}A-Za-z0-9٠-٩۰-۹]+)*$/u';
 
   if ($first !== '') {
     if (!preg_match($pattern, $first)) {
-      $form_state->setErrorByName('field_first_name][0][value', t('الاسم الأول يقبل الحروف والأرقام فقط بدون مسافات أو رموز.'));
+      $form_state->setErrorByName('field_first_name][0][value', t('الاسم الأول يقبل الحروف والأرقام والمسافات فقط بدون رموز.'));
     }
-    elseif (mb_strlen($first, 'UTF-8') > 10) {
-      $form_state->setErrorByName('field_first_name][0][value', t('الحد الأقصى للاسم الأول هو 10 أحرف.'));
+    elseif (mb_strlen($first, 'UTF-8') > 25) {
+      $form_state->setErrorByName('field_first_name][0][value', t('الحد الأقصى للاسم الأول هو 25 حرفاً.'));
     }
   }
 
   if ($last !== '') {
     if (!preg_match($pattern, $last)) {
-      $form_state->setErrorByName('field_last_name][0][value', t('الاسم الأخير يقبل الحروف والأرقام فقط بدون مسافات أو رموز.'));
+      $form_state->setErrorByName('field_last_name][0][value', t('الاسم الأخير يقبل الحروف والأرقام والمسافات فقط بدون رموز.'));
     }
-    elseif (mb_strlen($last, 'UTF-8') > 10) {
-      $form_state->setErrorByName('field_last_name][0][value', t('الحد الأقصى للاسم الأخير هو 10 أحرف.'));
+    elseif (mb_strlen($last, 'UTF-8') > 25) {
+      $form_state->setErrorByName('field_last_name][0][value', t('الحد الأقصى للاسم الأخير هو 25 حرفاً.'));
     }
   }
 
@@ -274,8 +292,8 @@ function academy_login_ux_form_user_register_form_alter(array &$form, FormStateI
       if (isset($form[$fname]['widget'][0]['value'])) {
         $el = &$form[$fname]['widget'][0]['value'];
         $el['#title'] = t($label);
-        $el['#maxlength'] = 10;
-        $el['#attributes']['maxlength'] = '10';
+        $el['#maxlength'] = 25;
+        $el['#attributes']['maxlength'] = '25';
         $el['#attributes']['data-ac-name-part'] = '1';
         $el['#attributes']['data-ac-bidi'] = '1';
         $el['#attributes']['autocomplete'] = ($fname === 'field_first_name') ? 'given-name' : 'family-name';
@@ -304,7 +322,12 @@ function academy_login_ux_form_user_register_form_alter(array &$form, FormStateI
     $form['account']['mail']['#required'] = TRUE;
     $form['account']['mail']['#description'] = '';
     $form['account']['mail']['#attributes']['dir'] = 'ltr';
+    $form['account']['mail']['#attributes']['inputmode'] = 'email';
     $form['account']['mail']['#attributes']['autocomplete'] = 'email';
+    $form['account']['mail']['#attributes']['autocapitalize'] = 'none';
+    $form['account']['mail']['#attributes']['spellcheck'] = 'false';
+    $form['account']['mail']['#attributes']['placeholder'] = 'name@example.com';
+    $form['account']['mail']['#attributes']['data-ac-email-input'] = '1';
   }
 
   if (isset($form['account']['pass'])) {
@@ -315,12 +338,11 @@ function academy_login_ux_form_user_register_form_alter(array &$form, FormStateI
   }
 
   _academy_login_ux_enhance_mobile_field($form);
+  array_unshift($form['#validate'], '_academy_login_ux_validate_register_email');
   array_unshift($form['#validate'], '_academy_login_ux_validate_register_names');
 
-  if (isset($form['user_picture']['widget'][0])) {
-    $form['user_picture']['widget'][0]['#title'] = t('الصورة الشخصية');
-    $form['user_picture']['widget'][0]['#description'] = t('صورتك الشخصية (اختياري).');
-    $form['user_picture']['widget'][0]['#open'] = FALSE;
+  if (isset($form['user_picture'])) {
+    $form['user_picture']['#access'] = FALSE;
   }
   if (isset($form['actions']['submit'])) {
     $form['actions']['submit']['#value'] = t('إنشاء حساب جديد');
@@ -463,5 +485,18 @@ function academy_login_ux_editor_js_settings_alter(array &$settings): void {
       $lang['content'] = 'ar';
       $format['editorSettings']['config']['language'] = $lang;
     }
+  }
+}
+
+/**
+ * Implements hook_js_settings_alter().
+ *
+ * Localizes Drupal core's password confirmation status strings into Arabic.
+ */
+function academy_login_ux_js_settings_alter(array &$settings, AttachedAssetsInterface $assets): void {
+  if (isset($settings['password']) && is_array($settings['password'])) {
+    $settings['password']['confirmTitle'] = 'تطابق كلمة المرور:';
+    $settings['password']['confirmSuccess'] = 'متطابقة';
+    $settings['password']['confirmFailure'] = 'غير متطابقة';
   }
 }
