@@ -9,6 +9,13 @@ props:
       type: string
       description: 'The title of the course.'
       default: 'Default Course Title'
+    description:
+      type:
+        - string
+        - 'null'
+      title: 'Description'
+      description: 'Short summary displayed on the course card.'
+      default: null
     url:
       type: string
       description: 'The URL to the course canonical page.'
@@ -53,12 +60,4 @@ slots:
   start_link:
     title: 'Start Link'
     description: 'Rendered start link (lms:start_link component or empty).'
-assets:
-  css:
-    component:
-      course_card.css: {  }
-  image:
-    default_background:
-      path: images/course-card-default-background.svg
-      type: image/svg
 replaces: 'lms:course_card'

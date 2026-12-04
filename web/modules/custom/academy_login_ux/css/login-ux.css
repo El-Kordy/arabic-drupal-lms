@@ -79,6 +79,24 @@ body.gin-login,
   box-shadow: none !important;
 }
 
+/* Keep browser-autofilled auth inputs crisp white at rest, hover & focus */
+.page-wrapper .user-form-page input:-webkit-autofill,
+.page-wrapper .user-form-page input:-webkit-autofill:hover,
+.page-wrapper .user-form-page input:-webkit-autofill:focus,
+.page-wrapper .user-form-page input:-webkit-autofill:active,
+.user-form-page input:-webkit-autofill,
+.user-form-page input:-webkit-autofill:hover,
+.user-form-page input:-webkit-autofill:focus,
+.user-form-page input:-webkit-autofill:active,
+.user-form-page input:autofill {
+  -webkit-box-shadow: 0 0 0 1000px var(--ac-surface, #ffffff) inset !important;
+  box-shadow: 0 0 0 1000px var(--ac-surface, #ffffff) inset !important;
+  -webkit-text-fill-color: var(--ac-ink, #18181b) !important;
+  caret-color: var(--ac-ink, #18181b) !important;
+  background-color: var(--ac-surface, #ffffff) !important;
+  transition: background-color 99999s ease-in-out 0s !important;
+}
+
 /* 3. Smart LTR/RTL direction for auth inputs */
 input[type="password"][dir="ltr"],
 input[name="pass"][dir="ltr"],

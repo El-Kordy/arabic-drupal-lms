@@ -1,5 +1,7 @@
 <?php
 
+declare(strict_types=1);
+
 use Drupal\Core\Form\FormStateInterface;
 
 /**
@@ -44,9 +46,6 @@ function _academy_login_ux_get_flood_expiration(): int {
   return 0;
 }
 
-/**
- * Implements hook_page_attachments().
- */
 /**
  * Implements hook_form_user_login_form_alter().
  */
@@ -256,7 +255,8 @@ function _academy_login_ux_validate_register_names(array &$form, FormStateInterf
     $base = $first . ' ' . $last;
     $candidate = $base;
     $suffix = 2;
-    while (user_load_by_name($candidate)) {
+    $user_storage = \Drupal::entityTypeManager()->getStorage('user');
+    while (!empty($user_storage->loadByProperties(['name' => $candidate]))) {
       $candidate = $base . '_' . $suffix;
       $suffix++;
     }
@@ -373,18 +373,13 @@ function academy_login_ux_preprocess_page(array &$variables) {
 }
 
 /**
- * Implements hook_page_attachments().
- *
- * Loads Tajawal font for Arabic across the Gin backend dashboard & admin bar.
+ * Attaches auth UX assets and settings strictly to user auth & profile forms.
  */
-function _academy_login_ux_attach_login_page(array &$attachments) {
+function _academy_login_ux_attach_login_page(array &$attachments, bool $include_flood): void {
   $attachments['#attached']['library'][] = 'academy_login_ux/login_ux';
 
-  $route = \Drupal::routeMatch()->getRouteName();
-  $path = \Drupal::request()->getPathInfo();
   $flood_exp = 0;
-
-  if (in_array($route, ['user.login', 'user.pass', 'user.register'], TRUE) || str_starts_with($path, '/user')) {
+  if ($include_flood) {
     $attachments['#cache']['max-age'] = 0;
     $flood_exp = _academy_login_ux_get_flood_expiration();
   }
@@ -397,12 +392,36 @@ function _academy_login_ux_attach_login_page(array &$attachments) {
   ];
 }
 
+/**
+ * Implements hook_page_attachments().
+ *
+ * Scopes auth UX assets to user auth/profile routes and attaches Tajawal
+ * typography libraries across the Gin admin UI and admin toolbar.
+ */
 function academy_login_ux_page_attachments(array &$attachments): void {
-  // Restore original login/register/password page UX (Arabic strings, custom shwpd eye icon, Tajawal, flood timer)
-  _academy_login_ux_attach_login_page($attachments);
+  $route_name = \Drupal::routeMatch()->getRouteName();
+  $auth_routes = [
+    'user.login',
+    'user.pass',
+    'user.register',
+    'user.reset',
+    'user.reset.form',
+    'user.reset.login',
+  ];
+  $is_auth_route = in_array($route_name, $auth_routes, TRUE);
+  $is_user_edit = ($route_name === 'entity.user.edit_form');
+
+  if ($is_auth_route || $is_user_edit) {
+    _academy_login_ux_attach_login_page($attachments, $is_auth_route);
+  }
 
   $theme = \Drupal::theme()->getActiveTheme()->getName();
   $is_admin = ($theme === 'gin') || \Drupal::service('router.admin_context')->isAdminRoute();
+
+  if ($is_admin || $is_auth_route) {
+    $attachments['#attached']['library'][] = 'academy_login_ux/admin_tajawal';
+    return;
+  }
 
   $user = \Drupal::currentUser();
   $has_admin_bar = $user->isAuthenticated() && (
@@ -411,63 +430,9 @@ function academy_login_ux_page_attachments(array &$attachments): void {
     $user->hasPermission('access administration pages')
   );
 
-  $route_name = \Drupal::routeMatch()->getRouteName();
-  $is_auth_route = in_array($route_name, ['user.login', 'user.pass', 'user.register'], TRUE);
-
-  if (!$is_admin && !$has_admin_bar && !$is_auth_route) {
-    return;
+  if ($has_admin_bar) {
+    $attachments['#attached']['library'][] = 'academy_login_ux/admin_toolbar_tajawal';
   }
-
-  $attachments['#attached']['html_head'][] = [
-    [
-      '#tag' => 'link',
-      '#attributes' => [
-        'rel' => 'preconnect',
-        'href' => 'https://fonts.googleapis.com',
-      ],
-    ],
-    'academy_tajawal_preconnect_1',
-  ];
-  $attachments['#attached']['html_head'][] = [
-    [
-      '#tag' => 'link',
-      '#attributes' => [
-        'rel' => 'preconnect',
-        'href' => 'https://fonts.gstatic.com',
-        'crossorigin' => 'anonymous',
-      ],
-    ],
-    'academy_tajawal_preconnect_2',
-  ];
-  $attachments['#attached']['html_head'][] = [
-    [
-      '#tag' => 'link',
-      '#attributes' => [
-        'rel' => 'stylesheet',
-        'href' => 'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap',
-      ],
-    ],
-    'academy_tajawal_stylesheet',
-  ];
-
-  if ($is_admin || $is_auth_route) {
-    $css = "html:root, :root, body { --gin-font: Inter, Tajawal, -apple-system, BlinkMacSystemFont, sans-serif !important; --admin-toolbar-font-family: Inter, Tajawal, sans-serif !important; --drupal-admin-font-family: Inter, Tajawal, sans-serif !important; } "
-      . "html, body, html body table, html body th, html body td, html body a, html body p, html body li, html body span, html body label, html body h1, html body h2, html body h3, html body h4, html body input, html body select, html body textarea, html body button, html body .button, html body .admin-toolbar, html body .gin-secondary-toolbar, html body .ui-dialog, html body .ck-editor__editable { font-family: Inter, Tajawal, -apple-system, BlinkMacSystemFont, sans-serif !important; } "
-      . "html body code, html body pre, html body kbd, html body samp, html body .machine-name-value, html body .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important; } "
-      . "html[dir=rtl] h1, html[dir=rtl] h2, html[dir=rtl] h3, html[dir=rtl] .page-title, html[dir=rtl] .button, html[dir=rtl] label { letter-spacing: 0 !important; } .ck-editor__editable[contenteditable=true], .ck-content { direction: rtl !important; text-align: right !important; } .ck-editor__editable[contenteditable=true] pre, .ck-editor__editable[contenteditable=true] code, .ck-content pre, .ck-content code { direction: ltr !important; text-align: left !important; } input:-webkit-autofill, input:-webkit-autofill:hover, input:-webkit-autofill:focus, input:-webkit-autofill::first-line { font-family: Tajawal, Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; } .user-login-form, .user-login-form *, .user-pass, .user-pass *, .user-register-form, .user-register-form *, .gin-login, .gin-login * { font-family: Tajawal, Inter, -apple-system, BlinkMacSystemFont, sans-serif !important; }";
-  }
-  else {
-    $css = ".admin-toolbar, .admin-toolbar *, #toolbar-administration, #toolbar-administration *, .gin-secondary-toolbar, .gin-secondary-toolbar * { --admin-toolbar-font-family: Inter, Tajawal, sans-serif !important; --gin-font: Inter, Tajawal, sans-serif !important; font-family: Inter, Tajawal, sans-serif !important; }";
-  }
-
-  $attachments['#attached']['html_head'][] = [
-    [
-      '#tag' => 'style',
-      '#attributes' => ['id' => 'academy-admin-tajawal-style'],
-      '#value' => $css,
-    ],
-    'academy_tajawal_inline_style',
-  ];
 }
 
 /**
