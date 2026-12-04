@@ -1,4 +1,8 @@
-/* Apply Tajawal font across Gin Login & login error pages */
+/* ==========================================================================
+   Academy Login UX — Clean Consolidated Auth Stylesheet
+   ========================================================================== */
+
+/* 1. Typography & vertical rhythm across Login, Register & Password Reset */
 body.path-user,
 body.gin-login,
 .user-form-page,
@@ -7,24 +11,82 @@ body.gin-login,
 .user-login-form *,
 .user-pass,
 .user-pass *,
+.user-register-form,
+.user-register-form *,
 .messages--error,
 .messages--error * {
   font-family: "Tajawal", system-ui, -apple-system, sans-serif !important;
 }
 
-/* Remove helper text under username on login form */
+.user-form-page .form-item {
+  margin-block: 10px !important;
+}
+
 .user-login-form .form-item-name .description,
-.user-login-form .form-item-name .form-item__description {
+.user-login-form .form-item-name .form-item__description,
+.ac-legacy-username-hidden,
+.user-register-form .form-item--name {
   display: none !important;
 }
 
-/* Smart LTR/RTL direction for password & username fields */
+.ac-login-brand-logo {
+  display: inline-block !important;
+  height: 44px !important;
+  width: auto !important;
+  max-width: 180px !important;
+  object-fit: contain !important;
+  vertical-align: middle !important;
+}
+
+/* 2. Unified auth inputs matching .ac-qa-form__title-input (36px height, zero Gin outline/shadow) */
+.user-form-page :where(input[type="text"], input[type="email"], input[type="password"], input[type="tel"]):where(:not(.ac-country-picker__search):not(.ac-mobile-source-hidden)) {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  padding: 0 0.85rem !important;
+  border-radius: 9px !important;
+  border: 1px solid var(--ac-border, #e5e7eb) !important;
+  background: var(--ac-surface, #ffffff) !important;
+  color: var(--ac-ink, #18181b) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition: border-color 0.15s ease !important;
+}
+
+.user-form-page input:not([type="file"]):not([type="submit"]):not([type="hidden"]):not(.ac-country-picker__search)::placeholder {
+  color: #a1a1aa !important;
+  opacity: 1 !important;
+  font-size: 0.78rem !important;
+  font-weight: 400 !important;
+}
+
+.user-form-page input:not([type="file"]):not([type="submit"]):not([type="hidden"]):not(.ac-country-picker__search):focus,
+.user-form-page .form-element:not([type="file"]):not([type="submit"]):focus {
+  border-color: var(--ac-ink, #18181b) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+.user-form-page .form-element:active,
+.page-wrapper .user-form-page *:focus,
+.ui-dialog .user-form-page *:focus,
+.user-form-page *:focus,
+.user-form-page *:focus-visible {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* 3. Smart LTR/RTL direction for auth inputs */
 input[type="password"][dir="ltr"],
 input[name="pass"][dir="ltr"],
 input[name^="pass["][dir="ltr"],
-#edit-pass[dir="ltr"],
+input#edit-pass[dir="ltr"],
 #edit-name[dir="ltr"],
-input[name="name"][dir="ltr"] {
+input[name="name"][dir="ltr"],
+.user-register-form input[type="email"] {
   direction: ltr !important;
   text-align: left !important;
   unicode-bidi: embed !important;
@@ -33,7 +95,7 @@ input[name="name"][dir="ltr"] {
 input[type="password"][dir="rtl"],
 input[name="pass"][dir="rtl"],
 input[name^="pass["][dir="rtl"],
-#edit-pass[dir="rtl"],
+input#edit-pass[dir="rtl"],
 #edit-name[dir="rtl"],
 input[name="name"][dir="rtl"] {
   direction: rtl !important;
@@ -41,25 +103,37 @@ input[name="name"][dir="rtl"] {
   unicode-bidi: embed !important;
 }
 
-/* Keep sleek 16px SVG password toggle cleanly INSIDE the password input */
+/* 4. First Name + Last Name 2-column row */
+.ac-name-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  width: 100% !important;
+}
+
+.ac-name-row .field--type-string,
+.ac-name-row .form-item {
+  min-width: 0 !important;
+}
+
+/* 5. Password field wrapper, 16px SVG eye toggle & Arabic Caps Lock warning */
 .ac-pass-field-wrap {
   position: relative !important;
   display: block !important;
   width: 100% !important;
 }
 
-.ac-pass-field-wrap > input[type="password"],
-.ac-pass-field-wrap > input[name="pass"],
-.ac-pass-field-wrap > #edit-pass {
-  width: 100% !important;
-  box-sizing: border-box !important;
-  padding-left: 46px !important;
-  padding-right: 16px !important;
+.user-form-page .password-confirm {
+  max-inline-size: 100% !important;
 }
 
-.ac-pass-field-wrap .shwpd,
-.form-item-pass .shwpd,
-.form-type-password .shwpd {
+.user-form-page .ac-pass-field-wrap > input {
+  width: 100% !important;
+  box-sizing: border-box !important;
+  padding: 0 0.85rem 0 46px !important;
+}
+
+.ac-pass-field-wrap .shwpd {
   position: absolute !important;
   top: 50% !important;
   left: 10px !important;
@@ -79,7 +153,7 @@ input[name="name"][dir="rtl"] {
   background: transparent !important;
   background-image: none !important;
   border: 0 !important;
-  color: #71717A !important;
+  color: #71717a !important;
   z-index: 5 !important;
   cursor: pointer !important;
   transition: color 150ms ease, background-color 150ms ease !important;
@@ -92,8 +166,8 @@ input[name="name"][dir="rtl"] {
 }
 
 .ac-pass-field-wrap .shwpd:hover {
-  color: #18181B !important;
-  background-color: #F4F4F5 !important;
+  color: #18181b !important;
+  background-color: #f4f4f5 !important;
 }
 
 .ac-pass-field-wrap .shwpd svg {
@@ -103,12 +177,287 @@ input[name="name"][dir="rtl"] {
   pointer-events: none !important;
 }
 
-/* Custom black transparent navbar logo on Gin Login & Login Failed pages */
-.ac-login-brand-logo {
-  display: inline-block !important;
-  height: 44px !important;
-  width: auto !important;
-  max-width: 180px !important;
-  object-fit: contain !important;
-  vertical-align: middle !important;
+.ac-caps-warning {
+  margin-top: 6px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  color: #b91c1c !important;
+  line-height: 1.4 !important;
+}
+
+.ac-caps-warning[hidden] {
+  display: none !important;
+}
+
+/* 6. Split Mobile Input: Flag + Dial Picker (LEFT) + Numeric Local Input (RIGHT) */
+.ac-mobile-source-hidden {
+  display: none !important;
+}
+
+.ac-mobile-row {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  direction: ltr !important;
+}
+
+.ac-country-picker {
+  position: relative !important;
+  flex: 0 0 auto !important;
+  height: 36px !important;
+  min-height: 36px !important;
+}
+
+.ac-country-picker__trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  min-width: 100px !important;
+  padding: 0 0.7rem !important;
+  border: 1px solid var(--ac-border, #e5e7eb) !important;
+  border-radius: 9px !important;
+  background: var(--ac-surface, #ffffff) !important;
+  color: var(--ac-ink, #18181b) !important;
+  font-size: 0.82rem !important;
+  font-weight: 500 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: border-color 0.15s ease, background-color 0.15s ease !important;
+}
+
+.ac-country-picker__trigger:hover {
+  border-color: #18181b !important;
+  background: #f4f5f5 !important;
+}
+
+.ac-country-picker__flag {
+  font-size: 17px !important;
+  line-height: 1 !important;
+}
+
+.ac-country-picker__dial {
+  font-variant-numeric: tabular-nums !important;
+  letter-spacing: 0 !important;
+}
+
+.ac-country-picker__caret {
+  font-size: 11px !important;
+  opacity: 0.65 !important;
+}
+
+.ac-country-picker__panel {
+  position: absolute !important;
+  top: calc(100% + 6px) !important;
+  left: 0 !important;
+  width: 280px !important;
+  max-width: calc(100vw - 32px) !important;
+  background: #ffffff !important;
+  border: 1px solid #d4d4d8 !important;
+  border-radius: 10px !important;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14) !important;
+  z-index: 9999 !important;
+  overflow: hidden !important;
+}
+
+.ac-country-picker__panel[hidden] {
+  display: none !important;
+}
+
+.ac-country-picker__search {
+  display: block !important;
+  width: 100% !important;
+  height: 38px !important;
+  min-height: 38px !important;
+  box-sizing: border-box !important;
+  padding: 0 12px !important;
+  border: 0 !important;
+  border-bottom: 1px solid #e4e4e7 !important;
+  border-radius: 0 !important;
+  background: #fafafa !important;
+  color: #18181b !important;
+  font-size: 13px !important;
+}
+
+.ac-country-picker__list {
+  max-height: 240px !important;
+  overflow-y: auto !important;
+  padding: 4px !important;
+}
+
+.ac-country-picker__divider {
+  padding: 6px 10px 4px !important;
+  margin-top: 4px !important;
+  border-top: 1px solid #e4e4e7 !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  color: #71717a !important;
+}
+
+.ac-country-picker__option {
+  display: flex !important;
+  align-items: center !important;
+  gap: 8px !important;
+  width: 100% !important;
+  padding: 8px 10px !important;
+  border: 0 !important;
+  border-radius: 7px !important;
+  background: transparent !important;
+  color: #18181b !important;
+  font-size: 13.5px !important;
+  text-align: right !important;
+  cursor: pointer !important;
+  transition: background-color 120ms ease !important;
+}
+
+.ac-country-picker__option:hover,
+.ac-country-picker__option.is-selected {
+  background: #f4f5f5 !important;
+}
+
+.ac-country-picker__option.is-selected {
+  font-weight: 700 !important;
+}
+
+.ac-country-picker__opt-flag {
+  font-size: 17px !important;
+  line-height: 1 !important;
+  flex: 0 0 auto !important;
+}
+
+.ac-country-picker__opt-name {
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+}
+
+.ac-country-picker__opt-dial {
+  flex: 0 0 auto !important;
+  font-size: 12.5px !important;
+  color: #52525b !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+.ac-country-picker__empty {
+  padding: 14px 10px !important;
+  text-align: center !important;
+  font-size: 13px !important;
+  color: #71717a !important;
+}
+
+.ac-mobile-local {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  height: 36px !important;
+  min-height: 36px !important;
+  margin-block: 0 !important;
+  direction: ltr !important;
+  text-align: left !important;
+  font-variant-numeric: tabular-nums !important;
+}
+
+/* 7. Custom Arabic File Picker over native file input */
+.ac-file-native-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+}
+
+.ac-file-picker {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  flex-wrap: wrap !important;
+  padding: 6px 10px !important;
+  border: 1px solid var(--gin-border-color-form-element, #d4d4d8) !important;
+  border-radius: var(--gin-border-m, 8px) !important;
+  background: var(--gin-bg-input, #ffffff) !important;
+}
+
+.ac-file-picker__btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 6px 14px !important;
+  border: 1px solid #d4d4d8 !important;
+  border-radius: 7px !important;
+  background: #f4f5f5 !important;
+  color: #18181b !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  white-space: nowrap !important;
+  transition: background-color 150ms ease, border-color 150ms ease !important;
+}
+
+.ac-file-picker__btn:hover {
+  background: #e4e4e7 !important;
+  border-color: #18181b !important;
+}
+
+.ac-file-picker__name {
+  font-size: 13px !important;
+  color: #52525b !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  white-space: nowrap !important;
+  max-width: 100% !important;
+}
+
+/* 8. .btn-sweep style & 550ms right-to-left sweep animation for إنشاء حساب جديد */
+.user-register-form .form-actions input[type="submit"],
+.user-login-form a.register-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 14px 20px 12px 20px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  color: #0f172a !important;
+  background-color: #f2f2f2 !important;
+  background-image: linear-gradient(to left, #18181b 50%, #f2f2f2 50%) !important;
+  background-size: 200% 100% !important;
+  background-position: 0% 0% !important;
+  box-shadow: none !important;
+  transition: background-position 550ms cubic-bezier(0.22, 1, 0.36, 1), color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.user-register-form .form-actions input[type="submit"]:hover,
+.user-register-form .form-actions input[type="submit"]:focus-visible,
+.user-register-form .form-actions input[type="submit"]:active,
+.user-login-form a.register-button:hover,
+.user-login-form a.register-button:focus-visible,
+.user-login-form a.register-button:active {
+  background-position: 100% 0% !important;
+  color: #ffffff !important;
+}
+
+.user-register-form .form-actions input[type="submit"]:focus-visible,
+.user-login-form a.register-button:focus-visible {
+  outline: 2px solid #18181b !important;
+  outline-offset: 2px !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .user-register-form .form-actions input[type="submit"],
+  .user-login-form a.register-button {
+    transition-duration: 0.01ms !important;
+  }
 }

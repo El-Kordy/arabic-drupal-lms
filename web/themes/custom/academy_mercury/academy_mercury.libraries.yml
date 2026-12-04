@@ -1,5 +1,5 @@
 global:
-  version: 2.0.0
+  version: 2.0.6
   css:
     base:
       css/base/tokens.css: {}
@@ -27,3 +27,9 @@ global:
   dependencies:
     - core/drupal
     - core/once
+
+design-system:
+  version: 1.0.0
+  css:
+    component:
+      css/components/design-system.css: {}

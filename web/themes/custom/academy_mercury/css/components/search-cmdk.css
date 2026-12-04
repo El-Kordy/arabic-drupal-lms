@@ -25,7 +25,7 @@
   width: 100%;
   max-width: 580px;
   background: var(--ac-surface);
-  border: 1px solid #e4e4e7;
+  border: 1px solid var(--ac-border);
   border-radius: 14px;
   overflow: hidden;
   direction: rtl;
@@ -38,7 +38,7 @@
   align-items: center;
   gap: 0.65rem;
   padding: 0.85rem 1rem;
-  border-bottom: 1px solid #e4e4e7;
+  border-bottom: 1px solid var(--ac-border);
 }
 
 .ac-cmdk__search-icon {
@@ -90,7 +90,7 @@
 }
 
 .ac-cmdk__close:hover {
-  background: #f4f4f5;
+  background: var(--ac-surface-subtle);
   color: var(--ac-ink);
 }
 
@@ -124,7 +124,7 @@
   padding: 0.6rem 0.7rem;
   border-radius: 8px;
   text-decoration: none;
-  color: #27272a;
+  color: var(--ac-ink-secondary);
   font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
@@ -138,7 +138,7 @@
 
 .ac-cmdk__item:hover,
 .ac-cmdk__item.is-active {
-  background-color: #f4f4f5;
+  background-color: var(--ac-surface-subtle);
   color: var(--ac-ink);
 }
 
@@ -183,8 +183,8 @@
   justify-content: space-between;
   gap: 0.75rem;
   padding: 0.6rem 1rem;
-  border-top: 1px solid #f4f4f5;
-  background: #fafafa;
+  border-top: 1px solid var(--ac-divider);
+  background: var(--ac-surface-muted);
   font-size: 0.74rem;
   color: var(--ac-ink-muted);
 }
@@ -200,7 +200,7 @@
   font-family: var(--ac-font-mono);
   font-size: 0.68rem;
   background: var(--ac-surface);
-  border: 1px solid #e4e4e7;
+  border: 1px solid var(--ac-border);
   border-radius: 4px;
   padding: 1px 5px;
   color: var(--ac-ink-soft);

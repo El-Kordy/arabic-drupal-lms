@@ -5,7 +5,7 @@ services:
     container_name: lms_drupal
     restart: unless-stopped
     ports:
-      - "127.0.0.1:${HTTP_PORT}:80"
+      - "${HTTP_PORT}:80"
     environment:
       DRUPAL_DB_TYPE: mysql
       DRUPAL_DB_HOST: mariadb

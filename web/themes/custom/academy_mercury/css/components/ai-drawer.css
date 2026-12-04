@@ -17,10 +17,10 @@
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.88);
+  background: var(--ac-nav-bg);
   backdrop-filter: blur(4px);
   -webkit-backdrop-filter: blur(4px);
-  color: #52525b;
+  color: var(--ac-ink-soft);
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 150ms ease, color 150ms ease;
@@ -28,12 +28,12 @@
 
 .ac-ai-drawer__close:hover,
 .ac-ai-drawer__close:focus-visible {
-  background: #f4f5f5;
-  color: #18181b;
+  background: var(--ac-hover-bg);
+  color: var(--ac-ink);
 }
 
 .ac-ai-drawer__close:focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid var(--ac-ink);
   outline-offset: 2px;
 }
 
@@ -70,9 +70,9 @@
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  background: #ffffff;
+  background: var(--ac-surface);
   scrollbar-width: thin;
-  scrollbar-color: #d4d4d8 transparent;
+  scrollbar-color: var(--ac-border-strong) transparent;
 }
 
 .ac-ai-drawer__body {
@@ -135,7 +135,7 @@
   font-size: 0.875rem;
   font-weight: 700;
   line-height: 1.6;
-  color: #18181b;
+  color: var(--ac-ink);
 }
 
 /* Minimalist vertical grouped quick prompts */
@@ -155,7 +155,7 @@
   margin: 0;
   font-size: 0.875rem;
   font-weight: 700;
-  color: #18181b;
+  color: var(--ac-ink);
 }
 
 .ac-ai-group__list {
@@ -173,7 +173,7 @@
   padding: 0.15rem 0;
   border: 0;
   background: transparent;
-  color: #71717a;
+  color: var(--ac-ink-muted);
   font-family: inherit;
   font-size: 0.84375rem;
   font-weight: 400;
@@ -185,11 +185,11 @@
 
 .ac-ai-prompt:hover,
 .ac-ai-prompt:focus-visible {
-  color: #18181b;
+  color: var(--ac-ink);
 }
 
 .ac-ai-prompt:focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid var(--ac-ink);
   outline-offset: 2px;
   border-radius: 4px;
 }
@@ -213,7 +213,7 @@
   padding-inline-start: 2.5rem;
   padding-inline-end: 0;
   padding-bottom: 0.5rem;
-  border-bottom: 1px solid #ececec;
+  border-bottom: 1px solid var(--ac-divider);
 }
 
 @media (min-width: 1024px) {
@@ -226,7 +226,7 @@
 .ac-ai-thread__label {
   font-size: 0.75rem;
   font-weight: 600;
-  color: #52525b;
+  color: var(--ac-ink-soft);
 }
 
 .ac-ai-thread__clear {
@@ -234,7 +234,7 @@
   border: 0;
   border-radius: 4px;
   background: transparent;
-  color: #71717a;
+  color: var(--ac-ink-muted);
   font-family: inherit;
   font-size: 0.75rem;
   font-weight: 500;
@@ -243,8 +243,8 @@
 }
 
 .ac-ai-thread__clear:hover {
-  color: #18181b;
-  background: #f4f5f5;
+  color: var(--ac-ink);
+  background: var(--ac-hover-bg);
 }
 
 .ac-ai-thread__list {
@@ -267,15 +267,15 @@
 }
 
 .ac-ai-drawer .ac-ai-msg--user {
-  background: #f4f5f5;
-  color: #18181b;
+  background: var(--ac-surface-subtle);
+  color: var(--ac-ink);
   border: 1px solid transparent;
 }
 
 .ac-ai-drawer .ac-ai-msg--assistant {
-  background: #ffffff;
-  color: #3f3f46;
-  border: 1px solid #e5e7eb;
+  background: var(--ac-surface);
+  color: var(--ac-ink-secondary);
+  border: 1px solid var(--ac-border);
 }
 
 /* Sticky bottom composer */
@@ -284,8 +284,8 @@
   flex-direction: column;
   gap: 0.625rem;
   padding: 0.75rem 1rem;
-  background: #ffffff;
-  border-top: 1px solid #ececec;
+  background: var(--ac-surface);
+  border-top: 1px solid var(--ac-divider);
   flex-shrink: 0;
 }
 
@@ -294,9 +294,10 @@
   width: 100%;
   min-height: 44px;
   max-height: 132px;
-  padding: 0;
+  padding: 0.65rem 0.875rem;
   margin: 0;
-  border: 0;
+  border: 1px solid var(--ac-border);
+  border-radius: 12px;
   outline: none;
   box-shadow: none;
   background: transparent;
@@ -304,7 +305,7 @@
   font-family: inherit;
   font-size: 1rem;
   line-height: 1.6;
-  color: #18181b;
+  color: var(--ac-ink);
   box-sizing: border-box;
 }
 
@@ -330,7 +331,7 @@
   align-items: center;
   gap: 0.35rem;
   font-size: 0.72rem;
-  color: #71717a;
+  color: var(--ac-ink-muted);
   user-select: none;
 }
 
@@ -345,13 +346,13 @@
   align-items: center;
   justify-content: center;
   padding: 0.1rem 0.35rem;
-  border: 1px solid #e5e7eb;
+  border: 1px solid var(--ac-border);
   border-radius: 4px;
-  background: #f4f5f5;
+  background: var(--ac-surface-subtle);
   font-family: "JetBrains Mono", ui-monospace, monospace;
   font-size: 0.625rem;
   line-height: 1.2;
-  color: #52525b;
+  color: var(--ac-ink-soft);
 }
 
 .ac-ai-drawer__send {
@@ -364,18 +365,18 @@
   padding: 0;
   border: 0;
   border-radius: 8px;
-  background: #18181b;
-  color: #ffffff;
+  background: var(--ac-ink);
+  color: var(--ac-on-ink);
   cursor: pointer;
   flex-shrink: 0;
   transition: background-color 150ms ease;
 }
 
 .ac-ai-drawer__send:hover {
-  background: #27272a;
+  background: var(--ac-ink-hover);
 }
 
 .ac-ai-drawer__send:focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid var(--ac-ink);
   outline-offset: 2px;
 }

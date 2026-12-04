@@ -1,27 +1,51 @@
 /**
  * @file
- * Academy Mercury — Design Tokens, Base Typography & Global Stage Rhythm.
+ * Academy Mercury — Design Tokens, Ubuntu 26.04 Yaru Dark Theme,
+ * Base Typography & Global Stage Rhythm.
  * Mobile-first RTL foundation for Drupal CMS 2.x LMS.
  */
 
 :root {
+  color-scheme: light;
+
   /* Layout & Geometry */
   --ac-nav-h: 60px;
   --ac-nav-card-gap: 26px;
   --ac-stage-max: 920px;
 
-  /* Surfaces & Borders */
+  /* Surfaces & Borders (Light) */
   --ac-canvas: #F4F5F5;
   --ac-surface: #FFFFFF;
+  --ac-surface-muted: #FAFAFA;
   --ac-surface-subtle: #F2F2F2;
+  --ac-nav-bg: rgba(255, 255, 255, 0.92);
   --ac-border: #E5E7EB;
+  --ac-border-strong: #D4D4D8;
   --ac-divider: #ECECEC;
+  --ac-hover-bg: #F4F5F5;
+  --ac-focus-border: #18181B;
+  --ac-focus-ring: 0 0 0 2px rgba(24, 24, 27, 0.12);
 
-  /* Typography & Ink */
+  /* Course Track Strips (Light) */
+  --ac-track-hero-bg: #F4EDFD;
+  --ac-track-hero-ink: #18181B;
+  --ac-track-sage-bg: #EAF2EC;
+  --ac-track-sage-ink: #264A34;
+  --ac-track-slate-bg: #EBF1F6;
+  --ac-track-slate-ink: #284057;
+  --ac-track-lavender-bg: #F0ECF9;
+  --ac-track-lavender-ink: #4A396E;
+  --ac-track-amber-bg: #F7EFE2;
+  --ac-track-amber-ink: #6B4B19;
+
+  /* Typography & Ink (Light) */
   --ac-ink: #18181B;
+  --ac-ink-hover: #27272A;
+  --ac-ink-secondary: #18181B;
   --ac-ink-soft: #52525B;
   --ac-ink-muted: #71717A;
   --ac-muted: #71717A;
+  --ac-on-ink: #FFFFFF;
   --ac-burger-color: #52525B;
   --ac-burger-hover: #27272A;
 
@@ -30,21 +54,264 @@
   --ac-font-ar: var(--ac-font-sans);
   --ac-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* Compatibility Aliases (used by remaining slices until fully tokenized) */
+  /* Compatibility Aliases */
   --ac-bg-canvas: var(--ac-canvas);
   --bg-canvas: var(--ac-canvas);
   --bg-surface: var(--ac-surface);
-  --border-card: #E2E8F0;
+  --border-card: var(--ac-border);
   --border-divider: var(--ac-divider);
-  --text-primary: #0F172A;
-  --text-secondary: #334155;
-  --text-muted: #64748B;
+  --text-primary: var(--ac-ink);
+  --text-secondary: var(--ac-ink-secondary);
+  --text-muted: var(--ac-ink-muted);
   --accent-blue: #2563EB;
-  --academy-code-bg: #0F172A;
+  --academy-code-bg: #181818;
   --academy-code-fg: #E2E8F0;
   --font-sans: var(--ac-font-sans);
   --font-heading: var(--ac-font-sans);
   --font-mono: var(--ac-font-mono);
+}
+
+/* Ubuntu 26.04 Yaru Dark / GTK4 Libadwaita Palette (Monochrome) */
+html[data-ac-theme="dark"] {
+  color-scheme: dark;
+
+  --ac-canvas: #1E1E1E;
+  --ac-surface: #2C2C2C;
+  --ac-surface-muted: #242424;
+  --ac-surface-subtle: #303030;
+  --ac-nav-bg: rgba(44, 44, 44, 0.92);
+  --ac-border: rgba(255, 255, 255, 0.11);
+  --ac-border-strong: rgba(255, 255, 255, 0.22);
+  --ac-divider: rgba(255, 255, 255, 0.08);
+  --ac-hover-bg: #353535;
+  --ac-focus-border: #ffffff38;
+  --ac-focus-ring: none;
+
+  /* Course Track Strips (Ubuntu 26.04 Yaru Dark) */
+  --ac-track-hero-bg: #2B2536;
+  --ac-track-hero-ink: #E9DDFC;
+  --ac-track-sage-bg: #1D2C22;
+  --ac-track-sage-ink: #9AD7B0;
+  --ac-track-slate-bg: #1E2933;
+  --ac-track-slate-ink: #A6C8E8;
+  --ac-track-lavender-bg: #2B2536;
+  --ac-track-lavender-ink: #D9C6FA;
+  --ac-track-amber-bg: #31281B;
+  --ac-track-amber-ink: #E8C589;
+
+  --ac-ink: #EEEEEE;
+  --ac-ink-hover: #FFFFFF;
+  --ac-ink-secondary: #D4D4D4;
+  --ac-ink-soft: #B8B8B8;
+  --ac-ink-muted: #9A9A9A;
+  --ac-muted: #9A9A9A;
+  --ac-on-ink: #18181B;
+  --ac-burger-color: #D4D4D4;
+  --ac-burger-hover: #FFFFFF;
+
+  --academy-code-bg: #161616;
+  --academy-code-fg: #E5E5E5;
+}
+
+/* Dark-mode refinement for tinted semantic badges & alerts */
+html[data-ac-theme="dark"] .ac-card__track--amber {
+  background: rgba(217, 119, 6, 0.16);
+  color: #FCD34D;
+  border-color: rgba(251, 191, 36, 0.24);
+}
+
+html[data-ac-theme="dark"] .ac-card__track--blue {
+  background: rgba(59, 130, 246, 0.16);
+  color: #93C5FD;
+  border-color: rgba(147, 197, 253, 0.24);
+}
+
+html[data-ac-theme="dark"] .ac-card__track--green {
+  background: rgba(34, 197, 94, 0.15);
+  color: #86EFAC;
+  border-color: rgba(134, 239, 172, 0.24);
+}
+
+html[data-ac-theme="dark"] .ac-card__track--purple {
+  background: rgba(168, 85, 247, 0.16);
+  color: #D8B4FE;
+  border-color: rgba(216, 180, 254, 0.24);
+}
+
+html[data-ac-theme="dark"] .ac-course-level-badge--beginner {
+  background: rgba(34, 197, 94, 0.14) !important;
+  color: #86EFAC !important;
+  border-color: rgba(134, 239, 172, 0.24) !important;
+}
+
+html[data-ac-theme="dark"] .ac-course-level-badge--intermediate {
+  background: rgba(245, 158, 11, 0.15) !important;
+  color: #FCD34D !important;
+  border-color: rgba(252, 211, 77, 0.24) !important;
+}
+
+html[data-ac-theme="dark"] .ac-course-level-badge--advanced {
+  background: rgba(239, 68, 68, 0.15) !important;
+  color: #FCA5A5 !important;
+  border-color: rgba(252, 165, 165, 0.24) !important;
+}
+
+html[data-ac-theme="dark"] .ac-guest-auth-alert,
+html[data-ac-theme="dark"] .ac-qa-auth-error,
+html[data-ac-theme="dark"] .ac-progress-toast.is-warning {
+  background: rgba(245, 158, 11, 0.12);
+  border-color: rgba(251, 191, 36, 0.28);
+  color: #FDE68A;
+}
+
+html[data-ac-theme="dark"] .ac-guest-auth-alert a,
+html[data-ac-theme="dark"] .ac-qa-auth-error a,
+html[data-ac-theme="dark"] .ac-progress-toast.is-warning a {
+  color: #FFFFFF;
+}
+
+html[data-ac-theme="dark"] .ac-rating-modal__thanks {
+  background: rgba(34, 197, 94, 0.14);
+  color: #86EFAC;
+}
+
+/* Dark-mode transparent logo inversion & footer hairline */
+html[data-ac-theme="dark"] .ac-topnav__logo-img,
+html[data-ac-theme="dark"] .ac-rating-modal__logo {
+  filter: brightness(0) invert(1);
+}
+
+html[data-ac-theme="dark"] .ac-footer {
+  border-top: 1px solid var(--ac-divider);
+}
+
+/* Flash-free Theme Toggle Icon Swap (Moon in Light Mode, Sun in Dark Mode) */
+#ac-theme-toggle .ac-icon-sun {
+  display: none !important;
+}
+
+#ac-theme-toggle .ac-icon-moon {
+  display: block !important;
+}
+
+html[data-ac-theme="dark"] #ac-theme-toggle .ac-icon-sun {
+  display: block !important;
+}
+
+html[data-ac-theme="dark"] #ac-theme-toggle .ac-icon-moon {
+  display: none !important;
+}
+
+/* Light Mode: original crisp monochrome #18181B focus border */
+:is(.ac-site-shell, .ac-ai-drawer, .ac-coffee-overlay, .ac-rating-modal, .ac-cmdk-dialog)
+  :is(input:not([type="checkbox"]):not([type="radio"]), textarea:not(.ac-ai-drawer__input), select):focus {
+  border-color: var(--ac-focus-border) !important;
+  box-shadow: var(--ac-focus-ring);
+  outline: none;
+}
+
+.ac-coffee-custom-box:focus-within,
+.ac-coffee-custom-box.is-active {
+  border-color: var(--ac-focus-border) !important;
+  box-shadow: var(--ac-focus-ring);
+}
+
+/* Light Mode: crisp #18181B for all prose <p> elements (keeps dark footer & green alerts intact) */
+html:not([data-ac-theme="dark"]) :is(.ac-main-stage, .ac-ai-drawer, .ac-coffee-overlay, .ac-rating-modal)
+  p:not(.ac-coffee-thanks):not(.ac-rating-modal__thanks) {
+  color: #18181B !important;
+}
+
+/* Mobile & Tablet (<1024px): crisp monochrome borders around all icon buttons */
+@media (max-width: 1023px) {
+  html:not([data-ac-theme="dark"]) :is(
+    .ac-nav-icon-btn,
+    .ac-search-trigger,
+    .ac-nav-ai-btn,
+    .ac-topnav__ai-btn,
+    .ac-burger-toggle,
+    .ac-author-follow-btn:not(.is-following),
+    .ac-author-like-btn,
+    .ac-author-social-btn,
+    .ac-coffee-trigger,
+    [data-ac-coffee-trigger],
+    .ac-course-action-btn,
+    .ac-ai-drawer__close,
+    .ac-ai-desktop-dock__btn,
+    .ac-ds__icon-btn
+  ) {
+    border: 1px solid #E5E7EB !important;
+  }
+
+  html[data-ac-theme="dark"] :is(
+    .ac-nav-icon-btn,
+    .ac-search-trigger,
+    .ac-nav-ai-btn,
+    .ac-topnav__ai-btn,
+    .ac-burger-toggle,
+    .ac-author-follow-btn:not(.is-following),
+    .ac-author-like-btn,
+    .ac-author-social-btn,
+    .ac-coffee-trigger,
+    [data-ac-coffee-trigger],
+    .ac-course-action-btn,
+    .ac-ai-drawer__close,
+    .ac-ai-desktop-dock__btn,
+    .ac-ds__icon-btn
+  ) {
+    border: 1px solid #ffffff38 !important;
+  }
+}
+
+/* Reserve 1px border on borderless icon buttons so dark-mode border never shifts layout */
+html[data-ac-theme="dark"] :is(
+  .ac-nav-icon-btn,
+  .ac-search-trigger,
+  .ac-nav-ai-btn,
+  .ac-topnav__ai-btn,
+  .ac-burger-toggle,
+  .ac-author-social-btn,
+  .ac-ai-drawer__close,
+  .ac-ai-desktop-dock__btn
+) {
+  border: 1px solid transparent;
+}
+
+/* Dark Mode: unified #353535 fill & #ffffff38 border on hover, active, focus, focus-visible */
+html[data-ac-theme="dark"] :is(.ac-site-shell, .ac-ai-drawer, .ac-coffee-overlay, .ac-rating-modal, .ac-cmdk-dialog)
+  :is(input:not([type="checkbox"]):not([type="radio"]), textarea, select):is(:hover, :active, :focus, :focus-visible),
+html[data-ac-theme="dark"] .ac-coffee-custom-box:is(:hover, :active, :focus-within, .is-active),
+html[data-ac-theme="dark"] :is(
+  .ac-nav-icon-btn,
+  .ac-search-trigger,
+  .ac-nav-ai-btn,
+  .ac-topnav__ai-btn,
+  .ac-burger-toggle,
+  .ac-author-follow-btn:not(.is-following),
+  .ac-author-like-btn,
+  .ac-author-social-btn,
+  .ac-coffee-trigger,
+  [data-ac-coffee-trigger],
+  .ac-course-action-btn,
+  .ac-rating-modal__submit,
+  .ac-rating-modal__help-btn,
+  .ac-coffee-preset:not(.is-active),
+  .ac-ai-drawer__close,
+  .ac-ai-desktop-dock__btn,
+  .ac-ds__icon-btn
+):is(:hover, :active, :focus, :focus-visible) {
+  background-color: #353535 !important;
+  border-color: #ffffff38 !important;
+  box-shadow: none !important;
+  outline: none;
+}
+
+/* Keep borderless inner amount input clean inside .ac-coffee-custom-box */
+.ac-coffee-custom-box input:is(:hover, :active, :focus, :focus-visible),
+html[data-ac-theme="dark"] .ac-coffee-custom-box input:is(:hover, :active, :focus, :focus-visible) {
+  background-color: transparent !important;
+  border-color: transparent !important;
+  box-shadow: none !important;
 }
 
 /* Keep browser viewport scrollbar on the RIGHT edge while body renders Arabic RTL */
@@ -60,6 +327,19 @@ body {
   background-color: var(--ac-canvas);
   color: var(--ac-ink);
   margin: 0;
+}
+
+/* Smooth synchronized Light <-> Dark cross-fade (zero half-dark/half-light lag) */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 220ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.ac-theme-switching *,
+html.ac-theme-switching *::before,
+html.ac-theme-switching *::after {
+  transition: none !important;
 }
 
 html,
@@ -172,12 +452,12 @@ a.ac-btn[href*="/user/login"],
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #F2F2F2 !important;
-  background-image: linear-gradient(#18181B, #18181B) !important;
+  background-color: var(--ac-surface-subtle) !important;
+  background-image: linear-gradient(var(--ac-ink), var(--ac-ink)) !important;
   background-repeat: no-repeat !important;
   background-position: right center !important;
   background-size: 0% 100% !important;
-  color: #0F172A !important;
+  color: var(--ac-ink) !important;
   border: 0 !important;
   border-radius: 8px !important;
   font-size: 14px !important;
@@ -204,12 +484,13 @@ a.ac-btn[href*="/user/login"]:active,
 .user-login-form .form-submit:hover,
 .user-login-form .form-submit:focus-visible,
 .user-login-form .form-submit:active {
-  background-color: #F2F2F2 !important;
+  background-color: var(--ac-surface-subtle) !important;
   background-size: 100% 100% !important;
-  color: #FFFFFF !important;
+  color: var(--ac-on-ink) !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  body,
   .ac-course-hero__cta-primary .ac-btn-primary,
   a.ac-btn-primary[href*="/user/login"],
   a.ac-btn[href*="/user/login"],

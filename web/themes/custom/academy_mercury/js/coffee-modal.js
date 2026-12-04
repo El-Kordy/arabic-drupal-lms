@@ -193,23 +193,6 @@
               '<h3 class="ac-coffee-instructor__name" id="ac-coffee-instructor-name">المحاضر</h3>' +
               '<p class="ac-coffee-instructor__role">محاضر لينكس وإدارة الخوادم</p>' +
               '<p class="ac-coffee-instructor__blurb">مساهمتك البسيطة تشجّع المحاضر على إعداد المزيد من الدروس العملية المجانية وتحديث المحتوى باستمرار.</p>' +
-              '<div class="ac-coffee-tags">' +
-                '<div class="ac-coffee-tags__row" dir="ltr">' +
-                  '<span class="ac-coffee-tag--group">DevOps</span>' +
-                  '<span class="ac-coffee-tag--group">Sysadmin</span>' +
-                  '<span class="ac-coffee-tag--group">AWS Cloud Practitioner</span>' +
-                '</div>' +
-                '<div class="ac-coffee-tags__row" dir="ltr">' +
-                  '<span class="ac-coffee-tag--skill">Linux</span>' +
-                  '<span class="ac-coffee-tag--skill">Git</span>' +
-                  '<span class="ac-coffee-tag--skill">Bash</span>' +
-                  '<span class="ac-coffee-tag--skill">Docker</span>' +
-                '</div>' +
-              '</div>' +
-              '<div class="ac-coffee-instructor__actions">' +
-                '<a id="ac-coffee-profile-link" href="#" class="ac-coffee-btn-outline">ملف المحاضر</a>' +
-                '<button type="button" class="ac-coffee-btn-outline" data-ac-coffee-close>دورات المحاضر</button>' +
-              '</div>' +
             '</div>' +
             '<div class="ac-coffee-details">' +
               '<h3 class="ac-coffee-section-title">تفاصيل الدعم</h3>' +
@@ -380,12 +363,10 @@
     var titleEl = overlay.querySelector('#ac-coffee-title');
     var nameEl = overlay.querySelector('#ac-coffee-instructor-name');
     var avatarEl = overlay.querySelector('#ac-coffee-avatar');
-    var profileLink = overlay.querySelector('#ac-coffee-profile-link');
     var guestWrap = overlay.querySelector('#ac-coffee-guest-name-wrap');
 
     titleEl.textContent = 'هل تود شراء كوب قهوة للمحاضر (' + state.author.name + ')؟';
     nameEl.textContent = state.author.name;
-    if (profileLink) profileLink.setAttribute('href', state.author.url || '#');
 
     avatarEl.textContent = '';
     if (state.author.avatar) {

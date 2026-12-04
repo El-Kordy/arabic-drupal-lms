@@ -71,6 +71,7 @@ function academy_login_ux_form_user_login_form_alter(array &$form, FormStateInte
   if (isset($form['actions']['submit'])) {
     $form['actions']['submit']['#value'] = t('تسجيل الدخول');
   }
+  $form['#after_build'][] = '_academy_login_ux_translate_gin_links';
 }
 
 /**
@@ -88,6 +89,268 @@ function academy_login_ux_form_user_pass_alter(array &$form, FormStateInterface 
 }
 
 /**
+ * Normalizes Arabic-Indic, Persian, and formatted phone numbers to ASCII digits.
+ */
+function _academy_login_ux_normalize_mobile(string $raw): string {
+  $digit_map = [
+    '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+    '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+    '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+    '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+  ];
+  $clean = strtr($raw, $digit_map);
+  $clean = preg_replace('/[\x{200E}\x{200F}\x{202A}-\x{202E}\x{2066}-\x{2069}\x{061C}\x{FEFF}]/u', '', $clean);
+  $clean = preg_replace('/[\s\-\.\(\)\/]+/u', '', $clean);
+  return trim((string) $clean);
+}
+
+/**
+ * Normalizes and validates the mobile number on registration & profile forms.
+ */
+function _academy_login_ux_translate_gin_links(array $form, FormStateInterface $form_state): array {
+  if (isset($form['more-links']['register_button']['#title'])) {
+    $form['more-links']['register_button']['#title'] = t('إنشاء حساب جديد');
+  }
+  if (isset($form['more-links']['forgot_password_link']['#title'])) {
+    $form['more-links']['forgot_password_link']['#title'] = t('هل نسيت كلمة المرور؟');
+  }
+  if (isset($form['more-links']['back_to_login_link']['#title'])) {
+    $form['more-links']['back_to_login_link']['#title'] = t('العودة إلى تسجيل الدخول');
+  }
+  if (isset($form['more-links']['login_link']['#title'])) {
+    $form['more-links']['login_link']['#title'] = t('لديك حساب بالفعل؟ تسجيل الدخول');
+  }
+  return $form;
+}
+
+function _academy_login_ux_validate_mobile_number(array &$form, FormStateInterface $form_state): void {
+  if (!$form_state->hasValue(['field_mobile_number', 0, 'value'])) {
+    return;
+  }
+  $raw = (string) $form_state->getValue(['field_mobile_number', 0, 'value']);
+  $normalized = _academy_login_ux_normalize_mobile($raw);
+
+  if ($normalized === '') {
+    $form_state->setValue(['field_mobile_number', 0, 'value'], '');
+    return;
+  }
+
+  if (!preg_match('/^\+?[0-9]+$/', $normalized)) {
+    $form_state->setErrorByName('field_mobile_number][0][value', t('يرجى إدخال رقم جوال صحيح بالأرقام فقط (عربية أو إنجليزية).'));
+    return;
+  }
+
+  // Country-specific local min/max checks after dial prefix (strip optional trunk 0)
+  $rules = [
+    '+20'  => [10, 10, TRUE],
+    '+966' => [9, 9, TRUE],
+    '+971' => [9, 9, TRUE],
+    '+965' => [8, 8, FALSE],
+    '+974' => [8, 8, FALSE],
+    '+973' => [8, 8, FALSE],
+    '+968' => [8, 8, FALSE],
+    '+962' => [9, 9, TRUE],
+    '+970' => [9, 9, TRUE],
+    '+961' => [7, 8, TRUE],
+    '+964' => [10, 10, TRUE],
+    '+963' => [9, 9, TRUE],
+    '+967' => [9, 9, TRUE],
+    '+212' => [9, 9, TRUE],
+    '+213' => [9, 9, TRUE],
+    '+216' => [8, 8, FALSE],
+    '+218' => [9, 9, TRUE],
+    '+249' => [9, 9, TRUE],
+    '+222' => [8, 8, FALSE],
+  ];
+
+  foreach ($rules as $dial => [$min, $max, $strip_zero]) {
+    if (str_starts_with($normalized, $dial)) {
+      $local = substr($normalized, strlen($dial));
+      if ($strip_zero && str_starts_with($local, '0') && strlen($local) > $min) {
+        $local = ltrim($local, '0');
+      }
+      $local_len = strlen($local);
+      if ($local_len < $min || $local_len > $max) {
+        $range = ($min === $max) ? (string) $min : ($min . ' إلى ' . $max);
+        $form_state->setErrorByName(
+          'field_mobile_number][0][value',
+          t('يرجى إدخال رقم جوال صحيح لكود الدولة @dial (@range أرقام).', ['@dial' => $dial, '@range' => $range])
+        );
+        return;
+      }
+      $form_state->setValue(['field_mobile_number', 0, 'value'], $dial . $local);
+      return;
+    }
+  }
+
+  $digits = ltrim($normalized, '+');
+  $len = strlen($digits);
+  if ($len < 8 || $len > 15) {
+    $form_state->setErrorByName('field_mobile_number][0][value', t('يرجى إدخال رقم جوال صحيح (بين 8 و15 رقماً).'));
+    return;
+  }
+
+  $form_state->setValue(['field_mobile_number', 0, 'value'], $normalized);
+}
+
+/**
+ * Translates password_confirm inner inputs cleanly server-side.
+ */
+function _academy_login_ux_process_password_confirm(array $element, FormStateInterface $form_state, array &$complete_form): array {
+  if (isset($element['pass1'])) {
+    $element['pass1']['#title'] = t('كلمة المرور');
+    $element['pass1']['#attributes']['data-ac-bidi'] = '1';
+  }
+  if (isset($element['pass2'])) {
+    $element['pass2']['#title'] = t('تأكيد كلمة المرور');
+    $element['pass2']['#attributes']['data-ac-bidi'] = '1';
+  }
+  return $element;
+}
+
+/**
+ * Enhances field_mobile_number input attributes and validation.
+ */
+function _academy_login_ux_enhance_mobile_field(array &$form): void {
+  if (isset($form['field_mobile_number']['widget'][0]['value'])) {
+    $el = &$form['field_mobile_number']['widget'][0]['value'];
+    $el['#title'] = t('رقم الجوال');
+    $el['#description'] = '';
+    $el['#attributes']['inputmode'] = 'tel';
+    $el['#attributes']['autocomplete'] = 'tel';
+    $el['#attributes']['dir'] = 'ltr';
+    $el['#attributes']['placeholder'] = '+20 100 123 4567';
+    $el['#attributes']['data-ac-mobile-input'] = '1';
+  }
+  array_unshift($form['#validate'], '_academy_login_ux_validate_mobile_number');
+}
+
+/**
+ * Validates first/last name (letters & numbers, max 10 chars) and populates username.
+ */
+function _academy_login_ux_validate_register_names(array &$form, FormStateInterface $form_state): void {
+  $first = trim((string) ($form_state->getValue(['field_first_name', 0, 'value']) ?? ''));
+  $last  = trim((string) ($form_state->getValue(['field_last_name', 0, 'value']) ?? ''));
+
+  $pattern = '/^[\p{Arabic}A-Za-z0-9٠-٩۰-۹]+$/u';
+
+  if ($first !== '') {
+    if (!preg_match($pattern, $first)) {
+      $form_state->setErrorByName('field_first_name][0][value', t('الاسم الأول يقبل الحروف والأرقام فقط بدون مسافات أو رموز.'));
+    }
+    elseif (mb_strlen($first, 'UTF-8') > 10) {
+      $form_state->setErrorByName('field_first_name][0][value', t('الحد الأقصى للاسم الأول هو 10 أحرف.'));
+    }
+  }
+
+  if ($last !== '') {
+    if (!preg_match($pattern, $last)) {
+      $form_state->setErrorByName('field_last_name][0][value', t('الاسم الأخير يقبل الحروف والأرقام فقط بدون مسافات أو رموز.'));
+    }
+    elseif (mb_strlen($last, 'UTF-8') > 10) {
+      $form_state->setErrorByName('field_last_name][0][value', t('الحد الأقصى للاسم الأخير هو 10 أحرف.'));
+    }
+  }
+
+  if ($first !== '' && $last !== '' && !$form_state->hasAnyErrors()) {
+    $base = $first . ' ' . $last;
+    $candidate = $base;
+    $suffix = 2;
+    while (user_load_by_name($candidate)) {
+      $candidate = $base . '_' . $suffix;
+      $suffix++;
+    }
+    $form_state->setValue('name', $candidate);
+  }
+}
+
+/**
+ * Implements hook_form_user_register_form_alter().
+ */
+function academy_login_ux_form_user_register_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  // Group First Name + Last Name side-by-side at top of form
+  if (isset($form['field_first_name']) && isset($form['field_last_name'])) {
+    foreach (['field_first_name' => 'الاسم الأول', 'field_last_name' => 'الاسم الأخير'] as $fname => $label) {
+      if (isset($form[$fname]['widget'][0]['value'])) {
+        $el = &$form[$fname]['widget'][0]['value'];
+        $el['#title'] = t($label);
+        $el['#maxlength'] = 10;
+        $el['#attributes']['maxlength'] = '10';
+        $el['#attributes']['data-ac-name-part'] = '1';
+        $el['#attributes']['data-ac-bidi'] = '1';
+        $el['#attributes']['autocomplete'] = ($fname === 'field_first_name') ? 'given-name' : 'family-name';
+      }
+    }
+    $form['ac_name_row'] = [
+      '#type' => 'container',
+      '#weight' => -20,
+      '#attributes' => ['class' => ['ac-name-row']],
+    ];
+    $form['ac_name_row']['field_first_name'] = $form['field_first_name'];
+    $form['ac_name_row']['field_last_name'] = $form['field_last_name'];
+    unset($form['field_first_name'], $form['field_last_name']);
+  }
+
+  // Hide legacy single username input (auto-generated from First + Last name)
+  if (isset($form['account']['name'])) {
+    $form['account']['name']['#required'] = FALSE;
+    $form['account']['name']['#description'] = '';
+    $form['account']['name']['#attributes']['tabindex'] = '-1';
+    $form['account']['name']['#wrapper_attributes']['class'][] = 'ac-legacy-username-hidden';
+  }
+
+  if (isset($form['account']['mail'])) {
+    $form['account']['mail']['#title'] = t('البريد الإلكتروني');
+    $form['account']['mail']['#required'] = TRUE;
+    $form['account']['mail']['#description'] = '';
+    $form['account']['mail']['#attributes']['dir'] = 'ltr';
+    $form['account']['mail']['#attributes']['autocomplete'] = 'email';
+  }
+
+  if (isset($form['account']['pass'])) {
+    $default_process = \Drupal::service('element_info')->getInfoProperty('password_confirm', '#process', []);
+    $form['account']['pass']['#required'] = TRUE;
+    $form['account']['pass']['#description'] = '';
+    $form['account']['pass']['#process'] = array_merge($default_process, ['_academy_login_ux_process_password_confirm']);
+  }
+
+  _academy_login_ux_enhance_mobile_field($form);
+  array_unshift($form['#validate'], '_academy_login_ux_validate_register_names');
+
+  if (isset($form['user_picture']['widget'][0])) {
+    $form['user_picture']['widget'][0]['#title'] = t('الصورة الشخصية');
+    $form['user_picture']['widget'][0]['#description'] = t('صورتك الشخصية (اختياري).');
+    $form['user_picture']['widget'][0]['#open'] = FALSE;
+  }
+  if (isset($form['actions']['submit'])) {
+    $form['actions']['submit']['#value'] = t('إنشاء حساب جديد');
+  }
+  $form['#after_build'][] = '_academy_login_ux_translate_gin_links';
+}
+
+/**
+ * Implements hook_preprocess_html().
+ */
+function academy_login_ux_preprocess_html(array &$variables): void {
+  $route = \Drupal::routeMatch()->getRouteName();
+  $titles = [
+    'user.login' => 'تسجيل الدخول',
+    'user.register' => 'إنشاء حساب جديد',
+    'user.pass' => 'إعادة تعيين كلمة المرور',
+  ];
+  if (isset($titles[$route]) && isset($variables['head_title']['title'])) {
+    $variables['head_title']['title'] = t($titles[$route]);
+  }
+}
+
+/**
+ * Implements hook_form_user_form_alter().
+ */
+function academy_login_ux_form_user_form_alter(array &$form, FormStateInterface $form_state, $form_id) {
+  _academy_login_ux_enhance_mobile_field($form);
+}
+
+/**
  * Implements hook_preprocess_page().
  */
 function academy_login_ux_preprocess_page(array &$variables) {
@@ -97,6 +360,9 @@ function academy_login_ux_preprocess_page(array &$variables) {
   }
   elseif ($route === 'user.pass') {
     $variables['#title'] = t('إعادة تعيين كلمة المرور');
+  }
+  elseif ($route === 'user.register') {
+    $variables['#title'] = t('إنشاء حساب جديد');
   }
   if (in_array($route, ['user.login', 'user.pass', 'user.register'], TRUE)) {
     $logo_url = _academy_login_ux_get_logo_url();

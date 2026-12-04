@@ -22,7 +22,7 @@
 .ac-curriculum-modules .ac-module-card {
   border-radius: 12px !important;
   border: 1px solid var(--ac-border) !important;
-  background-color: #fafafa !important;
+  background-color: var(--ac-surface-muted) !important;
   overflow: hidden !important;
   padding: 0 !important;
   box-shadow: none !important;
@@ -39,7 +39,7 @@
   gap: 0.75rem !important;
   margin: 0;
   padding: 0.875rem 0.95rem !important;
-  background-color: #fafafa !important;
+  background-color: var(--ac-surface-muted) !important;
   border: 0 !important;
   text-align: start !important;
   color: var(--ac-ink);
@@ -74,7 +74,7 @@
 }
 
 .ac-curriculum-modules .ac-module-ring__track {
-  stroke: #e4e4e7;
+  stroke: var(--ac-border);
 }
 
 .ac-curriculum-modules .ac-module-ring__fill {
@@ -204,7 +204,7 @@
 }
 
 .ac-curriculum-modules .ac-module-lesson:hover {
-  background-color: rgba(244, 245, 245, 0.7) !important;
+  background-color: var(--ac-hover-bg) !important;
 }
 
 /* Lesson Type Icon (Right in RTL) */
@@ -213,7 +213,7 @@
   width: 36px;
   height: 36px;
   border-radius: 9999px;
-  border: 1px solid #e4e4e7;
+  border: 1px solid var(--ac-border);
   background-color: var(--ac-surface);
   color: var(--ac-ink-soft);
   display: inline-flex;
@@ -223,7 +223,7 @@
 }
 
 .ac-curriculum-modules .ac-module-lesson:hover .ac-lesson-type-icon {
-  border-color: #d4d4d8;
+  border-color: var(--ac-border-strong);
   color: var(--ac-ink);
 }
 
@@ -284,7 +284,7 @@
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  color: #d4d4d8;
+  color: var(--ac-border-strong);
   transition: color 150ms ease, transform 120ms ease;
 }
 

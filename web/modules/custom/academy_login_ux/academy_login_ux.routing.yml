@@ -1,0 +1,7 @@
+academy_login_ux.design_system:
+  path: '/design-system'
+  defaults:
+    _controller: '\Drupal\academy_login_ux\Controller\DesignSystemController::page'
+    _title: 'نظام التصميم — Design System'
+  requirements:
+    _permission: 'access content'

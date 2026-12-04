@@ -170,6 +170,7 @@
         var starsGroup = widget.querySelector('.ac-course-rating__stars');
         var btns = Array.prototype.slice.call(widget.querySelectorAll('[data-rating-value]'));
         var statusEl = widget.querySelector('[data-rating-status]');
+        var rerateBtn = widget.querySelector('[data-rating-rerate]');
 
         if (!starsGroup) return;
 
@@ -178,9 +179,53 @@
           saved = parseFloat(window.localStorage.getItem(storageKey) || '0') || 0;
         } catch (e) {}
 
+        var isLocked = saved > 0;
         var isDragging = false;
         var dragVal = 0;
         var skipNextClick = false;
+        var hideHintTimer = null;
+
+        function clearHideTimer() {
+          if (hideHintTimer) {
+            window.clearTimeout(hideHintTimer);
+            hideHintTimer = null;
+          }
+        }
+
+        function showRerateHint() {
+          if (!isLocked || !rerateBtn) return;
+          clearHideTimer();
+          widget.classList.add('is-rerate-hint');
+          rerateBtn.setAttribute('aria-hidden', 'false');
+          rerateBtn.setAttribute('tabindex', '0');
+        }
+
+        function hideRerateHint() {
+          clearHideTimer();
+          widget.classList.remove('is-rerate-hint');
+          if (rerateBtn) {
+            rerateBtn.setAttribute('aria-hidden', 'true');
+            rerateBtn.setAttribute('tabindex', '-1');
+          }
+        }
+
+        function scheduleHideRerateHint() {
+          clearHideTimer();
+          hideHintTimer = window.setTimeout(function () {
+            if (!rerateBtn || document.activeElement !== rerateBtn) {
+              hideRerateHint();
+            }
+          }, 220);
+        }
+
+        function setLocked(locked) {
+          isLocked = !!locked;
+          widget.classList.toggle('is-locked', isLocked);
+          if (!isLocked) {
+            hideRerateHint();
+          }
+          paint(null);
+        }
 
         function valueFromClientX(clientX) {
           var rect = starsGroup.getBoundingClientRect();
@@ -201,7 +246,9 @@
             btn.setAttribute('aria-checked', saved === idx ? 'true' : 'false');
             btn.setAttribute(
               'title',
-              previewVal !== null ? ('تقييم ' + previewVal + ' من 5') : ('تقييم ' + idx + ' من 5')
+              isLocked
+                ? ('تم التقييم (' + saved + '/5) — اضغط لإعادة التقييم')
+                : (previewVal !== null ? ('تقييم ' + previewVal + ' من 5') : ('تقييم ' + idx + ' من 5'))
             );
           });
         }
@@ -216,7 +263,7 @@
           if (!val || val < 1 || val > 5) return;
 
           if (saved > 0 && val === saved) {
-            paint(null);
+            setLocked(true);
             renderStatus('تقييمك الحالي: ' + saved + '/5', false);
             return;
           }
@@ -226,7 +273,7 @@
           try {
             window.localStorage.setItem(storageKey, String(val));
           } catch (e) {}
-          paint(null);
+          setLocked(true);
 
           if (val < 4) {
             renderStatus('تقييمك: ' + val + '/5', false);
@@ -243,17 +290,61 @@
           }
         }
 
-        paint(null);
+        setLocked(saved > 0);
         if (saved > 0) {
           renderStatus('تقييمك: ' + saved + '/5', false);
         }
 
+        if (rerateBtn) {
+          rerateBtn.addEventListener('pointerenter', function () {
+            clearHideTimer();
+          });
+
+          rerateBtn.addEventListener('blur', function () {
+            if (isLocked) scheduleHideRerateHint();
+          });
+
+          rerateBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            setLocked(false);
+            renderStatus('اختر تقييمك الجديد', false);
+            if (e.detail === 0 && btns[0]) {
+              btns[0].focus();
+            }
+          });
+        }
+
+        widget.addEventListener('pointerenter', function (e) {
+          if (e.pointerType !== 'touch' && isLocked && widget.classList.contains('is-rerate-hint')) {
+            clearHideTimer();
+          }
+        });
+
+        widget.addEventListener('pointerleave', function (e) {
+          if (e.pointerType !== 'touch' && isLocked) {
+            scheduleHideRerateHint();
+          }
+        });
+
+        starsGroup.addEventListener('pointerenter', function (e) {
+          if (isLocked && e.pointerType !== 'touch') {
+            showRerateHint();
+          }
+        });
+
         starsGroup.addEventListener('pointermove', function (e) {
+          if (isLocked) return;
           dragVal = valueFromClientX(e.clientX);
           paint(dragVal);
         });
 
         starsGroup.addEventListener('pointerdown', function (e) {
+          if (isLocked) {
+            e.preventDefault();
+            showRerateHint();
+            return;
+          }
           e.preventDefault();
           isDragging = true;
           if (starsGroup.setPointerCapture) {
@@ -266,7 +357,7 @@
         });
 
         starsGroup.addEventListener('pointerup', function (e) {
-          if (!isDragging) return;
+          if (isLocked || !isDragging) return;
           isDragging = false;
           dragVal = valueFromClientX(e.clientX);
           skipNextClick = true;
@@ -280,20 +371,52 @@
         });
 
         starsGroup.addEventListener('pointerleave', function () {
-          if (!isDragging) paint(null);
+          if (!isDragging && !isLocked) paint(null);
         });
 
         btns.forEach(function (btn) {
           btn.addEventListener('focus', function () {
+            if (isLocked) {
+              showRerateHint();
+              return;
+            }
             paint(parseFloat(btn.getAttribute('data-rating-value')) || 1);
           });
           btn.addEventListener('blur', function () {
-            if (!isDragging) paint(null);
+            if (!isDragging && !isLocked) paint(null);
           });
           btn.addEventListener('click', function () {
+            if (isLocked) {
+              showRerateHint();
+              return;
+            }
             if (skipNextClick) return;
             commitRating(parseFloat(btn.getAttribute('data-rating-value')) || 1);
           });
+        });
+
+        document.addEventListener('pointerdown', function (e) {
+          if (widget.contains(e.target)) return;
+          if (isLocked) {
+            if (widget.classList.contains('is-rerate-hint')) {
+              hideRerateHint();
+            }
+          } else if (saved > 0) {
+            isDragging = false;
+            setLocked(true);
+            renderStatus('تقييمك: ' + saved + '/5', false);
+          }
+        });
+
+        document.addEventListener('keydown', function (e) {
+          if (e.key !== 'Escape') return;
+          if (isLocked && widget.classList.contains('is-rerate-hint')) {
+            hideRerateHint();
+          } else if (!isLocked && saved > 0) {
+            isDragging = false;
+            setLocked(true);
+            renderStatus('تقييمك: ' + saved + '/5', false);
+          }
         });
       });
     },

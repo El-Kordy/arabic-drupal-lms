@@ -80,8 +80,8 @@
   width: 34px;
   height: 34px;
   border-radius: 8px;
-  background: #18181B;
-  color: #FFFFFF;
+  background: var(--ac-ink);
+  color: var(--ac-on-ink);
   font-size: 0.88rem;
   font-weight: 800;
   letter-spacing: -0.02em;
@@ -122,7 +122,7 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #3F3F46;
+  color: var(--ac-ink-secondary);
   box-shadow: none;
   text-decoration: none;
   cursor: pointer;
@@ -132,13 +132,13 @@
 
 .ac-nav-icon-btn--login,
 .ac-nav-icon-btn--google {
-  color: #18181B;
+  color: var(--ac-ink);
 }
 
 .ac-nav-icon-btn:hover,
 .ac-search-trigger:hover {
-  background: #F4F5F5;
-  color: #18181B;
+  background: var(--ac-hover-bg);
+  color: var(--ac-ink);
 }
 
 .ac-nav-icon-btn--google svg {
@@ -168,7 +168,7 @@
   display: inline-block;
   width: 1px;
   height: 16px;
-  background: #E5E7EB;
+  background: var(--ac-border);
   margin-inline: 1px;
   flex-shrink: 0;
 }
@@ -185,7 +185,7 @@
   border: 0;
   border-radius: 7px;
   background: transparent;
-  color: #18181B;
+  color: var(--ac-ink);
   box-shadow: none;
   cursor: pointer;
   flex-shrink: 0;
@@ -194,8 +194,8 @@
 
 .ac-nav-ai-btn:hover,
 .ac-topnav__ai-btn:hover {
-  background: #F4F5F5;
-  color: #18181B;
+  background: var(--ac-hover-bg);
+  color: var(--ac-ink);
 }
 
 .ac-nav-ai-btn svg,
@@ -352,16 +352,16 @@
   border-radius: 10px;
   font-size: 1rem;
   font-weight: 600;
-  color: #27272A;
+  color: var(--ac-ink-secondary);
   text-decoration: none;
-  border-bottom: 1px solid #F4F4F5;
+  border-bottom: 1px solid var(--ac-divider);
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .ac-drawer__link:hover,
 .ac-drawer__link.is-active {
-  background-color: #F4F4F5;
-  color: #18181B;
+  background-color: var(--ac-surface-subtle);
+  color: var(--ac-ink);
 }
 
 .ac-drawer__link svg {
@@ -371,14 +371,14 @@
 .ac-drawer__foot {
   margin-top: 2rem;
   padding-top: 1.25rem;
-  border-top: 1px solid #E5E7EB;
+  border-top: 1px solid var(--ac-border);
 }
 
 .ac-drawer__tagline {
   margin: 0;
   font-size: 0.84rem;
   line-height: 1.7;
-  color: #71717A;
+  color: var(--ac-ink-muted);
 }
 
 /* === 6. DESKTOP NAVBAR (>=1024px): 3-Column Dead-Centered Grid === */
@@ -426,7 +426,7 @@
   .ac-topnav__link {
     font-size: 14px;
     font-weight: 500;
-    color: #52525B;
+    color: var(--ac-ink-soft);
     white-space: nowrap;
     text-decoration: none;
     padding: 0.25rem 0;
@@ -437,7 +437,7 @@
 
   .ac-topnav__link:hover,
   .ac-topnav__link.is-active {
-    color: #18181B;
+    color: var(--ac-ink);
   }
 
   .ac-topnav__link.is-active {
@@ -474,7 +474,7 @@
     height: 36px;
     min-height: 36px;
     border-radius: 8px;
-    color: #52525B;
+    color: var(--ac-ink-soft);
   }
 
   .ac-topnav__tools .ac-nav-icon-btn,
@@ -497,14 +497,14 @@
   .ac-topnav__tools .ac-nav-ai-btn {
     width: auto;
     padding: 0 0.5rem;
-    color: #18181B;
+    color: var(--ac-ink);
   }
 
   .ac-topnav__tools .ac-nav-icon-btn:hover,
   .ac-topnav__tools .ac-search-trigger:hover,
   .ac-topnav__tools .ac-nav-ai-btn:hover {
-    background: #F4F5F5;
-    color: #18181B;
+    background: var(--ac-hover-bg);
+    color: var(--ac-ink);
   }
 
   /* Animated Sweep Login / Account Button */
@@ -522,8 +522,8 @@
     margin: 0 0 0 0.25rem;
     border: 0;
     border-radius: 8px;
-    background-color: #F2F2F2;
-    color: #0F172A;
+    background-color: var(--ac-surface-subtle);
+    color: var(--ac-ink);
     font-size: 14px;
     font-weight: 500;
     line-height: 1;
@@ -540,7 +540,7 @@
     position: absolute;
     inset: 0;
     z-index: -1;
-    background-color: #18181B;
+    background-color: var(--ac-ink);
     transform: scaleX(0);
     transform-origin: right center;
     transition: transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
@@ -549,7 +549,7 @@
   .ac-topnav__inner .ac-nav-login-sweep:hover,
   .ac-topnav__inner .ac-nav-login-sweep:focus-visible,
   .ac-topnav__inner .ac-nav-login-sweep:active {
-    color: #FFFFFF;
+    color: var(--ac-on-ink);
     text-decoration: none;
   }
 
@@ -560,7 +560,7 @@
   }
 
   .ac-topnav__inner .ac-nav-login-sweep:focus-visible {
-    outline: 2px solid #18181B;
+    outline: 2px solid var(--ac-ink);
     outline-offset: 2px;
   }
 }

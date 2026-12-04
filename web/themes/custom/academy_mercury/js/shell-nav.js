@@ -322,28 +322,68 @@
 
       // 3. Light / Dark Mode Toggle Hook
       once('ac-theme-toggle', '#ac-theme-toggle', context).forEach(function (themeBtn) {
-        var sunIcon = themeBtn.querySelector('.ac-icon-sun');
-        var moonIcon = themeBtn.querySelector('.ac-icon-moon');
-        var isDark = false;
-        try {
-          isDark = window.localStorage.getItem(THEME_KEY) === 'dark';
-        } catch (e) {}
+
+        var mediaQuery = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
+
+        function getSavedMode() {
+          try {
+            var v = window.localStorage.getItem(THEME_KEY);
+            return v === 'dark' || v === 'light' ? v : null;
+          } catch (e) {
+            return null;
+          }
+        }
+
+        var saved = getSavedMode();
+        var isDark = saved ? saved === 'dark' : Boolean(mediaQuery && mediaQuery.matches);
 
         function syncThemeBtn() {
           document.documentElement.setAttribute('data-ac-theme', isDark ? 'dark' : 'light');
           themeBtn.setAttribute('aria-pressed', isDark ? 'true' : 'false');
-          if (sunIcon) sunIcon.hidden = isDark;
-          if (moonIcon) moonIcon.hidden = !isDark;
+          themeBtn.setAttribute('aria-label', isDark ? 'التبديل إلى الوضع النهاري' : 'التبديل إلى الوضع الليلي');
+          themeBtn.setAttribute('title', isDark ? 'الوضع النهاري' : 'الوضع الليلي');
+
         }
 
         syncThemeBtn();
+
+        if (mediaQuery && mediaQuery.addEventListener) {
+          mediaQuery.addEventListener('change', function (ev) {
+            if (!getSavedMode()) {
+              isDark = ev.matches;
+              syncThemeBtn();
+            }
+          });
+        }
+
+        function applyThemeSmoothly() {
+          var root = document.documentElement;
+          var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          root.classList.add('ac-theme-switching');
+
+          if (document.startViewTransition && !reduceMotion) {
+            var vt = document.startViewTransition(function () {
+              syncThemeBtn();
+            });
+            vt.finished.finally(function () {
+              root.classList.remove('ac-theme-switching');
+            });
+          } else {
+            syncThemeBtn();
+            window.requestAnimationFrame(function () {
+              window.requestAnimationFrame(function () {
+                root.classList.remove('ac-theme-switching');
+              });
+            });
+          }
+        }
 
         themeBtn.addEventListener('click', function () {
           isDark = !isDark;
           try {
             window.localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
           } catch (e) {}
-          syncThemeBtn();
+          applyThemeSmoothly();
         });
       });
 

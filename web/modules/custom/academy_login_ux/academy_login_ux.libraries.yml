@@ -1,10 +1,11 @@
 login_ux:
-  version: 3.0.0
+  version: 3.0.7
   css:
     theme:
       'https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap': { type: external, minified: true }
       css/login-ux.css: {}
   js:
+    js/country-codes.js: {}
     js/login-ux.js: {}
 
 admin_tajawal:
