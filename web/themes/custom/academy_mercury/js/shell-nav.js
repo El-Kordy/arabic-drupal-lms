@@ -1,15 +1,13 @@
 /**
  * @file
  * Academy Mercury — Global shell navigation, Cmd+K Arabic search, theme toggle,
- * footer newsletter animation, and automatic password bidi detection.
+ * and footer newsletter animation.
  */
 (function (Drupal, once) {
   'use strict';
 
   var DESKTOP_BP = 1024;
   var THEME_KEY = 'ac_theme_mode';
-  var ARABIC_RE = /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]/;
-  var LATIN_RE = /[A-Za-z0-9!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~`]/;
 
   var ICONS = {
     link: '<svg class="ac-cmdk__item-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>',
@@ -87,58 +85,6 @@
     drawer.classList.toggle('is-open', isOpen);
     drawer.setAttribute('aria-hidden', isOpen ? 'false' : 'true');
     syncScrollLock();
-  }
-
-  function initPasswordBidi() {
-    function isPasswordField(el) {
-      if (!el || el.tagName !== 'INPUT') return false;
-      var type = (el.getAttribute('type') || '').toLowerCase();
-      var name = (el.getAttribute('name') || '').toLowerCase();
-      return type === 'password' || name === 'pass' || name.indexOf('pass[') === 0;
-    }
-
-    function detectDirection(text) {
-      for (var i = 0; i < text.length; i++) {
-        var ch = text.charAt(i);
-        if (ARABIC_RE.test(ch)) return 'rtl';
-        if (LATIN_RE.test(ch)) return 'ltr';
-      }
-      return null;
-    }
-
-    function syncPasswordDir(el, incomingChar) {
-      var detected = detectDirection(el.value || '');
-      if (!detected && incomingChar && incomingChar.length === 1) {
-        detected = detectDirection(incomingChar);
-      }
-      if (!detected) return;
-      el.setAttribute('dir', detected);
-      el.style.direction = detected;
-      el.style.textAlign = detected === 'rtl' ? 'right' : 'left';
-    }
-
-    document.addEventListener('keydown', function (e) {
-      if (!isPasswordField(e.target) || e.ctrlKey || e.metaKey || e.altKey) return;
-      if (e.key && e.key.length === 1) syncPasswordDir(e.target, e.key);
-    }, true);
-
-    document.addEventListener('beforeinput', function (e) {
-      if (!isPasswordField(e.target) || !e.data) return;
-      syncPasswordDir(e.target, e.data.charAt(0));
-    }, true);
-
-    document.addEventListener('input', function (e) {
-      if (!isPasswordField(e.target)) return;
-      syncPasswordDir(e.target, '');
-    }, true);
-
-    document.addEventListener('paste', function (e) {
-      if (!isPasswordField(e.target)) return;
-      var clip = e.clipboardData || window.clipboardData;
-      var pasted = clip ? clip.getData('text') : '';
-      if (pasted) syncPasswordDir(e.target, pasted);
-      window.setTimeout(function () { syncPasswordDir(e.target, ''); }, 0);
-    }, true);
   }
 
   Drupal.behaviors.academyShellNav = {
@@ -417,8 +363,6 @@
         });
       });
 
-      // 5. Global Password Auto-Bidi
-      once('ac-password-bidi', 'html').forEach(initPasswordBidi);
     },
   };
 })(Drupal, once);

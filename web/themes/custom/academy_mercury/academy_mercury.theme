@@ -2,23 +2,7 @@
 
 declare(strict_types=1);
 
-use Drupal\Core\Menu\MenuTreeParameters;
 use Drupal\group\Entity\GroupInterface;
-use Drupal\node\NodeInterface;
-
-/**
- * Helper to identify Anu LMS bundles.
- */
-function _academy_mercury_get_lms_bundle(): ?string {
-  $node = \Drupal::routeMatch()->getParameter('node');
-  if ($node instanceof NodeInterface) {
-    $bundle = $node->bundle();
-    if (in_array($bundle, ['course', 'module_lesson', 'module_assessment', 'courses_landing_page'], TRUE)) {
-      return $bundle;
-    }
-  }
-  return NULL;
-}
 
 /**
  * Formats a Unix timestamp in clean Arabic without OS locale dependency.
@@ -222,7 +206,7 @@ function _academy_mercury_get_course_card_data(GroupInterface $group): array {
     }
   }
 
-  // Patch 4: Instructor notes, learning goals, prerequisites, resources & related forum topics.
+  // Instructor notes, learning goals, prerequisites, resources & related forum topics.
   $instructor_notes = '';
   if ($group->hasField('field_instructor_notes') && !$group->get('field_instructor_notes')->isEmpty()) {
     $instructor_notes = trim((string) $group->get('field_instructor_notes')->value);
@@ -292,7 +276,7 @@ function _academy_mercury_get_course_card_data(GroupInterface $group): array {
   catch (\Throwable $e) {
   }
 
-  // Patch 4.4: Course publish date & instructor profile (avatar, bio, name, url).
+  // Course publish date & instructor profile (avatar, bio, name, url).
   $created_date = _academy_mercury_format_arabic_date((int) $group->getCreatedTime());
   $owner = $group->getOwner();
   $author_name = $owner ? (string) $owner->getDisplayName() : 'فريق الأكاديمية';
@@ -369,12 +353,6 @@ function academy_mercury_preprocess_html(array &$variables): void {
     }
   }
 
-  $bundle = _academy_mercury_get_lms_bundle();
-  if ($bundle) {
-    $variables['attributes']['class'][] = 'academy-lms-page';
-    $variables['attributes']['class'][] = 'academy-lms-bundle--' . str_replace('_', '-', $bundle);
-    $variables['html_attributes']->setAttribute('dir', 'rtl');
-  }
   if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
     $variables['attributes']['class'][] = 'academy-sage-canvas';
     $variables['attributes']['class'][] = 'academy-lms-course-page';
@@ -486,22 +464,6 @@ function academy_mercury_preprocess_views_view_unformatted(array &$variables): v
 }
 
 /**
- * Implements hook_theme_suggestions_page_alter().
- */
-function academy_mercury_theme_suggestions_page_alter(array &$suggestions, array $variables): void {
-  $bundle = _academy_mercury_get_lms_bundle();
-  if (!$bundle) {
-    return;
-  }
-  if ($bundle === 'courses_landing_page') {
-    $suggestions[] = 'page__courses_landing';
-  }
-  else {
-    $suggestions[] = 'page__lms_player';
-  }
-}
-
-/**
  * Implements hook_preprocess_page().
  */
 function academy_mercury_preprocess_page(array &$variables): void {
@@ -515,80 +477,8 @@ function academy_mercury_preprocess_page(array &$variables): void {
   if ($group instanceof GroupInterface && $group->bundle() === 'lms_course' && $route_name === 'entity.group.canonical') {
     $variables['title'] = [];
   }
-
-  $bundle = _academy_mercury_get_lms_bundle();
-  if (!$bundle) {
-    return;
-  }
-
-  $site_name = \Drupal::config('system.site')->get('name') ?: 'أكاديمية البرمجة';
-  $current_path = \Drupal::service('path.current')->getPath();
-  $current_alias = \Drupal::service('path_alias.manager')->getAliasByPath($current_path);
-
-  // Load Drupal's real Main Navigation menu links.
-  $links = [];
-  $seen_urls = [];
-  try {
-    $menu_tree = \Drupal::menuTree();
-    $params = (new MenuTreeParameters())->setMaxDepth(1)->onlyEnabledLinks();
-    $tree = $menu_tree->load('main', $params);
-    $manipulators = [
-      ['callable' => 'menu.default_tree_manipulators:checkAccess'],
-      ['callable' => 'menu.default_tree_manipulators:generateIndexAndSort'],
-    ];
-    $tree = $menu_tree->transform($tree, $manipulators);
-    foreach ($tree as $element) {
-      $link = $element->link;
-      if (!$link->isEnabled()) {
-        continue;
-      }
-      $url = $link->getUrlObject()->toString();
-      $title = (string) $link->getTitle();
-      if ($url === '/' || $url === '/home' || strtolower($title) === 'home') {
-        $url = '/';
-        $title = 'الرئيسية';
-      }
-      if (!empty($seen_urls[$url])) {
-        continue;
-      }
-      $links[] = [
-        'title' => $title,
-        'url' => $url,
-      ];
-      $seen_urls[$url] = TRUE;
-    }
-  }
-  catch (\Throwable $e) {
-    // Fallback below if menu loading fails.
-  }
-
-  if (empty($seen_urls['/'])) {
-    array_unshift($links, ['title' => 'الرئيسية', 'url' => '/']);
-  }
-  if (empty($seen_urls['/courses'])) {
-    $links[] = ['title' => 'كتالوج الكورسات', 'url' => '/courses'];
-  }
-
-  $account = \Drupal::currentUser();
-  $variables['#attached']['drupalSettings']['academyNav'] = [
-    'siteName' => $site_name,
-    'currentPath' => $current_alias,
-    'links' => $links,
-    'user' => [
-      'isAuthenticated' => $account->isAuthenticated(),
-      'name' => $account->isAuthenticated() ? $account->getDisplayName() : '',
-      'isAdmin' => $account->hasPermission('access administration pages'),
-      'loginUrl' => '/user/login',
-      'registerUrl' => '/user/register',
-      'logoutUrl' => '/user/logout',
-      'accountUrl' => '/user',
-      'adminUrl' => '/admin/content',
-    ],
-  ];
-
 }
 
-// === PATCH 5: MODULE ACCORDION DATA ===
 /**
  * Builds structured module accordions (lms_lesson + child lms_activity items)
  * with live Drupal LMS completion state for any lms_course group.
@@ -707,22 +597,9 @@ function _academy_mercury_build_course_modules(\Drupal\group\Entity\GroupInterfa
           $format = 'reading';
         }
 
-        $mins = 0;
-        if ($activity->hasField('field_duration_minutes') && !$activity->get('field_duration_minutes')->isEmpty()) {
-          $mins = (int) $activity->get('field_duration_minutes')->value;
-        }
+        $mins = _academy_mercury_activity_minutes($activity);
         if ($mins <= 0) {
-          if ($format === 'quiz') {
-            $mins = 2;
-          }
-          elseif ($activity->hasField('field_mhtw_lshrh') && !$activity->get('field_mhtw_lshrh')->isEmpty()) {
-            $plain = trim(strip_tags((string) $activity->get('field_mhtw_lshrh')->value));
-            $words = $plain === '' ? 0 : count(preg_split('/\s+/u', $plain, -1, PREG_SPLIT_NO_EMPTY));
-            $mins = max(1, (int) ceil($words / 180));
-          }
-          else {
-            $mins = 2;
-          }
+          $mins = 2;
         }
 
         $url = '';
@@ -745,7 +622,7 @@ function _academy_mercury_build_course_modules(\Drupal\group\Entity\GroupInterfa
           'format' => $format,
           'format_label' => $format_labels[$format] ?? 'درس',
           'duration_minutes' => $mins,
-          'duration_label' => ($mins >= 3 && $mins <= 10) ? ($mins . ' دقائق') : ($mins . ' دقيقة'),
+          'duration_label' => _academy_mercury_format_duration($mins),
           'is_completed' => !empty($answered_activity_map[$lid . ':' . $aid]) || !empty($lesson_finished_map[$lid]),
           'url' => $url,
         ];
@@ -791,9 +668,10 @@ function _academy_mercury_build_course_modules(\Drupal\group\Entity\GroupInterfa
 
   return $modules;
 }
-// === END PATCH 5: MODULE ACCORDION DATA ===
 
-// === PATCH 5.13: GLOBAL BRAND LOGO RESOLVER ===
+/**
+ * Resolves the global Academy brand logo URL with static request caching.
+ */
 if (!function_exists('_academy_mercury_resolve_brand_logo_url')) {
   function _academy_mercury_resolve_brand_logo_url(): string {
     static $cached = NULL;
@@ -823,4 +701,3 @@ if (!function_exists('_academy_mercury_resolve_brand_logo_url')) {
     return $cached;
   }
 }
-// === END PATCH 5.13 HELPER ===

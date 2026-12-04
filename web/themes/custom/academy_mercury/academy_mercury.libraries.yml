@@ -1,5 +1,5 @@
 global:
-  version: 2.0.7
+  version: 2.0.8
   css:
     base:
       css/base/tokens.css: {}

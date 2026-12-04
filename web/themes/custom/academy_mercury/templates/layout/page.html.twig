@@ -1,7 +1,7 @@
 {#
 /**
  * @file
- * Academy Mercury global page shell (Patch 4.6 — Docus RTL Header, Ai✦ Full-Screen Chat Drawer, Command-K Search, 1440px Footer).
+ * Academy Mercury global page shell (RTL Header, AI Assistant Drawer, Command-K Search, 1440px Footer).
  */
 #}
 {% set current_path = path('<current>') %}
@@ -464,7 +464,7 @@
       <div class="ac-footer__bottom">
         <p class="ac-footer__copyright">
           <span>جميع الحقوق محفوظة</span>
-          <span class="ac-footer__copy-year" dir="ltr">© 2027</span>
+          <span class="ac-footer__copy-year" dir="ltr">© {{ "now"|date("Y") }}</span>
           <span class="ac-footer__copy-sep" aria-hidden="true">|</span>
           <strong class="ac-footer__copy-brand" dir="ltr">webnd.me</strong>
         </p>

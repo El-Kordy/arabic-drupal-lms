@@ -1,7 +1,7 @@
 {#
 /**
  * @file
- * Academy Mercury global lms_course template (Hero Card + Bottom Tabs/Actions + Patch 5 Module Accordions).
+ * Academy Mercury lms_course template (Hero Card, Tabs, Actions & Module Accordions).
  */
 #}
 {% set meta = course_meta|default({}) %}
@@ -424,7 +424,7 @@
                 {% set fmt = item.format|default('reading') %}
                 {% if fmt == 'reading' and ('مهمة عملية' in item.title or 'المشروع' in item.title) %}
                   {% set fmt = 'assignment' %}
-                {% elseif fmt == 'reading' and ('فيديو' in item.format_label|default('') or 'ما هو لينكس' in item.title or 'فهم الصلاحيات' in item.title or 'مراقبة العمليات' in item.title) %}
+                {% elseif fmt == 'reading' and 'فيديو' in item.format_label|default('') %}
                   {% set fmt = 'video' %}
                 {% endif %}
 
@@ -519,6 +519,5 @@
     {% endfor %}
   </section>
 {% endif %}
-{# === END PATCH 5: MODULE ACCORDIONS === #}
 
 </div>

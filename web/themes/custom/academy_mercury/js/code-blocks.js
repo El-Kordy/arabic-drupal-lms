@@ -2,7 +2,7 @@
  * @file
  * Academy Mercury — Enhanced code blocks with language badge and copy button.
  */
-(function (Drupal, once) {
+(function (Drupal) {
   'use strict';
 
   function enhanceCodeBlocks(root) {
@@ -66,14 +66,6 @@
   Drupal.behaviors.academyCodeBlocks = {
     attach: function (context) {
       enhanceCodeBlocks(context);
-
-      once('ac-anu-code-observer', '#anu-application', context).forEach(function (appRoot) {
-        enhanceCodeBlocks(appRoot);
-        var observer = new MutationObserver(function () {
-          enhanceCodeBlocks(appRoot);
-        });
-        observer.observe(appRoot, { childList: true, subtree: true });
-      });
     },
   };
-})(Drupal, once);
+})(Drupal);
