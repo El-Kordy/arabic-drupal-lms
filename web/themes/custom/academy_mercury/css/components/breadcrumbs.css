@@ -1,12 +1,10 @@
 /**
  * @file
- * Academy Mercury — Global RTL Breadcrumbs.
+ * Academy Mercury — Global RTL Breadcrumbs (Mobile-First).
  * Breakpoints:
- *   - < 450px: hidden (preserves compact mobile header rhythm)
- *   - 450px–459px: visible, 0px inline padding, Home icon hidden
- *   - 460px–523px: 6px optical inline inset, Home icon hidden
- *   - 524px–767px: Home icon visible, single-line ellipsis safety net
- *   - >= 768px: full desktop breadcrumb scale (0.84rem, weight 500)
+ *   - < 500px: hidden (preserves compact phone header rhythm)
+ *   - 500px–767px: visible, 6px optical inline inset, single-line ellipsis safety net
+ *   - >= 768px: full desktop breadcrumb scale (0.84rem, wrapping enabled)
  */
 
 /* Shared site-wide rail alignment */
@@ -17,6 +15,7 @@
 }
 
 .ac-region-breadcrumb {
+  display: none !important;
   margin-top: 0 !important;
   margin-bottom: 0.65rem !important;
   padding-inline: 0 !important;
@@ -47,10 +46,11 @@ body.academy-lms-course-page .ac-breadcrumb {
 .ac-breadcrumb__list {
   width: 100% !important;
   display: flex !important;
-  flex-wrap: wrap !important;
+  flex-wrap: nowrap !important;
   align-items: center !important;
   justify-content: flex-start !important;
-  gap: 0.3rem !important;
+  gap: 0.25rem !important;
+  overflow: hidden !important;
   list-style: none;
   margin: 0 !important;
   padding: 0 !important;
@@ -62,8 +62,15 @@ body.academy-lms-course-page .ac-breadcrumb {
 .ac-breadcrumb__item {
   display: inline-flex;
   align-items: center;
+  flex-shrink: 0;
   gap: 0.35rem;
   line-height: 1.4;
+}
+
+.ac-breadcrumb__item:last-child {
+  flex: 0 1 auto;
+  min-width: 0;
+  overflow: hidden;
 }
 
 .ac-breadcrumb__link {
@@ -100,129 +107,42 @@ body.academy-lms-course-page .ac-breadcrumb {
 }
 
 .ac-breadcrumb__current {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
   color: var(--ac-ink-muted) !important;
   font-weight: 500;
 }
 
-/* Generic Drupal breadcrumb fallback + RTL chevron flip */
-nav[aria-label="Breadcrumb"],
-nav[aria-labelledby*="breadcrumb"],
-.breadcrumb {
-  font-family: var(--ac-font-ar) !important;
-  font-size: 0.875rem !important;
-  color: var(--ac-ink-muted) !important;
-}
-
-nav[aria-label="Breadcrumb"] ol,
-.breadcrumb ol,
-.breadcrumb ul {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.45rem;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-nav[aria-label="Breadcrumb"] li,
-.breadcrumb li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
-  font-size: 0.85rem !important;
-  font-weight: 500;
-  color: var(--ac-ink-muted) !important;
-}
-
-nav[aria-label="Breadcrumb"] a,
-.breadcrumb a {
-  color: var(--ac-ink-muted) !important;
-  text-decoration: none;
-  transition: color 0.15s ease;
-}
-
-nav[aria-label="Breadcrumb"] a:hover,
-.breadcrumb a:hover {
-  color: var(--ac-ink) !important;
-}
-
-html[dir="rtl"] nav[aria-label="Breadcrumb"] svg:not(:first-child),
-html[dir="rtl"] .breadcrumb svg[class*="chevron"],
-html[dir="rtl"] .breadcrumb li svg {
-  transform: scaleX(-1);
-}
-
-html[dir="rtl"] nav[aria-label="Breadcrumb"] a svg {
-  transform: none;
-}
-
-/* Responsive Breakpoints */
-@media (max-width: 449px) {
-  .ac-region-breadcrumb {
-    display: none !important;
-  }
-}
-
-@media (min-width: 450px) {
+/* Wide Phones (>= 500px): show breadcrumb with optical inset & ellipsis safety net */
+@media (min-width: 500px) {
   .ac-region-breadcrumb {
     display: block !important;
-    visibility: visible !important;
-    opacity: 1 !important;
   }
-}
 
-@media (min-width: 460px) {
   .ac-region-breadcrumb .ac-breadcrumb,
   body.academy-lms-course-page .ac-breadcrumb {
     padding-inline: 6px !important;
   }
 }
 
-@media (min-width: 450px) and (max-width: 523px) {
-  .ac-breadcrumb__item--home {
-    display: none !important;
-  }
-
+/* Tablet & Desktop (>= 768px): full scale & natural wrapping */
+@media (min-width: 768px) {
   .ac-breadcrumb__list {
-    font-size: 0.76rem !important;
-    gap: 0.25rem !important;
-  }
-}
-
-@media (min-width: 524px) {
-  .ac-breadcrumb__item--home {
-    display: inline-flex !important;
-  }
-}
-
-/* Single-line ellipsis safety net on mobile & small tablets (450px–767px) */
-@media (min-width: 450px) and (max-width: 767px) {
-  .ac-breadcrumb__list {
-    flex-wrap: nowrap !important;
-    overflow: hidden !important;
-  }
-
-  .ac-breadcrumb__item {
-    flex-shrink: 0 !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    gap: 0.3rem !important;
+    font-size: 0.84rem !important;
   }
 
   .ac-breadcrumb__item:last-child {
-    flex: 0 1 auto !important;
-    min-width: 0 !important;
-    overflow: hidden !important;
+    overflow: visible;
   }
 
   .ac-breadcrumb__current {
-    display: block !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
-    white-space: nowrap !important;
-  }
-}
-
-@media (min-width: 768px) {
-  .ac-breadcrumb__list {
-    font-size: 0.84rem !important;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
   }
 }

@@ -320,7 +320,7 @@ body,
   }
 
   .ac-workspace {
-    --ac-ai-w: 19rem;
+    --ac-ai-w: 19.5rem;
     display: flex;
     flex-direction: row;
     align-items: stretch;
@@ -452,22 +452,10 @@ body,
   }
 }
 
-/* Responsive AI drawer width scaling across desktop tiers */
-@media (min-width: 1140px) {
-  .ac-workspace {
-    --ac-ai-w: 20.5rem;
-  }
-}
-
+/* Responsive AI drawer width scaling across standard desktop tiers */
 @media (min-width: 1280px) {
   .ac-workspace {
-    --ac-ai-w: 22rem;
-  }
-}
-
-@media (min-width: 1340px) {
-  .ac-workspace {
-    --ac-ai-w: 24rem;
+    --ac-ai-w: 23rem;
   }
 }
 

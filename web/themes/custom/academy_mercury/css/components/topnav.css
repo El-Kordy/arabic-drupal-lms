@@ -68,11 +68,6 @@
   flex-shrink: 0;
 }
 
-:is(html.dark, [data-theme="dark"], body.ac-dark) .ac-topnav__logo-img,
-:is(html.dark, [data-theme="dark"], body.ac-dark) .ac-topnav__brand img {
-  filter: invert(1) brightness(1.1);
-}
-
 .ac-topnav__logo-mark {
   display: inline-flex;
   align-items: center;
@@ -565,15 +560,13 @@
   }
 }
 
-@media (min-width: 1200px) {
-  .ac-topnav__nav {
-    gap: 1.75rem;
-  }
-}
-
 @media (min-width: 1280px) {
   .ac-topnav__inner {
     padding: 0 2rem;
+  }
+
+  .ac-topnav__nav {
+    gap: 1.75rem;
   }
 }
 
