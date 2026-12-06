@@ -226,6 +226,39 @@ function _academy_login_ux_enhance_mobile_field(array &$form): void {
 }
 
 /**
+ * Enforces registration password policy: min 8 chars, no spaces, single script, letters + numbers.
+ */
+function _academy_login_ux_validate_register_password(array &$form, FormStateInterface $form_state): void {
+  $raw = $form_state->getValue('pass');
+  $pass = is_array($raw) ? (string) ($raw['pass1'] ?? '') : (string) ($raw ?? '');
+  if ($pass === '') {
+    return;
+  }
+
+  if (preg_match('/\s/u', $pass)) {
+    $form_state->setErrorByName('pass', t('كلمة المرور لا تقبل المسافات.'));
+    return;
+  }
+
+  $has_ar = (bool) preg_match('/[\x{0621}-\x{064A}\x{0671}-\x{06D3}]/u', $pass);
+  $has_en = (bool) preg_match('/[A-Za-z]/', $pass);
+  if ($has_ar && $has_en) {
+    $form_state->setErrorByName('pass', t('لا يمكن خلط الحروف العربية والإنجليزية في كلمة المرور — استخدم العربية مع الأرقام والرموز، أو الإنجليزية مع الأرقام والرموز.'));
+    return;
+  }
+
+  if (mb_strlen($pass, 'UTF-8') < 8) {
+    $form_state->setErrorByName('pass', t('يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.'));
+    return;
+  }
+
+  $has_digit = (bool) preg_match('/[0-9\x{0660}-\x{0669}\x{06F0}-\x{06F9}]/u', $pass);
+  if (!($has_ar || $has_en) || !$has_digit) {
+    $form_state->setErrorByName('pass', t('يجب أن تحتوي كلمة المرور على حروف وأرقام معاً.'));
+  }
+}
+
+/**
  * Enforces English/ASCII-only email format on registration.
  */
 function _academy_login_ux_validate_register_email(array &$form, FormStateInterface $form_state): void {
@@ -338,6 +371,7 @@ function academy_login_ux_form_user_register_form_alter(array &$form, FormStateI
   }
 
   _academy_login_ux_enhance_mobile_field($form);
+  array_unshift($form['#validate'], '_academy_login_ux_validate_register_password');
   array_unshift($form['#validate'], '_academy_login_ux_validate_register_email');
   array_unshift($form['#validate'], '_academy_login_ux_validate_register_names');
 

@@ -145,6 +145,41 @@ input[name="name"][dir="rtl"] {
   max-inline-size: 100% !important;
 }
 
+/* Keep confirm-password always visible on registration to prevent vertical layout shift */
+.user-register-form .password-confirm.is-initial .password-confirm__confirm,
+.user-register-form .password-confirm.is-password-empty .password-confirm__confirm,
+.user-register-form .password-confirm__confirm,
+.user-register-form .form-item--pass-pass2 {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.user-register-form .password-confirm-message {
+  min-height: 20px;
+  margin-top: 6px !important;
+  font-size: 12.5px !important;
+  line-height: 1.4 !important;
+}
+
+/* Optically center English email text & 14px #71717a placeholder */
+.user-register-form input[type="email"] {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  line-height: normal !important;
+}
+
+.user-register-form input[type="email"]::placeholder {
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+  font-size: 14px !important;
+  color: #71717a !important;
+  opacity: 1 !important;
+}
+
+.user-form-page input.ac-input-invalid {
+  border-color: #dc2626 !important;
+}
+
 .user-form-page .ac-pass-field-wrap > input {
   width: 100% !important;
   box-sizing: border-box !important;
@@ -196,16 +231,18 @@ input[name="name"][dir="rtl"] {
 }
 
 .ac-caps-warning,
-.ac-email-warning {
+.ac-email-warning,
+.ac-pass-policy-warning {
   margin-top: 6px;
   font-size: 12px;
   font-weight: 600;
   color: #b91c1c;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .ac-caps-warning[hidden],
-.ac-email-warning[hidden] {
+.ac-email-warning[hidden],
+.ac-pass-policy-warning[hidden] {
   display: none !important;
 }
 
@@ -462,8 +499,8 @@ input[name="name"][dir="rtl"] {
 }
 
 .user-register-form .ac-terms-item input[type="checkbox"]:checked {
-  background-color: #18181b !important;
-  border-color: #18181b !important;
+  background-color: #16a34a !important;
+  border-color: #16a34a !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.8' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
@@ -472,13 +509,13 @@ input[name="name"][dir="rtl"] {
 }
 
 .user-register-form .ac-terms-item input[type="checkbox"]:checked:hover {
-  background-color: #71717a !important;
-  border-color: #52525b !important;
+  background-color: #15803d !important;
+  border-color: #15803d !important;
   box-shadow: none !important;
 }
 
 .user-register-form .ac-terms-item input[type="checkbox"]:focus-visible {
-  outline: 2px solid #18181b !important;
+  outline: 2px solid #16a34a !important;
   outline-offset: 2px !important;
 }
 
@@ -548,17 +585,18 @@ input[name="name"][dir="rtl"] {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 19px !important;
-  height: 19px !important;
-  min-width: 19px !important;
-  min-height: 19px !important;
-  padding: 0 !important;
+  width: 23px !important;
+  height: 23px !important;
+  min-width: 23px !important;
+  min-height: 23px !important;
+  padding: 3px 0 0 0 !important;
   margin: 0 !important;
+  box-sizing: border-box !important;
   border-radius: 50% !important;
   border: 1.5px dotted #71717a !important;
   background: transparent !important;
   color: #71717a !important;
-  font-size: 11px !important;
+  font-size: 14px !important;
   font-weight: 700 !important;
   line-height: 1 !important;
   cursor: pointer !important;
@@ -576,16 +614,16 @@ input[name="name"][dir="rtl"] {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 0;
-  width: 295px;
+  width: 320px;
   max-width: 100%;
   box-sizing: border-box;
-  padding: 10px 12px;
+  padding: 12px 14px;
   border-radius: 9px;
   background: #18181b;
   color: #f4f4f5 !important;
-  font-size: 12px !important;
-  font-weight: 400 !important;
-  line-height: 1.65 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1.7 !important;
   text-align: right;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
   z-index: 40;
@@ -604,10 +642,125 @@ input[name="name"][dir="rtl"] {
   transform: translateY(0);
 }
 
+/* 10. 4-Segment Password Strength Meter & Live Requirements Checklist */
+.ac-pass-meter {
+  margin-top: 8px;
+}
+
+.ac-pass-meter__bars {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+  width: 100%;
+}
+
+.ac-pass-meter__bar {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: #e4e4e7;
+  transition: background-color 180ms ease;
+}
+
+.ac-pass-meter[data-level="1"] .ac-pass-meter__bar:nth-child(1) {
+  background: #dc2626;
+}
+
+.ac-pass-meter[data-level="2"] .ac-pass-meter__bar:nth-child(-n+2) {
+  background: #f59e0b;
+}
+
+.ac-pass-meter[data-level="3"] .ac-pass-meter__bar:nth-child(-n+3),
+.ac-pass-meter[data-level="4"] .ac-pass-meter__bar:nth-child(-n+4) {
+  background: #16a34a;
+}
+
+.ac-pass-meter__label {
+  margin-top: 5px;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  color: #71717a !important;
+  text-align: left;
+  line-height: 1.3;
+}
+
+.ac-pass-meter[data-level="1"] .ac-pass-meter__label {
+  color: #dc2626 !important;
+}
+
+.ac-pass-meter[data-level="2"] .ac-pass-meter__label {
+  color: #d97706 !important;
+}
+
+.ac-pass-meter[data-level="3"] .ac-pass-meter__label,
+.ac-pass-meter[data-level="4"] .ac-pass-meter__label {
+  color: #15803d !important;
+}
+
+.ac-pass-rules {
+  list-style: none !important;
+  margin: 8px 0 2px !important;
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ac-pass-rules__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-size: 12.5px !important;
+  font-weight: 400 !important;
+  color: #71717a !important;
+  line-height: 1.4 !important;
+  transition: color 150ms ease;
+}
+
+.ac-pass-rules__item[hidden] {
+  display: none !important;
+}
+
+.ac-pass-rules__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 1.5px solid #d4d4d8;
+  background: transparent;
+  color: #a1a1aa;
+  box-sizing: border-box;
+  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
+}
+
+.ac-pass-rules__icon svg {
+  width: 11px;
+  height: 11px;
+  display: block;
+}
+
+.ac-pass-rules__item.is-met {
+  color: #18181b !important;
+  font-weight: 500 !important;
+}
+
+.ac-pass-rules__item.is-met .ac-pass-rules__icon {
+  background: #18181b;
+  border-color: #18181b;
+  color: #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .user-register-form .form-actions input[type="submit"],
   .user-login-form a.register-button,
-  .ac-pass-tip__popover {
+  .ac-pass-tip__popover,
+  .ac-pass-meter__bar,
+  .ac-pass-rules__icon {
     transition-duration: 0.01ms !important;
   }
 }

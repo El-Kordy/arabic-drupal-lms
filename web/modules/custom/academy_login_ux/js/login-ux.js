@@ -383,6 +383,9 @@
   function bindEmailGuard() {
     var EMAIL_CHAR_RE = /^[A-Za-z0-9._%+\-@]$/;
     var EMAIL_STRIP_RE = /[^A-Za-z0-9._%+\-@]/g;
+    var EMAIL_FULL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+    var ARABIC_EMAIL_MSG = 'أنت تحاول الكتابة بالعربية';
+    var INVALID_EMAIL_MSG = 'يرجى إدخال بريد إلكتروني صحيح (مثل: name@example.com)';
 
     document.querySelectorAll('[data-ac-email-input], .user-register-form input[type="email"]').forEach(function (input) {
       var formItem = input.closest('.form-item, .js-form-item') || input.parentElement;
@@ -391,9 +394,37 @@
         warn = document.createElement('div');
         warn.className = 'ac-email-warning';
         warn.setAttribute('role', 'alert');
-        warn.textContent = 'أنت تحاول الكتابة بالعربية';
         warn.hidden = true;
         input.insertAdjacentElement('afterend', warn);
+      }
+
+      function setEmailWarn(msg, markInvalid) {
+        if (!msg) {
+          warn.hidden = true;
+          warn.textContent = '';
+          input.classList.remove('ac-input-invalid');
+        } else {
+          warn.textContent = msg;
+          warn.hidden = false;
+          input.classList.toggle('ac-input-invalid', !!markInvalid);
+        }
+      }
+
+      function validateEmailFormat(showIfInvalid) {
+        var val = String(input.value || '').trim();
+        if (!val) {
+          input.setCustomValidity('');
+          if (showIfInvalid) setEmailWarn('', false);
+          return true;
+        }
+        var ok = EMAIL_FULL_RE.test(val);
+        input.setCustomValidity(ok ? '' : INVALID_EMAIL_MSG);
+        if (ok) {
+          setEmailWarn('', false);
+        } else if (showIfInvalid) {
+          setEmailWarn(INVALID_EMAIL_MSG, true);
+        }
+        return ok;
       }
 
       function sanitizeEmail(showWarningOnArabic) {
@@ -404,9 +435,14 @@
           input.value = clean;
         }
         if (showWarningOnArabic && hadArabic) {
-          warn.hidden = false;
-        } else if (showWarningOnArabic && clean.length > 0 && !hadArabic) {
-          warn.hidden = true;
+          setEmailWarn(ARABIC_EMAIL_MSG, false);
+        } else if (showWarningOnArabic) {
+          if (clean.length === 0 || EMAIL_FULL_RE.test(clean)) {
+            setEmailWarn('', false);
+            input.setCustomValidity('');
+          } else if (warn.textContent === ARABIC_EMAIL_MSG) {
+            setEmailWarn('', false);
+          }
         }
       }
 
@@ -421,30 +457,46 @@
         if (nav.indexOf(e.key) !== -1) return;
         if (e.key && e.key.length === 1 && ARABIC_RE.test(e.key)) {
           e.preventDefault();
-          warn.hidden = false;
+          setEmailWarn(ARABIC_EMAIL_MSG, false);
           return;
         }
         if (!EMAIL_CHAR_RE.test(e.key)) {
           e.preventDefault();
           return;
         }
-        warn.hidden = true;
+        if (warn.textContent === ARABIC_EMAIL_MSG) {
+          setEmailWarn('', false);
+        }
       });
 
       input.addEventListener('paste', function (e) {
         var clip = e.clipboardData || window.clipboardData;
         var pasted = clip ? clip.getData('text') : '';
         if (pasted && ARABIC_RE.test(pasted)) {
-          warn.hidden = false;
+          setEmailWarn(ARABIC_EMAIL_MSG, false);
         }
       });
 
       input.addEventListener('input', function () { sanitizeEmail(true); });
-      input.addEventListener('change', function () { sanitizeEmail(true); });
+      input.addEventListener('change', function () {
+        sanitizeEmail(true);
+        validateEmailFormat(true);
+      });
       input.addEventListener('blur', function () {
         sanitizeEmail(false);
-        warn.hidden = true;
+        validateEmailFormat(true);
       });
+
+      var form = input.closest('form');
+      if (form && !form.dataset.acEmailSubmitBound) {
+        form.dataset.acEmailSubmitBound = '1';
+        form.addEventListener('submit', function (e) {
+          if (!validateEmailFormat(true)) {
+            e.preventDefault();
+            input.focus();
+          }
+        });
+      }
     });
   }
 
@@ -548,7 +600,7 @@
     pop.className = 'ac-pass-tip__popover';
     pop.setAttribute('role', 'tooltip');
     pop.textContent =
-      'معظم هجمات التخمين وكلمات المرور المسرّبة تعتمد على قواميس وأحرف إنجليزية فقط. استخدام الحروف العربية يوسّع نطاق الاحتمالات بشكل هائل ويجعل كسر كلمة المرور أصعب بكثير، خصوصاً عند دمجها مع أرقام ورموز.';
+      'معظم هجمات الهاكر لتخمين كلمة المرور للمستخدمين تعتمد على كلمات المرور المسرّبة، وتعتمد على قواميس وأحرف إنجليزية فقط. استخدام الحروف العربية يوسّع نطاق الاحتمالات بشكل هائل ويجعل كسر كلمة المرور أصعب بكثير، خصوصاً عند دمجها مع أرقام ورموز.';
 
     trigger.addEventListener('click', function (e) {
       e.preventDefault();
@@ -577,6 +629,225 @@
     tip.appendChild(text);
     tip.appendChild(help);
     row.appendChild(tip);
+  }
+
+  function enhanceRegisterPasswordPolicy() {
+    var form = document.querySelector('form.user-register-form');
+    if (!form) return;
+    var pass1 = form.querySelector('input[name="pass[pass1]"]');
+    var pass2 = form.querySelector('input[name="pass[pass2]"]');
+    if (!pass1) return;
+
+    var AR_LETTER_RE = /[\u0621-\u064A\u0671-\u06D3]/;
+    var DIGIT_RE = /[0-9\u0660-\u0669\u06F0-\u06F9]/;
+    var SYMBOL_RE = /[^A-Za-z0-9\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\s]/;
+    var MIXED_MSG =
+      'لا يمكن خلط الحروف العربية والإنجليزية في كلمة المرور — يمكنك استخدام العربية مع الأرقام والرموز فقط، أو الإنجليزية مع الأرقام والرموز فقط.';
+    var SPACE_MSG = 'كلمة المرور لا تقبل المسافات.';
+
+    var CHECK_SVG =
+      '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
+      '<path d="M4.2 8.3L6.8 10.9L11.8 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+      '</svg>';
+
+    var item1 = pass1.closest('.form-item--pass-pass1, .js-form-type-password, .form-item');
+    if (!item1 || item1.querySelector('.ac-pass-meter')) return;
+
+    var policyWarn1 = document.createElement('div');
+    policyWarn1.className = 'ac-pass-policy-warning';
+    policyWarn1.setAttribute('role', 'alert');
+    policyWarn1.hidden = true;
+
+    var meter = document.createElement('div');
+    meter.className = 'ac-pass-meter';
+    meter.dataset.level = '0';
+    meter.innerHTML =
+      '<div class="ac-pass-meter__bars" aria-hidden="true">' +
+      '<span class="ac-pass-meter__bar"></span>' +
+      '<span class="ac-pass-meter__bar"></span>' +
+      '<span class="ac-pass-meter__bar"></span>' +
+      '<span class="ac-pass-meter__bar"></span>' +
+      '</div>' +
+      '<div class="ac-pass-meter__label" aria-live="polite">قوة كلمة المرور</div>';
+
+    var meterLabel = meter.querySelector('.ac-pass-meter__label');
+
+    var rulesList = document.createElement('ul');
+    rulesList.className = 'ac-pass-rules';
+
+    var ruleDefs = [
+      { id: 'len', text: '8 أحرف على الأقل', mode: 'all' },
+      { id: 'ar', text: 'حروف عربية (حماية مضاعفة ضد هجمات القاموس)', mode: 'ar' },
+      { id: 'upper', text: 'حرف إنجليزي كبير (A–Z)', mode: 'en' },
+      { id: 'lower', text: 'حرف إنجليزي صغير (a–z)', mode: 'en' },
+      { id: 'digit', text: 'رقم (0–9)', mode: 'all' },
+      { id: 'symbol', text: 'رمز خاص (مثل: !@#$%-_)', mode: 'all' }
+    ];
+
+    var ruleEls = {};
+    ruleDefs.forEach(function (r) {
+      var li = document.createElement('li');
+      li.className = 'ac-pass-rules__item';
+      li.dataset.mode = r.mode;
+      li.innerHTML =
+        '<span class="ac-pass-rules__icon">' + CHECK_SVG + '</span>' +
+        '<span class="ac-pass-rules__text">' + r.text + '</span>';
+      rulesList.appendChild(li);
+      ruleEls[r.id] = li;
+    });
+
+    var anchor = item1.querySelector('.ac-caps-warning') || item1.querySelector('.ac-pass-field-wrap') || pass1;
+    anchor.insertAdjacentElement('afterend', policyWarn1);
+    policyWarn1.insertAdjacentElement('afterend', meter);
+    meter.insertAdjacentElement('afterend', rulesList);
+
+    function showWarn(el, msg) {
+      if (!msg) {
+        el.hidden = true;
+        el.textContent = '';
+      } else {
+        el.textContent = msg;
+        el.hidden = false;
+      }
+    }
+
+    function updateStrengthAndChecklist() {
+      var val = String(pass1.value || '');
+      var hasAr = AR_LETTER_RE.test(val);
+      var hasEn = LATIN_LETTER_RE.test(val);
+      var isArabicMode = hasAr && !hasEn;
+
+      var checks = {
+        len: val.length >= 8,
+        ar: hasAr,
+        upper: /[A-Z]/.test(val),
+        lower: /[a-z]/.test(val),
+        digit: DIGIT_RE.test(val),
+        symbol: SYMBOL_RE.test(val)
+      };
+
+      ruleDefs.forEach(function (r) {
+        var li = ruleEls[r.id];
+        var visible = r.mode === 'all' || (isArabicMode ? r.mode === 'ar' : r.mode === 'en');
+        li.hidden = !visible;
+        li.classList.toggle('is-met', !!checks[r.id]);
+      });
+
+      var level = 0;
+      var label = 'قوة كلمة المرور';
+
+      if (val.length > 0) {
+        if (isArabicMode) {
+          var arScore =
+            (checks.len ? 1 : 0) +
+            (checks.ar ? 1 : 0) +
+            (checks.digit ? 1 : 0) +
+            (checks.symbol ? 1 : 0) +
+            (val.length >= 12 ? 1 : 0);
+          if (val.length < 6) level = 1;
+          else if (!checks.len || arScore <= 2) level = 2;
+          else if (arScore === 3) level = 3;
+          else level = 4;
+        } else {
+          var enScore =
+            (checks.len ? 1 : 0) +
+            (checks.upper ? 1 : 0) +
+            (checks.lower ? 1 : 0) +
+            (checks.digit ? 1 : 0) +
+            (checks.symbol ? 1 : 0);
+          if (val.length < 6) level = 1;
+          else if (!checks.len) level = enScore <= 2 ? 1 : 2;
+          else if (enScore <= 2) level = 2;
+          else if (enScore <= 4 && !(val.length >= 12 && enScore >= 4)) level = 3;
+          else level = 4;
+        }
+
+        var labels = ['', 'ضعيفة جداً', 'ضعيفة', 'جيدة', 'قوية'];
+        label = labels[level];
+      }
+
+      meter.dataset.level = String(level);
+      meterLabel.textContent = label;
+    }
+
+    function attachPolicyGuards(inputEl, warnEl, onUpdate) {
+      if (!inputEl || inputEl.dataset.acPassPolicyBound) return;
+      inputEl.dataset.acPassPolicyBound = '1';
+
+      inputEl.addEventListener('keydown', function (e) {
+        if (e.ctrlKey || e.metaKey || e.altKey) return;
+        var nav = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
+        if (nav.indexOf(e.key) !== -1) return;
+
+        if (e.key === ' ') {
+          e.preventDefault();
+          showWarn(warnEl, SPACE_MSG);
+          return;
+        }
+
+        if (e.key && e.key.length === 1) {
+          var cur = String(inputEl.value || '');
+          var curHasAr = AR_LETTER_RE.test(cur);
+          var curHasEn = LATIN_LETTER_RE.test(cur);
+          var keyIsAr = AR_LETTER_RE.test(e.key);
+          var keyIsEn = LATIN_LETTER_RE.test(e.key);
+
+          if ((curHasAr && keyIsEn) || (curHasEn && keyIsAr)) {
+            e.preventDefault();
+            showWarn(warnEl, MIXED_MSG);
+            return;
+          }
+          showWarn(warnEl, '');
+        }
+      });
+
+      inputEl.addEventListener('input', function () {
+        var raw = String(inputEl.value || '');
+        var warnMsg = '';
+
+        if (/\s/.test(raw)) {
+          raw = raw.replace(/\s+/g, '');
+          inputEl.value = raw;
+          warnMsg = SPACE_MSG;
+        }
+
+        var hasAr = AR_LETTER_RE.test(raw);
+        var hasEn = LATIN_LETTER_RE.test(raw);
+        if (hasAr && hasEn) {
+          warnMsg = MIXED_MSG;
+          inputEl.setCustomValidity(MIXED_MSG);
+        } else {
+          inputEl.setCustomValidity('');
+        }
+
+        showWarn(warnEl, warnMsg);
+        if (onUpdate) onUpdate();
+      });
+
+      inputEl.addEventListener('blur', function () {
+        var raw = String(inputEl.value || '');
+        if (!(AR_LETTER_RE.test(raw) && LATIN_LETTER_RE.test(raw))) {
+          showWarn(warnEl, '');
+        }
+      });
+    }
+
+    attachPolicyGuards(pass1, policyWarn1, updateStrengthAndChecklist);
+
+    if (pass2) {
+      var item2 = pass2.closest('.form-item--pass-pass2, .js-form-type-password, .form-item');
+      if (item2 && !item2.querySelector('.ac-pass-policy-warning')) {
+        var policyWarn2 = document.createElement('div');
+        policyWarn2.className = 'ac-pass-policy-warning';
+        policyWarn2.setAttribute('role', 'alert');
+        policyWarn2.hidden = true;
+        var anchor2 = item2.querySelector('.ac-caps-warning') || item2.querySelector('.ac-pass-field-wrap') || pass2;
+        anchor2.insertAdjacentElement('afterend', policyWarn2);
+        attachPolicyGuards(pass2, policyWarn2, null);
+      }
+    }
+
+    updateStrengthAndChecklist();
   }
 
   function wrapAndStylePasswordToggle() {
@@ -685,6 +956,7 @@
     wrapAndStylePasswordToggle();
     if (isRegisterPage) {
       enhanceRegisterPasswordTip();
+      enhanceRegisterPasswordPolicy();
     }
 
     // Clean Arabic UI copy across Login, Register & Password Reset
