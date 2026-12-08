@@ -276,17 +276,21 @@ function _academy_login_ux_validate_register_email(array &$form, FormStateInterf
  * Validates first/last name (supports compound Arabic names, max 25 chars) and populates username.
  */
 function _academy_login_ux_validate_register_names(array &$form, FormStateInterface $form_state): void {
-  $first = preg_replace('/\s+/u', ' ', trim((string) ($form_state->getValue(['field_first_name', 0, 'value']) ?? '')));
-  $last  = preg_replace('/\s+/u', ' ', trim((string) ($form_state->getValue(['field_last_name', 0, 'value']) ?? '')));
+  $first = trim((string) ($form_state->getValue(['field_first_name', 0, 'value']) ?? ''));
+  $last  = trim((string) ($form_state->getValue(['field_last_name', 0, 'value']) ?? ''));
 
   $form_state->setValue(['field_first_name', 0, 'value'], $first);
   $form_state->setValue(['field_last_name', 0, 'value'], $last);
 
-  $pattern = '/^[\p{Arabic}A-Za-z0-9٠-٩۰-۹]+(?: [\p{Arabic}A-Za-z0-9٠-٩۰-۹]+)*$/u';
+  $ar_pattern = '/^[\x{0621}-\x{063A}\x{0641}-\x{064A}]+(?: [\x{0621}-\x{063A}\x{0641}-\x{064A}]+)?$/u';
+  $en_pattern = '/^[A-Za-z]+(?: [A-Za-z]+)?$/';
+  $is_valid_name = static function (string $val) use ($ar_pattern, $en_pattern): bool {
+    return (bool) preg_match($ar_pattern, $val) || (bool) preg_match($en_pattern, $val);
+  };
 
   if ($first !== '') {
-    if (!preg_match($pattern, $first)) {
-      $form_state->setErrorByName('field_first_name][0][value', t('الاسم الأول يقبل الحروف والأرقام والمسافات فقط بدون رموز.'));
+    if (!$is_valid_name($first)) {
+      $form_state->setErrorByName('field_first_name][0][value', t('هل أنت متأكد من إدخال اسمك بشكل صحيح؟ الاسم الأول يقبل الحروف العربية أو الإنجليزية فقط، بدون أرقام أو رموز، وبمسافة واحدة كحد أقصى (مثل: عبد الله أو عبد الرحمن).'));
     }
     elseif (mb_strlen($first, 'UTF-8') > 25) {
       $form_state->setErrorByName('field_first_name][0][value', t('الحد الأقصى للاسم الأول هو 25 حرفاً.'));
@@ -294,8 +298,8 @@ function _academy_login_ux_validate_register_names(array &$form, FormStateInterf
   }
 
   if ($last !== '') {
-    if (!preg_match($pattern, $last)) {
-      $form_state->setErrorByName('field_last_name][0][value', t('الاسم الأخير يقبل الحروف والأرقام والمسافات فقط بدون رموز.'));
+    if (!$is_valid_name($last)) {
+      $form_state->setErrorByName('field_last_name][0][value', t('هل أنت متأكد من إدخال اسمك بشكل صحيح؟ الاسم الأخير يقبل الحروف العربية أو الإنجليزية فقط، بدون أرقام أو رموز، وبمسافة واحدة كحد أقصى (مثل: عبد الله أو عبد الرحمن).'));
     }
     elseif (mb_strlen($last, 'UTF-8') > 25) {
       $form_state->setErrorByName('field_last_name][0][value', t('الحد الأقصى للاسم الأخير هو 25 حرفاً.'));

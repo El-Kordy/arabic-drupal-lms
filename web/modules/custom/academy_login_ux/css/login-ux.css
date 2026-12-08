@@ -661,10 +661,75 @@ input[name="name"][dir="rtl"] {
 
 .ac-pass-tip__help:hover .ac-pass-tip__popover,
 .ac-pass-tip__help:focus-within .ac-pass-tip__popover,
-.ac-pass-tip__help.is-open .ac-pass-tip__popover {
+.ac-pass-tip__help.is-open .ac-pass-tip__popover,
+.ac-name-error__help:hover .ac-pass-tip__popover,
+.ac-name-error__help:focus-within .ac-pass-tip__popover,
+.ac-name-error__help.is-open .ac-pass-tip__popover {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
+}
+
+/* 9b. First/Last name live alert + red "اعرف المزيد" trigger (reuses .ac-pass-tip__popover) */
+.ac-name-error {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+  margin-top: -8px;
+  margin-bottom: 14px;
+}
+
+.ac-name-error[hidden] {
+  display: none !important;
+}
+
+.ac-name-error__text {
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  color: #dc2626 !important;
+  line-height: 1.45 !important;
+}
+
+.ac-name-error__help {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  position: static;
+}
+
+.ac-name-error__trigger {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 4px !important;
+  min-height: 24px !important;
+  padding: 0 9px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  background: #dc2626 !important;
+  color: #ffffff !important;
+  font-size: 12px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  cursor: pointer !important;
+  transition: background-color 150ms ease !important;
+}
+
+.ac-name-error__trigger > span {
+  text-box: trim-both cap alphabetic;
+}
+
+.ac-name-error__trigger:hover,
+.ac-name-error__help.is-open .ac-name-error__trigger {
+  background: #b91c1c !important;
+}
+
+.ac-name-error__trigger:focus-visible {
+  outline: 2px solid #dc2626 !important;
+  outline-offset: 2px !important;
 }
 
 /* 10. 4-Segment Password Strength Meter & Live Requirements Checklist */

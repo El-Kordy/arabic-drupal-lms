@@ -501,42 +501,143 @@
   }
 
   function bindNamePartGuards() {
-    var NAME_ALLOWED_RE = /[\u0621-\u064A\u0660-\u0669\u06F0-\u06F9A-Za-z0-9 ]/g;
-    var NAME_CHAR_RE = /^[\u0621-\u064A\u0660-\u0669\u06F0-\u06F9A-Za-z0-9 ]$/;
+    var inputs = Array.prototype.slice.call(document.querySelectorAll('[data-ac-name-part]'));
+    if (!inputs.length) return;
 
-    document.querySelectorAll('[data-ac-name-part]').forEach(function (input) {
-      if (input.dataset.acNameBound) return;
-      input.dataset.acNameBound = '1';
-      input.maxLength = 25;
+    var nameRow = document.querySelector('.ac-name-row');
+    if (!nameRow || nameRow.dataset.acNameGuardInit) return;
+    nameRow.dataset.acNameGuardInit = '1';
 
-      input.addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var nav = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
-        if (nav.indexOf(e.key) !== -1) return;
-        if (e.key === ' ') {
-          var pos = typeof input.selectionStart === 'number' ? input.selectionStart : input.value.length;
-          if (pos === 0 || input.value.charAt(pos - 1) === ' ') {
-            e.preventDefault();
+    // Pure Arabic letters OR pure English letters, zero digits/symbols, at most 1 single space
+    var AR_STRICT_RE = /^[\u0621-\u063A\u0641-\u064A]+(?: [\u0621-\u063A\u0641-\u064A]+)?$/;
+    var EN_STRICT_RE = /^[A-Za-z]+(?: [A-Za-z]+)?$/;
+    var AR_TYPING_RE = /^[\u0621-\u063A\u0641-\u064A]+(?: [\u0621-\u063A\u0641-\u064A]*)?$/;
+    var EN_TYPING_RE = /^[A-Za-z]+(?: [A-Za-z]*)?$/;
+
+    function isValidName(val, typing) {
+      if (!val) return true;
+      if (typing) {
+        return AR_TYPING_RE.test(val) || EN_TYPING_RE.test(val);
+      }
+      return AR_STRICT_RE.test(val) || EN_STRICT_RE.test(val);
+    }
+
+    var errRow = document.createElement('div');
+    errRow.className = 'ac-name-error';
+    errRow.setAttribute('role', 'alert');
+    errRow.setAttribute('aria-live', 'polite');
+    errRow.hidden = true;
+
+    var errText = document.createElement('span');
+    errText.className = 'ac-name-error__text';
+    errText.textContent = 'هل أنت متأكد من إدخال اسمك بشكل صحيح؟';
+
+    var help = document.createElement('span');
+    help.className = 'ac-name-error__help';
+
+    var trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'ac-name-error__trigger';
+    trigger.setAttribute('aria-expanded', 'false');
+    trigger.setAttribute('aria-label', 'اعرف المزيد حول شروط الاسم الأول والأخير');
+    trigger.innerHTML =
+      '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">' +
+      '<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+      '<path d="M8 4.6v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="11.4" r="0.9" fill="currentColor"/>' +
+      '</svg>' +
+      '<span>اعرف المزيد</span>';
+
+    var pop = document.createElement('span');
+    pop.className = 'ac-pass-tip__popover ac-name-error__popover';
+    pop.setAttribute('role', 'tooltip');
+    pop.textContent =
+      'الاسم الأول والأخير يقبلان الحروف العربية أو الإنجليزية فقط، ولا يُسمح بالأرقام أو الرموز، مع السماح بمسافة واحدة فقط للأسماء المركّبة مثل «عبد الله» أو «عبد الرحمن».';
+
+    function closePopover() {
+      if (help.classList.contains('is-open')) {
+        help.classList.remove('is-open');
+        trigger.setAttribute('aria-expanded', 'false');
+      }
+    }
+
+    trigger.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+      var open = help.classList.toggle('is-open');
+      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    document.addEventListener('click', function (e) {
+      if (!help.contains(e.target)) closePopover();
+    });
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && help.classList.contains('is-open')) {
+        closePopover();
+        trigger.focus();
+      }
+    });
+
+    help.appendChild(trigger);
+    help.appendChild(pop);
+    errRow.appendChild(errText);
+    errRow.appendChild(help);
+    nameRow.insertAdjacentElement('afterend', errRow);
+
+    function evaluateNames(strict) {
+      var firstInvalid = null;
+      inputs.forEach(function (inp) {
+        var raw = String(inp.value || '');
+        if (strict) {
+          var trimmed = raw.trim();
+          if (trimmed !== raw) {
+            inp.value = trimmed;
+            raw = trimmed;
           }
-          return;
         }
-        if (!NAME_CHAR_RE.test(e.key)) {
-          e.preventDefault();
+        var ok = isValidName(raw, !strict);
+        inp.classList.toggle('ac-input-invalid', !ok);
+        if (ok) {
+          inp.removeAttribute('aria-invalid');
+        } else {
+          inp.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = inp;
         }
       });
 
+      var hasError = !!firstInvalid;
+      errRow.hidden = !hasError;
+      if (!hasError) closePopover();
+      return firstInvalid;
+    }
+
+    inputs.forEach(function (input) {
+      input.maxLength = 25;
       input.addEventListener('input', function () {
-        var m = String(input.value || '').match(NAME_ALLOWED_RE);
-        var clean = m ? m.join('') : '';
-        clean = clean.replace(/^\s+/, '').replace(/\s{2,}/g, ' ').slice(0, 25);
-        if (input.value !== clean) input.value = clean;
+        if (input.value.length > 25) {
+          input.value = input.value.slice(0, 25);
+        }
+        evaluateNames(false);
       });
-
       input.addEventListener('blur', function () {
-        var trimmed = String(input.value || '').trim();
-        if (input.value !== trimmed) input.value = trimmed;
+        evaluateNames(true);
       });
     });
+
+    var form = nameRow.closest('form');
+    if (form && !form.dataset.acNameSubmitBound) {
+      form.dataset.acNameSubmitBound = '1';
+      form.addEventListener('submit', function (e) {
+        var bad = evaluateNames(true);
+        if (bad) {
+          e.preventDefault();
+          bad.focus();
+        }
+      });
+    }
+
+    evaluateNames(true);
   }
 
   function bindCapsLockWarning(passInput, wrap) {
