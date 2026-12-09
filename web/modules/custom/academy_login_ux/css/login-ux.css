@@ -576,7 +576,7 @@ input[name="name"][dir="rtl"] {
 
 .ac-pass-label-row > label,
 .ac-pass-tip__text,
-.ac-pass-tip__trigger {
+.ac-name-error__text {
   text-box: trim-both cap alphabetic;
 }
 
@@ -592,7 +592,8 @@ input[name="name"][dir="rtl"] {
   position: static;
 }
 
-.ac-pass-tip__text {
+.ac-pass-tip__text,
+.ac-name-hint {
   font-size: 14px !important;
   font-weight: 400 !important;
   color: #71717a !important;
@@ -606,33 +607,42 @@ input[name="name"][dir="rtl"] {
   position: static;
 }
 
-.ac-pass-tip__trigger {
+.ac-pass-tip__trigger,
+.ac-name-error__trigger {
+  position: relative;
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  width: 22px !important;
-  height: 22px !important;
-  min-width: 22px !important;
-  min-height: 22px !important;
+  width: 16px !important;
+  height: 16px !important;
+  min-width: 16px !important;
+  min-height: 16px !important;
   padding: 0 !important;
   margin: 0 !important;
   box-sizing: border-box !important;
   border-radius: 50% !important;
-  border: 1px solid #71717a !important;
-  background: transparent !important;
-  color: #71717a !important;
-  font-size: 14px !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
   cursor: pointer !important;
   transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease !important;
+}
+
+.ac-pass-tip__trigger::before,
+.ac-name-error__trigger::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+}
+
+.ac-pass-tip__trigger {
+  border: 1px solid #f4eadc !important;
+  background: #f4eadc !important;
+  color: #52525b !important;
 }
 
 .ac-pass-tip__trigger:hover,
 .ac-pass-tip__help.is-open .ac-pass-tip__trigger {
   color: #18181b !important;
-  border-color: #18181b !important;
-  background: #f4f4f5 !important;
+  border-color: #ebd9c0 !important;
+  background: #ebd9c0 !important;
 }
 
 .ac-pass-tip__popover {
@@ -670,19 +680,24 @@ input[name="name"][dir="rtl"] {
   transform: translateY(0);
 }
 
-/* 9b. First/Last name live alert + red "اعرف المزيد" trigger (reuses .ac-pass-tip__popover) */
+/* 9b. First/Last name hint & live alert + solid-red 22px ؟ trigger (reuses .ac-pass-tip__* DRY styles) */
+.ac-name-hint,
+.ac-name-error {
+  margin-top: -8px;
+  margin-bottom: 14px;
+}
+
+.ac-name-hint[hidden],
+.ac-name-error[hidden] {
+  display: none !important;
+}
+
 .ac-name-error {
   position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 8px;
-  margin-top: -8px;
-  margin-bottom: 14px;
-}
-
-.ac-name-error[hidden] {
-  display: none !important;
 }
 
 .ac-name-error__text {
@@ -700,30 +715,14 @@ input[name="name"][dir="rtl"] {
 }
 
 .ac-name-error__trigger {
-  display: inline-flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-  gap: 4px !important;
-  min-height: 24px !important;
-  padding: 0 9px !important;
-  margin: 0 !important;
-  border: 0 !important;
-  border-radius: 999px !important;
+  border: 1px solid #dc2626 !important;
   background: #dc2626 !important;
   color: #ffffff !important;
-  font-size: 12px !important;
-  font-weight: 500 !important;
-  line-height: 1 !important;
-  cursor: pointer !important;
-  transition: background-color 150ms ease !important;
-}
-
-.ac-name-error__trigger > span {
-  text-box: trim-both cap alphabetic;
 }
 
 .ac-name-error__trigger:hover,
 .ac-name-error__help.is-open .ac-name-error__trigger {
+  border-color: #b91c1c !important;
   background: #b91c1c !important;
 }
 

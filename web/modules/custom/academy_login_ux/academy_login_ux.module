@@ -306,6 +306,14 @@ function _academy_login_ux_validate_register_names(array &$form, FormStateInterf
     }
   }
 
+  if ($first !== '' && $last !== '' && $is_valid_name($first) && $is_valid_name($last)) {
+    $first_is_ar = (bool) preg_match($ar_pattern, $first);
+    $last_is_ar  = (bool) preg_match($ar_pattern, $last);
+    if ($first_is_ar !== $last_is_ar) {
+      $form_state->setErrorByName('field_last_name][0][value', t('يُرجى كتابة الاسم الأول والأخير بلغة واحدة فقط (العربية أو الإنجليزية).'));
+    }
+  }
+
   if ($first !== '' && $last !== '' && !$form_state->hasAnyErrors()) {
     $base = $first . ' ' . $last;
     $candidate = $base;

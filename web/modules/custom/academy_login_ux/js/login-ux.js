@@ -514,13 +514,16 @@
     var AR_TYPING_RE = /^[\u0621-\u063A\u0641-\u064A]+(?: [\u0621-\u063A\u0641-\u064A]*)?$/;
     var EN_TYPING_RE = /^[A-Za-z]+(?: [A-Za-z]*)?$/;
 
-    function isValidName(val, typing) {
-      if (!val) return true;
-      if (typing) {
-        return AR_TYPING_RE.test(val) || EN_TYPING_RE.test(val);
-      }
-      return AR_STRICT_RE.test(val) || EN_STRICT_RE.test(val);
+    function detectScript(val, typing) {
+      if (!val) return 'empty';
+      if (typing ? AR_TYPING_RE.test(val) : AR_STRICT_RE.test(val)) return 'ar';
+      if (typing ? EN_TYPING_RE.test(val) : EN_STRICT_RE.test(val)) return 'en';
+      return 'invalid';
     }
+
+    var hintRow = document.createElement('div');
+    hintRow.className = 'ac-name-hint';
+    hintRow.textContent = 'يُرجى كتابة الاسم الأول والأخير بلغة واحدة فقط (العربية أو الإنجليزية).';
 
     var errRow = document.createElement('div');
     errRow.className = 'ac-name-error';
@@ -541,18 +544,16 @@
     trigger.setAttribute('aria-expanded', 'false');
     trigger.setAttribute('aria-label', 'اعرف المزيد حول شروط الاسم الأول والأخير');
     trigger.innerHTML =
-      '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false">' +
-      '<circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
-      '<path d="M8 4.6v4.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>' +
-      '<circle cx="8" cy="11.4" r="0.9" fill="currentColor"/>' +
-      '</svg>' +
-      '<span>اعرف المزيد</span>';
+      '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false">' +
+      '<path d="M8 3.5v5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="11.9" r="1.15" fill="currentColor"/>' +
+      '</svg>';
 
     var pop = document.createElement('span');
     pop.className = 'ac-pass-tip__popover ac-name-error__popover';
     pop.setAttribute('role', 'tooltip');
     pop.textContent =
-      'الاسم الأول والأخير يقبلان الحروف العربية أو الإنجليزية فقط، ولا يُسمح بالأرقام أو الرموز، مع السماح بمسافة واحدة فقط للأسماء المركّبة مثل «عبد الله» أو «عبد الرحمن».';
+      'الاسم الأول والأخير يقبلان الحروف العربية أو الإنجليزية فقط (بنفس اللغة لكليهما)، ولا يُسمح بالأرقام أو الرموز، مع السماح بمسافة واحدة فقط للأسماء المركّبة مثل «عبد الله» أو «عبد الرحمن».';
 
     function closePopover() {
       if (help.classList.contains('is-open')) {
@@ -583,11 +584,12 @@
     help.appendChild(pop);
     errRow.appendChild(errText);
     errRow.appendChild(help);
-    nameRow.insertAdjacentElement('afterend', errRow);
+    nameRow.insertAdjacentElement('afterend', hintRow);
+    hintRow.insertAdjacentElement('afterend', errRow);
 
     function evaluateNames(strict) {
-      var firstInvalid = null;
-      inputs.forEach(function (inp) {
+      var scripts = [];
+      var states = inputs.map(function (inp) {
         var raw = String(inp.value || '');
         if (strict) {
           var trimmed = raw.trim();
@@ -596,17 +598,27 @@
             raw = trimmed;
           }
         }
-        var ok = isValidName(raw, !strict);
-        inp.classList.toggle('ac-input-invalid', !ok);
-        if (ok) {
-          inp.removeAttribute('aria-invalid');
+        var script = detectScript(raw, !strict);
+        if (script === 'ar' || script === 'en') scripts.push(script);
+        return { inp: inp, script: script };
+      });
+
+      var crossMismatch = scripts.length > 1 && scripts.some(function (s) { return s !== scripts[0]; });
+      var firstInvalid = null;
+
+      states.forEach(function (st) {
+        var isBad = st.script === 'invalid' || (crossMismatch && st.script !== 'empty');
+        st.inp.classList.toggle('ac-input-invalid', isBad);
+        if (isBad) {
+          st.inp.setAttribute('aria-invalid', 'true');
+          if (!firstInvalid) firstInvalid = st.inp;
         } else {
-          inp.setAttribute('aria-invalid', 'true');
-          if (!firstInvalid) firstInvalid = inp;
+          st.inp.removeAttribute('aria-invalid');
         }
       });
 
       var hasError = !!firstInvalid;
+      hintRow.hidden = hasError;
       errRow.hidden = !hasError;
       if (!hasError) closePopover();
       return firstInvalid;
@@ -695,7 +707,11 @@
     trigger.className = 'ac-pass-tip__trigger';
     trigger.setAttribute('aria-label', 'لماذا كلمة المرور العربية أكثر أماناً؟');
     trigger.setAttribute('aria-expanded', 'false');
-    trigger.textContent = '؟';
+    trigger.innerHTML =
+      '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false">' +
+      '<path d="M8 3.5v5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
+      '<circle cx="8" cy="11.9" r="1.15" fill="currentColor"/>' +
+      '</svg>';
 
     var pop = document.createElement('span');
     pop.className = 'ac-pass-tip__popover';
