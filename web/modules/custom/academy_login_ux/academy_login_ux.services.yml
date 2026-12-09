@@ -17,3 +17,8 @@ services:
             'Back to login': 'العودة إلى تسجيل الدخول'
     tags:
       - { name: string_translator, priority: 40 }
+
+  academy_login_ux.package_manager_bind_mount_excluder:
+    class: Drupal\academy_login_ux\EventSubscriber\PackageManagerBindMountExcluder
+    tags:
+      - { name: event_subscriber }
