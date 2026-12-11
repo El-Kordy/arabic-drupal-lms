@@ -870,3 +870,114 @@ input[name="name"][dir="rtl"] {
     transition-duration: 0.01ms !important;
   }
 }
+/* ==========================================================================
+   Patch 3C — Social Login Icons Row (RTL: Google, GitHub, TikTok, Facebook, X)
+   Matches .ac-nav-icon-btn geometry & Light/Dark palette
+   ========================================================================== */
+.user-form-page .user-form-page__page-title:has(+ .ac-social-auth) {
+  margin-block-end: 10px !important;
+}
+
+.ac-social-auth {
+  direction: rtl;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  margin-block: 0 20px;
+}
+
+.ac-social-auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ac-social-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  min-height: 38px;
+  padding: 0;
+  border: 1px solid #e4e4e7;
+  border-radius: 8px;
+  background: transparent;
+  color: #52525b;
+  box-shadow: none;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+}
+
+/* Invisible touch-target expander -> 44x44px WCAG target on mobile */
+.ac-social-btn::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+}
+
+.ac-social-btn svg {
+  width: 17px;
+  height: 17px;
+  display: block;
+  fill: currentColor;
+  pointer-events: none;
+}
+
+.ac-social-btn:hover,
+.ac-social-btn:focus-visible {
+  background: #f4f5f5;
+  border-color: #18181b;
+  color: #18181b;
+  outline: none;
+}
+
+.ac-social-btn:active {
+  background: #e4e4e7;
+  color: #18181b;
+}
+
+/* Individual provider hooks (ready for independent styling / OAuth states) */
+.ac-social-btn--google {}
+.ac-social-btn--github {}
+.ac-social-btn--tiktok {}
+.ac-social-btn--facebook {}
+.ac-social-btn--x {}
+
+.ac-social-auth__notice {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: #52525b;
+}
+
+.ac-social-auth__notice[hidden] {
+  display: none;
+}
+
+/* Ubuntu 26.04 Yaru Dark Option A Monochrome */
+html.gin--dark-mode .ac-social-btn,
+html[data-ac-theme="dark"] .ac-social-btn {
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #d4d4d8;
+}
+
+html.gin--dark-mode .ac-social-btn:hover,
+html.gin--dark-mode .ac-social-btn:focus-visible,
+html[data-ac-theme="dark"] .ac-social-btn:hover,
+html[data-ac-theme="dark"] .ac-social-btn:focus-visible {
+  background: #353535;
+  border-color: #ffffff38;
+  color: #fafafa;
+}
+
+html.gin--dark-mode .ac-social-auth__notice,
+html[data-ac-theme="dark"] .ac-social-auth__notice {
+  color: #a1a1aa;
+}

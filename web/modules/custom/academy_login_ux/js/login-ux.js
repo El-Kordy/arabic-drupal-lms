@@ -1108,6 +1108,8 @@
       else if (/^create new account$/i.test(txt)) h.textContent = 'إنشاء حساب جديد';
     });
 
+    enhanceAuthSocialRow();
+
     if (/create new account/i.test(document.title || '')) {
       document.title = document.title.replace(/create new account/i, 'إنشاء حساب جديد');
     }
@@ -1120,6 +1122,99 @@
       else if (/back to login/i.test(raw)) a.textContent = 'العودة إلى تسجيل الدخول';
       else if (/^log\s*in$/i.test(raw)) a.textContent = 'تسجيل الدخول';
     });
+  }
+
+  function enhanceAuthSocialRow() {
+    var path = window.location.pathname || '';
+    var isRegisterPage = path.indexOf('/user/register') !== -1 || !!document.querySelector('form.user-register-form');
+    var isLoginPage = path.indexOf('/user/login') !== -1 || !!document.querySelector('form.user-login-form');
+    if (!isLoginPage && !isRegisterPage) return;
+
+    var titleEl = document.querySelector('h1.user-form-page__page-title, .user-form-page__page-title');
+    if (!titleEl || document.querySelector('.ac-social-auth')) return;
+
+    // Exact RTL visual order (right -> left): Google, GitHub, TikTok, Facebook, X
+    var providers = [
+      {
+        id: 'google',
+        name: 'Google',
+        path: 'M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z'
+      },
+      {
+        id: 'github',
+        name: 'GitHub',
+        path: 'M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12'
+      },
+      {
+        id: 'tiktok',
+        name: 'TikTok',
+        path: 'M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z'
+      },
+      {
+        id: 'facebook',
+        name: 'Facebook',
+        path: 'M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.5 9.101 11.647Z'
+      },
+      {
+        id: 'x',
+        name: 'X',
+        path: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'
+      }
+    ];
+
+    var wrap = document.createElement('div');
+    wrap.className = 'ac-social-auth';
+    wrap.setAttribute('role', 'region');
+    wrap.setAttribute('aria-label', isRegisterPage ? 'التسجيل السريع عبر حسابات التواصل' : 'تسجيل الدخول السريع عبر حسابات التواصل');
+
+    var row = document.createElement('div');
+    row.className = 'ac-social-auth__row';
+
+    var notice = document.createElement('p');
+    notice.className = 'ac-social-auth__notice';
+    notice.setAttribute('role', 'status');
+    notice.setAttribute('aria-live', 'polite');
+    notice.hidden = true;
+
+    var hideTimer = null;
+    var svgNS = 'http://www.w3.org/2000/svg';
+
+    providers.forEach(function (p) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'ac-social-btn ac-social-btn--' + p.id;
+      btn.setAttribute('data-provider', p.id);
+      var label = (isRegisterPage ? 'التسجيل عبر ' : 'تسجيل الدخول عبر ') + p.name;
+      btn.setAttribute('aria-label', label);
+      btn.setAttribute('title', label);
+
+      var svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      svg.setAttribute('focusable', 'false');
+
+      var pathEl = document.createElementNS(svgNS, 'path');
+      pathEl.setAttribute('d', p.path);
+      svg.appendChild(pathEl);
+      btn.appendChild(svg);
+
+      btn.addEventListener('click', function () {
+        notice.textContent = (isRegisterPage
+          ? 'التسجيل السريع عبر ' + p.name + ' قريباً — يمكنك إكمال النموذج أدناه الآن.'
+          : 'تسجيل الدخول السريع عبر ' + p.name + ' قريباً — يمكنك الدخول بالبريد الإلكتروني أدناه الآن.');
+        notice.hidden = false;
+        if (hideTimer) window.clearTimeout(hideTimer);
+        hideTimer = window.setTimeout(function () {
+          notice.hidden = true;
+        }, 4500);
+      });
+
+      row.appendChild(btn);
+    });
+
+    wrap.appendChild(row);
+    wrap.appendChild(notice);
+    titleEl.insertAdjacentElement('afterend', wrap);
   }
 
   function runAll() {
