@@ -1,0 +1,47 @@
+uuid: f5442f06-cf86-426a-befc-7e35c5cf04d2
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_answer_evaluated.activity
+    - field.field.message.lms_messages_answer_evaluated.answer
+    - field.field.message.lms_messages_answer_evaluated.course
+    - message.template.lms_messages_answer_evaluated
+_core:
+  default_config_hash: amlquV-UMVYXPip3tX8Hz9WGndS_3rSQsoZYE-xt460
+id: message.lms_messages_answer_evaluated.default
+targetEntityType: message
+bundle: lms_messages_answer_evaluated
+mode: default
+content:
+  activity:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  answer:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  course:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

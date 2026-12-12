@@ -1,0 +1,24 @@
+uuid: 887ae090-337f-4315-ac3e-573ce0f68934
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.lms_activity.field_mhtw_lshrh
+    - lms.lms_activity_type.mhtw_ldrs
+  module:
+    - text
+id: lms_activity.mhtw_ldrs.field_mhtw_lshrh
+field_name: field_mhtw_lshrh
+entity_type: lms_activity
+bundle: mhtw_ldrs
+label: 'محتوى الشرح'
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  display_summary: false
+  required_summary: false
+  allowed_formats: {  }
+field_type: text_with_summary

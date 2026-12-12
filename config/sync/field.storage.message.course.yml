@@ -1,0 +1,22 @@
+uuid: 6a8c015c-44b3-4d1b-ba38-6312a4b23847
+langcode: en
+status: true
+dependencies:
+  module:
+    - group
+    - message
+_core:
+  default_config_hash: 4DIUxzilBwLUBT_N10yt9I5uI0Yq-_TBvNbK98QN9tU
+id: message.course
+field_name: course
+entity_type: message
+type: entity_reference
+settings:
+  target_type: group
+module: core
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

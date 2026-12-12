@@ -1,0 +1,22 @@
+uuid: 63f3e7b3-318e-4e6d-8b01-f6ee2c550b93
+langcode: en
+status: true
+dependencies:
+  module:
+    - comment
+    - message
+_core:
+  default_config_hash: SMSKrSPux1AeZwQ0nfuGApsVfovNZGTPvvBxNZ1DsSU
+id: message.comment
+field_name: comment
+entity_type: message
+type: entity_reference
+settings:
+  target_type: comment
+module: core
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

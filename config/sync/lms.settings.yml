@@ -1,0 +1,7 @@
+_core:
+  default_config_hash: 9A0IYU8lsOoy-_wGm6Te3hYdrjMh86mcN8eWgPyMw48
+langcode: en
+allow_to_enter_ungraded: false
+use_revisions: false
+show_editor_reset_button: true
+activity_page_title: '[lms_lesson:label] - [lms_activity:label]'

@@ -1,0 +1,11 @@
+uuid: 1dc2d340-4b9f-46cb-b320-50c80651fb67
+langcode: ar
+status: true
+dependencies: {  }
+id: sw_l_khtyr_mn_mtaadd
+name: 'سؤال اختيار من متعدد'
+description: ''
+pluginId: select_feedback
+pluginConfiguration:
+  selection_type: single
+defaultMaxScore: 10

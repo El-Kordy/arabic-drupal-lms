@@ -1,0 +1,33 @@
+uuid: 779bca8b-35d4-427e-8b73-2b084d4e0d96
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_reminder.course
+    - message.template.lms_messages_course_reminder
+_core:
+  default_config_hash: J7BvDTIoXR1rpKiU_Qa70NfADywwzf2Cz1cNXL1th0E
+id: message.lms_messages_course_reminder.default
+targetEntityType: message
+bundle: lms_messages_course_reminder
+mode: default
+content:
+  course:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_0:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_1:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

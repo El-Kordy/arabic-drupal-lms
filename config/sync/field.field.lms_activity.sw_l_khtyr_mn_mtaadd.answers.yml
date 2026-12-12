@@ -1,0 +1,23 @@
+uuid: 2bd3a4d4-3722-48ff-8c60-1eea52176125
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.lms_activity.answers
+    - lms.lms_activity_type.sw_l_khtyr_mn_mtaadd
+  module:
+    - lms_answer_plugins
+_core:
+  default_config_hash: aFdPmU2ajbQSv4rAXTJR0xuM5rNyWyP7__5JnONTbHo
+id: lms_activity.sw_l_khtyr_mn_mtaadd.answers
+field_name: answers
+entity_type: lms_activity
+bundle: sw_l_khtyr_mn_mtaadd
+label: Answers
+description: ''
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: lms_answer

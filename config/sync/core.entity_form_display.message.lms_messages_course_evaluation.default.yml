@@ -1,0 +1,36 @@
+uuid: 69fd6cf8-7a67-42ca-ad78-16c046a5ed9d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_evaluation.course
+    - field.field.message.lms_messages_course_evaluation.user
+    - message.template.lms_messages_course_evaluation
+_core:
+  default_config_hash: T1Oy9dG2yoAh6ZJcJG51vfBth7pJh6qxfCwpDsT4gSQ
+id: message.lms_messages_course_evaluation.default
+targetEntityType: message
+bundle: lms_messages_course_evaluation
+mode: default
+content:
+  course:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  user:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

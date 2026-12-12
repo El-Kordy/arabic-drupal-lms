@@ -1,0 +1,71 @@
+uuid: 5faf0748-1277-488c-95c7-c982f258a606
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.field.lms_activity.mhtw_ldrs.field_activity_format
+    - field.field.lms_activity.mhtw_ldrs.field_duration_minutes
+    - field.field.lms_activity.mhtw_ldrs.field_mhtw_lshrh
+    - lms.lms_activity_type.mhtw_ldrs
+  module:
+    - text
+id: lms_activity.mhtw_ldrs.default
+targetEntityType: lms_activity
+bundle: mhtw_ldrs
+mode: default
+content:
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_activity_format:
+    type: options_select
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  field_duration_minutes:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  field_mhtw_lshrh:
+    type: text_textarea_with_summary
+    weight: 27
+    region: content
+    settings:
+      rows: 9
+      summary_rows: 3
+      placeholder: ''
+      show_summary: false
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 26
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

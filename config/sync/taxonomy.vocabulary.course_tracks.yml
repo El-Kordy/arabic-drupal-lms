@@ -1,0 +1,9 @@
+uuid: 55d9343f-db3e-4193-88d0-70e4d4e79488
+langcode: ar
+status: true
+dependencies: {  }
+name: 'مسارات التعلم'
+vid: course_tracks
+description: 'تصنيفات ومسارات الدورات التدريبية في الأكاديمية.'
+weight: 0
+new_revision: false

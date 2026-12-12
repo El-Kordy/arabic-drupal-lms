@@ -1,0 +1,43 @@
+uuid: 89976f67-63e0-4581-bbbf-56bfee697e06
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.field.lms_activity.mhtw_ldrs.field_activity_format
+    - field.field.lms_activity.mhtw_ldrs.field_duration_minutes
+    - field.field.lms_activity.mhtw_ldrs.field_mhtw_lshrh
+    - lms.lms_activity_type.mhtw_ldrs
+  module:
+    - text
+    - user
+id: lms_activity.mhtw_ldrs.default
+targetEntityType: lms_activity
+bundle: mhtw_ldrs
+mode: default
+content:
+  field_mhtw_lshrh:
+    type: text_default
+    label: above
+    settings: {  }
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  name:
+    type: string
+    label: above
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: -4
+    region: content
+  uid:
+    type: author
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  field_activity_format: true
+  field_duration_minutes: true

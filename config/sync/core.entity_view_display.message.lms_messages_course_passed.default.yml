@@ -1,0 +1,33 @@
+uuid: f991d50d-4335-4319-8633-1c9e02a8fe41
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_passed.course
+    - message.template.lms_messages_course_passed
+_core:
+  default_config_hash: IMleMyrnLg7FSazdFagtNvUxduM648xzmtaxEeHtXGY
+id: message.lms_messages_course_passed.default
+targetEntityType: message
+bundle: lms_messages_course_passed
+mode: default
+content:
+  course:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_0:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_1:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

@@ -1,0 +1,25 @@
+uuid: 81e1129b-4826-4619-b602-cca28aef8c78
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_failed.course
+    - message.template.lms_messages_course_failed
+_core:
+  default_config_hash: L24NKeh5P5hKF1mzHlXZRnTzwb9LHSfeBsmnXUEv4AQ
+id: message.lms_messages_course_failed.default
+targetEntityType: message
+bundle: lms_messages_course_failed
+mode: default
+content:
+  course:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

@@ -1,0 +1,19 @@
+uuid: bb85f75b-b460-41a5-99a6-eb7fb7ad9171
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_course_summary
+    - group.type.lms_course
+id: group.lms_course.field_course_summary
+field_name: field_course_summary
+entity_type: group
+bundle: lms_course
+label: 'وصف مختصر للكورس'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

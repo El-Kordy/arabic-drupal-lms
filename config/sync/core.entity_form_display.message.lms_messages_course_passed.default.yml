@@ -1,0 +1,25 @@
+uuid: 2030a760-e6fb-46fa-9618-962d186663c5
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_passed.course
+    - message.template.lms_messages_course_passed
+_core:
+  default_config_hash: ziqlaEk8QhsAAcsJz-fTD6uy1bAWDH6PWVJlbmgItEY
+id: message.lms_messages_course_passed.default
+targetEntityType: message
+bundle: lms_messages_course_passed
+mode: default
+content:
+  course:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

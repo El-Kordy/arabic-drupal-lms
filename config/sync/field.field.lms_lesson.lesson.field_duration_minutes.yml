@@ -1,0 +1,24 @@
+uuid: 8c958d92-15f8-48a0-ae4a-fcee9eb7f412
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.lms_lesson.field_duration_minutes
+  module:
+    - lms
+id: lms_lesson.lesson.field_duration_minutes
+field_name: field_duration_minutes
+entity_type: lms_lesson
+bundle: lesson
+label: 'مدة المحاضرة (بالدقائق) — اختياري'
+description: 'يُحسب تلقائياً من مجموع أنشطة المحاضرة إذا تُرك فارغاً.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 600
+  prefix: ''
+  suffix: ' دقيقة'
+field_type: integer

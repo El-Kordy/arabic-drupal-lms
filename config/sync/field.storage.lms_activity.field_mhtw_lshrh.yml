@@ -1,0 +1,19 @@
+uuid: 2924941d-25ba-418b-84c3-b5d122339c85
+langcode: ar
+status: true
+dependencies:
+  module:
+    - lms
+    - text
+id: lms_activity.field_mhtw_lshrh
+field_name: field_mhtw_lshrh
+entity_type: lms_activity
+type: text_with_summary
+settings: {  }
+module: text
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,23 @@
+uuid: 1be425b6-ad19-404e-b458-24810af7a3c5
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.lms_activity.field_activity_format
+    - lms.lms_activity_type.mhtw_ldrs
+  module:
+    - options
+id: lms_activity.mhtw_ldrs.field_activity_format
+field_name: field_activity_format
+entity_type: lms_activity
+bundle: mhtw_ldrs
+label: 'نوع المحتوى'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: reading
+default_value_callback: ''
+settings: {  }
+field_type: list_string

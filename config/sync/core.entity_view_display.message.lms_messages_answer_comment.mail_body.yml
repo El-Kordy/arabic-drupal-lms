@@ -1,0 +1,33 @@
+uuid: c075691a-9a34-497f-88b1-91c030d37b53
+langcode: ar
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_body
+    - field.field.message.lms_messages_answer_comment.activity
+    - field.field.message.lms_messages_answer_comment.answer
+    - field.field.message.lms_messages_answer_comment.comment
+    - field.field.message.lms_messages_answer_comment.course
+    - field.field.message.lms_messages_answer_comment.user
+    - message.template.lms_messages_answer_comment
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: message.lms_messages_answer_comment.mail_body
+targetEntityType: message
+bundle: lms_messages_answer_comment
+mode: mail_body
+content:
+  partial_1:
+    weight: 0
+    region: content
+hidden:
+  activity: true
+  answer: true
+  comment: true
+  course: true
+  partial_0: true
+  user: true

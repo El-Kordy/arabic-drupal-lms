@@ -1,0 +1,34 @@
+uuid: 9677e264-67b9-4788-b93f-a4d0c691963b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.answers
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.feedback_if_correct
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.feedback_if_wrong
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.field_duration_minutes
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.question
+    - lms.lms_activity_type.sw_l_khtyr_mn_mtaadd
+  module:
+    - text
+_core:
+  default_config_hash: o0LE4rvkLClVmHQZE7J1rtK_R2kaUPsDfSWlw_t4u4I
+id: lms_activity.sw_l_khtyr_mn_mtaadd.default
+targetEntityType: lms_activity
+bundle: sw_l_khtyr_mn_mtaadd
+mode: default
+content:
+  question:
+    type: text_default
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden:
+  answers: true
+  feedback_if_correct: true
+  feedback_if_wrong: true
+  field_duration_minutes: true
+  name: true
+  uid: true

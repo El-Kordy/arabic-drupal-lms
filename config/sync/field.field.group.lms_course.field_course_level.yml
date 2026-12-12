@@ -1,0 +1,23 @@
+uuid: f1dfea51-d1f6-47fa-b8ee-379b8bf052b3
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_course_level
+    - group.type.lms_course
+  module:
+    - options
+id: group.lms_course.field_course_level
+field_name: field_course_level
+entity_type: group
+bundle: lms_course
+label: 'مستوى الكورس'
+description: ''
+required: false
+translatable: true
+default_value:
+  -
+    value: beginner
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,24 @@
+uuid: ae7ff3af-8b1a-4d7d-bfcf-2dcbb52b9226
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_course_cover
+    - group.type.lms_course
+    - media.type.image
+id: group.lms_course.field_course_cover
+field_name: field_course_cover
+entity_type: group
+bundle: lms_course
+label: 'صورة الكورس'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:media'
+  handler_settings:
+    target_bundles:
+      image: image
+field_type: entity_reference

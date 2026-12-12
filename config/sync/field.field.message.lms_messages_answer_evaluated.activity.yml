@@ -1,0 +1,29 @@
+uuid: 377448e0-f983-4edc-8b4f-d3b63bb2746a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.activity
+    - message.template.lms_messages_answer_evaluated
+_core:
+  default_config_hash: Wps23_lZZbdeZBWf_uGOZ4dsluwRSZxg961ZMZF8-_A
+id: message.lms_messages_answer_evaluated.activity
+field_name: activity
+entity_type: message
+bundle: lms_messages_answer_evaluated
+label: Activity
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:lms_activity'
+  handler_settings:
+    target_bundles: {  }
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

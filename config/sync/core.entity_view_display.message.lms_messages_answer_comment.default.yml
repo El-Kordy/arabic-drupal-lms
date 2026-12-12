@@ -1,0 +1,69 @@
+uuid: 1d96132f-f9ce-4c67-b816-d161f60f9f01
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_answer_comment.activity
+    - field.field.message.lms_messages_answer_comment.answer
+    - field.field.message.lms_messages_answer_comment.comment
+    - field.field.message.lms_messages_answer_comment.course
+    - field.field.message.lms_messages_answer_comment.user
+    - message.template.lms_messages_answer_comment
+_core:
+  default_config_hash: caa3CmB-W1EW3HFEmC5KYuyvWr7O7oP6IP0XN3hYmEk
+id: message.lms_messages_answer_comment.default
+targetEntityType: message
+bundle: lms_messages_answer_comment
+mode: default
+content:
+  activity:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  answer:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 4
+    region: content
+  comment:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+  course:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 2
+    region: content
+  partial_0:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_1:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  user:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 3
+    region: content
+hidden: {  }

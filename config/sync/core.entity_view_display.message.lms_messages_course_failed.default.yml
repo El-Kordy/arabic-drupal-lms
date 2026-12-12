@@ -1,0 +1,33 @@
+uuid: 5ddacf6b-52a9-4e54-b065-2617c9d4e4f8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_failed.course
+    - message.template.lms_messages_course_failed
+_core:
+  default_config_hash: XrcLs8jsxyHpdyU_CB2IfHvcuehTpCN5u-JrHlalENI
+id: message.lms_messages_course_failed.default
+targetEntityType: message
+bundle: lms_messages_course_failed
+mode: default
+content:
+  course:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_0:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_1:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+hidden: {  }

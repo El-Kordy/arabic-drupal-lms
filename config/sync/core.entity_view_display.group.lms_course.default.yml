@@ -1,0 +1,43 @@
+uuid: 78475366-2628-49c5-a530-0c2ca296ada3
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.field.group.lms_course.field_course_cover
+    - field.field.group.lms_course.field_course_level
+    - field.field.group.lms_course.field_course_summary
+    - field.field.group.lms_course.field_course_track
+    - group.type.lms_course
+  module:
+    - lms
+id: group.lms_course.default
+targetEntityType: group
+bundle: lms_course
+mode: default
+content:
+  label:
+    type: string
+    label: hidden
+    settings:
+      link_to_entity: false
+      link_rel: canonical
+    third_party_settings: {  }
+    weight: -5
+    region: content
+  start_link:
+    type: lms_component_formatter
+    label: hidden
+    settings: {  }
+    third_party_settings: {  }
+    weight: 10
+    region: content
+hidden:
+  changed: true
+  created: true
+  field_course_cover: true
+  field_course_level: true
+  field_course_summary: true
+  field_course_track: true
+  lessons: true
+  membership_validation: true
+  uid: true

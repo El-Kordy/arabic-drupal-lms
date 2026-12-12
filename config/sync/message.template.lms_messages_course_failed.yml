@@ -1,0 +1,24 @@
+uuid: 87409859-21aa-462a-a651-8044fc0f8303
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: mmhAQOHKgxrrxXZ6ZOCXNKkVZE0YKPYtLlZ2EQz5fNY
+template: lms_messages_course_failed
+label: 'Course failed'
+description: 'Created when a student fails a course.'
+text:
+  -
+    value: 'You have not passed the "[message:course:entity:title]" course'
+    format: plain_text
+  -
+    value: "Unfortunately you have not passed the \"[message:course:entity:title]\" course.\r\nYour results: [site:base-url]/group/[message:course:target_id]/course-results"
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

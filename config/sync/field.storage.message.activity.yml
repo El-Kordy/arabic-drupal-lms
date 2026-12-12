@@ -1,0 +1,22 @@
+uuid: 3aa6354d-b4ba-4cf0-b757-84bda2d068ac
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+    - message
+_core:
+  default_config_hash: OhE8AWsTyAB8PTWZMA0iKv7gfVxj5JvL8LC6hoFYIa8
+id: message.activity
+field_name: activity
+entity_type: message
+type: entity_reference
+settings:
+  target_type: lms_activity
+module: core
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

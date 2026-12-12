@@ -1,0 +1,30 @@
+uuid: 48983023-af05-4a5a-94b6-696ada6abd7a
+langcode: ar
+status: true
+dependencies:
+  module:
+    - lms_answer_plugins
+active_version: 0ea54118b7604b75
+versioned_properties:
+  active:
+    settings:
+      prop_field_definitions: {  }
+    fallback_metadata:
+      slot_definitions:
+        question_display:
+          title: 'Question Display'
+          description: 'The formatted question text containing the drop zones.'
+        instructions:
+          title: Instructions
+          description: 'Instructional text for the user.'
+        draggable_pool:
+          title: 'Draggable Pool'
+          description: 'The pool of draggable answer items.'
+        hidden_answer_field:
+          title: 'Hidden Answer Field'
+          description: 'A slot for the hidden form field that stores the answer.'
+label: 'LMS Drag and Drop'
+id: sdc.lms_answer_plugins.lms_drag_and_drop
+provider: lms_answer_plugins
+source: sdc
+source_local_id: 'lms_answer_plugins:lms_drag_and_drop'

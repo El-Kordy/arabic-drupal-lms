@@ -1,0 +1,76 @@
+uuid: fe77ae52-01ca-4118-8971-65d476b5d06b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.answers
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.feedback_if_correct
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.feedback_if_wrong
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.field_duration_minutes
+    - field.field.lms_activity.sw_l_khtyr_mn_mtaadd.question
+    - lms.lms_activity_type.sw_l_khtyr_mn_mtaadd
+  module:
+    - lms_answer_plugins
+    - text
+_core:
+  default_config_hash: aSaPIImSOhJABLkMEHvOm9NwGLP5Fb40Bw9Wtx_A8rM
+id: lms_activity.sw_l_khtyr_mn_mtaadd.default
+targetEntityType: lms_activity
+bundle: sw_l_khtyr_mn_mtaadd
+mode: default
+content:
+  answers:
+    type: lms_answer
+    weight: 2
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  feedback_if_correct:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  feedback_if_wrong:
+    type: text_textarea
+    weight: 4
+    region: content
+    settings:
+      rows: 3
+      placeholder: ''
+    third_party_settings: {  }
+  field_duration_minutes:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: 0
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  question:
+    type: text_textarea
+    weight: 1
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 26
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+hidden:
+  created: true
+  uid: true

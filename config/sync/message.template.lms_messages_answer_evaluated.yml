@@ -1,0 +1,24 @@
+uuid: b099a62b-f1ea-441a-b117-a5beb207d094
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: L65H7mlE613TvsaBW9N6MHhXxke7MPYLvZrBWsrqdzU
+template: lms_messages_answer_evaluated
+label: 'Answer evaluated'
+description: 'Created when a teacher evaluates a student answer.'
+text:
+  -
+    value: 'Your answer on the "[message:course:entity:title]" course has been evaluated'
+    format: plain_text
+  -
+    value: "Your answer to the \"[message:activity:entity:label]\" activity of the \"[message:course:entity:title]\" course has been evaluated.\r\nYour results: [site:base-url]/group/[message:course:target_id]/course-results"
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

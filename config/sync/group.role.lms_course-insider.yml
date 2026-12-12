@@ -1,0 +1,17 @@
+uuid: 59787a41-efd8-4313-b60a-0806f2e669bc
+langcode: ar
+status: true
+dependencies:
+  config:
+    - group.type.lms_course
+    - user.role.authenticated
+id: lms_course-insider
+label: 'Course Member'
+weight: 4
+admin: false
+scope: insider
+global_role: authenticated
+group_type: lms_course
+permissions:
+  - 'leave group'
+  - 'view group'

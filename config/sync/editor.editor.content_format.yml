@@ -13,6 +13,25 @@ editor: ckeditor5
 settings:
   toolbar:
     items:
+      - '-'
+      - '|'
+      - superscript
+      - subscript
+      - strikethrough
+      - specialCharacters
+      - underline
+      - style
+      - horizontalLine
+      - showBlocks
+      - fullscreen
+      - findAndReplace
+      - emoji
+      - fontSize
+      - restrictedEditing
+      - insertTemplate
+      - todoList
+      - Accordion
+      - detail
       - heading
       - bold
       - italic
@@ -31,6 +50,11 @@ settings:
       - redo
       - removeFormat
       - sourceEditing
+      - pageBreak
+      - highlight
+      - fontFamily
+      - fontBackgroundColor
+      - fontColor
   plugins:
     ckeditor5_alignment:
       enabled_alignments:
@@ -75,10 +99,66 @@ settings:
       properties:
         reversed: true
         startIndex: true
-        styles: false
+        styles: true
       multiBlock: true
+    ckeditor5_plugin_pack_emoji_emoji:
+      definitionsUrl: ''
+      dropdownLimit: 6
+      skinTone: default
+      useCustomFont: false
+      version: 16
+    ckeditor5_plugin_pack_find_and_replace__find_and_replace:
+      ui_type: dialog
+    ckeditor5_plugin_pack_font__font_color:
+      colors: {  }
+      use_default_colors: true
+      use_colorpicker: true
+      font_color_columns: 5
+      font_color_document_colors: 10
+      bg_color_columns: 5
+      bg_color_document_colors: 10
+    ckeditor5_plugin_pack_font__font_family:
+      options: ''
+    ckeditor5_plugin_pack_font__font_size:
+      options: ''
+    ckeditor5_plugin_pack_highlight__highlight:
+      options: {  }
+      use_default_markers: true
+      attach_styles: false
+    ckeditor5_plugin_pack_link_attributes__link_attributes:
+      attributes: {  }
+    ckeditor5_plugin_pack_paste_markdown__paste_markdown:
+      enabled: true
+    ckeditor5_plugin_pack_todo_document_list__todo_document_list:
+      attach_default_styles: true
+    ckeditor5_plugin_pack_word_count__word_count:
+      word_count_enabled: true
+      word_count_mode: words_only
     ckeditor5_sourceEditing:
       allowed_tags: {  }
+    ckeditor5_style:
+      styles:
+        -
+          label: 'ملاحظة عامة (Neutral)'
+          element: '<p class="msg-neutral">'
+        -
+          label: 'معلومة مميزة (Primary Purple)'
+          element: '<p class="msg-primary">'
+        -
+          label: 'نتيجة ناجحة (Success Mint)'
+          element: '<p class="msg-success">'
+        -
+          label: 'تحذير مهم (Warning Amber)'
+          element: '<p class="msg-warning">'
+        -
+          label: 'تنبيه خطير (Danger Rose)'
+          element: '<p class="msg-danger">'
+        -
+          label: 'مفتاح اختصار (Keyboard Key)'
+          element: '<span class="kbd-key">'
+        -
+          label: 'زر رابط (Action Button)'
+          element: '<a class="btn-academy">'
     linkit_extension:
       linkit_enabled: true
       linkit_profile: default

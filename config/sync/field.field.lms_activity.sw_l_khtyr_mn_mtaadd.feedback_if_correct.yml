@@ -1,0 +1,24 @@
+uuid: 69a0ffee-6b5f-430b-b56b-ede867279e4b
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.lms_activity.feedback_if_correct
+    - lms.lms_activity_type.sw_l_khtyr_mn_mtaadd
+  module:
+    - text
+_core:
+  default_config_hash: cvLQa8yZxRJSYdSlayp8ZPuzr9UljjWnpQxWEDaJb5M
+id: lms_activity.sw_l_khtyr_mn_mtaadd.feedback_if_correct
+field_name: feedback_if_correct
+entity_type: lms_activity
+bundle: sw_l_khtyr_mn_mtaadd
+label: 'Answer feedback if correct'
+description: 'Feedback to give the student when they have selected the correct answer.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long

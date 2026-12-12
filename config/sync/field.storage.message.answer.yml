@@ -1,0 +1,22 @@
+uuid: efa1821f-acdc-481e-9ad9-d9488c42cf16
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+    - message
+_core:
+  default_config_hash: LqTvdIZZ_L9FDhkCUDpe6pa7r7TGKq44cH2rPfKx1uk
+id: message.answer
+field_name: answer
+entity_type: message
+type: entity_reference
+settings:
+  target_type: lms_answer
+module: core
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

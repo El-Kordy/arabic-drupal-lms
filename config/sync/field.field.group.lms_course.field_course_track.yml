@@ -1,0 +1,25 @@
+uuid: 37798137-9c39-44cd-93e5-8f0466606219
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.group.field_course_track
+    - group.type.lms_course
+    - taxonomy.vocabulary.course_tracks
+id: group.lms_course.field_course_track
+field_name: field_course_track
+entity_type: group
+bundle: lms_course
+label: 'المسار التعليمي'
+description: ''
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:taxonomy_term'
+  handler_settings:
+    target_bundles:
+      course_tracks: course_tracks
+    auto_create: true
+field_type: entity_reference

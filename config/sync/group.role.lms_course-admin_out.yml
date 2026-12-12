@@ -1,0 +1,15 @@
+uuid: 1c13d168-a224-4a8a-9a9b-002f63331034
+langcode: ar
+status: true
+dependencies:
+  config:
+    - group.type.lms_course
+    - user.role.administrator
+id: lms_course-admin_out
+label: 'Course Admin (Outsider)'
+weight: 1
+admin: true
+scope: outsider
+global_role: administrator
+group_type: lms_course
+permissions: {  }

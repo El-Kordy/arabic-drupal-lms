@@ -1,0 +1,24 @@
+uuid: d69e81a8-000c-4e76-b87a-55b7942e4c3b
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: essksdeJlzOL6uZOc4GfvdgZLMuiAxnFfzSHxJJ6UIg
+template: lms_messages_rejected_request
+label: 'Membership request rejected'
+description: "Created when a student's membership request is rejected"
+text:
+  -
+    value: 'Your course access request to "[message:course:entity:title]" has been rejected'
+    format: plain_text
+  -
+    value: 'You cannot access the "[message:course:entity:title]" course.'
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

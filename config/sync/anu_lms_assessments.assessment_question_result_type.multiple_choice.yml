@@ -1,8 +1,0 @@
-uuid: d89cbf8e-08ea-421d-ae43-16c26a91b786
-langcode: en-gb
-status: true
-dependencies: {  }
-_core:
-  default_config_hash: EgYfUO1LVNo21jfIYGgb1efkMFwwTBhLVWtwxe5OevM
-id: multiple_choice
-label: 'Multiple choice'

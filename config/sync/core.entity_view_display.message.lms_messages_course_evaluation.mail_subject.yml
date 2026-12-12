@@ -1,0 +1,27 @@
+uuid: 2c23f3ff-5834-4807-be5c-2551bcea2ce3
+langcode: ar
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_subject
+    - field.field.message.lms_messages_course_evaluation.course
+    - field.field.message.lms_messages_course_evaluation.user
+    - message.template.lms_messages_course_evaluation
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: message.lms_messages_course_evaluation.mail_subject
+targetEntityType: message
+bundle: lms_messages_course_evaluation
+mode: mail_subject
+content:
+  partial_0:
+    weight: 0
+    region: content
+hidden:
+  course: true
+  partial_1: true
+  user: true

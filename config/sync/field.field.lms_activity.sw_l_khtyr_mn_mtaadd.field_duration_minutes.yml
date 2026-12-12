@@ -1,0 +1,23 @@
+uuid: 139214cf-0e12-4e2a-a810-d4cce9e8b2cc
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.lms_activity.field_duration_minutes
+    - lms.lms_activity_type.sw_l_khtyr_mn_mtaadd
+id: lms_activity.sw_l_khtyr_mn_mtaadd.field_duration_minutes
+field_name: field_duration_minutes
+entity_type: lms_activity
+bundle: sw_l_khtyr_mn_mtaadd
+label: 'المدة (بالدقائق)'
+description: 'أدخل مدة الفيديو أو القراءة بالدقائق ليُحدّث إجمالي مدة الكورس تلقائياً.'
+required: false
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings:
+  min: 0
+  max: 600
+  prefix: ''
+  suffix: ' دقيقة'
+field_type: integer

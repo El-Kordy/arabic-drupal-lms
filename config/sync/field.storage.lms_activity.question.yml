@@ -1,0 +1,21 @@
+uuid: 34eb7589-ef57-4e2e-b45a-d502029a86ec
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+    - text
+_core:
+  default_config_hash: 0MsU9o3Gl8AoqBmMUdTJMF2ShB28a1xcXiGP5ORsxkk
+id: lms_activity.question
+field_name: question
+entity_type: lms_activity
+type: text_long
+settings: {  }
+module: text
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

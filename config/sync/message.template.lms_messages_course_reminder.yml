@@ -1,0 +1,24 @@
+uuid: 9b61734c-301a-4fdb-a4b9-31d461747f1c
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: ztxZzlcgdTSWya1Tzr-dvriYQqrgTbPAC_Lr3kVbCuU
+template: lms_messages_course_reminder
+label: 'Course reminder'
+description: 'Created when a student has been inactive on a course for the course reminder frequency.'
+text:
+  -
+    value: 'Continue the "[message:course:entity:title]" course'
+    format: plain_text
+  -
+    value: "You have not been active on the \"[message:course:entity:title]\" course for a while.\r\nPick up where you left off: [site:base-url]/group/[message:course:target_id]\r\nStop reminders for this course: [message:lms-cancel-reminders-url]"
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

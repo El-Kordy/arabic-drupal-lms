@@ -1,0 +1,25 @@
+uuid: 5e22aac1-16eb-467f-b585-46a0a0a8affd
+langcode: ar
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_body
+    - field.field.message.lms_messages_course_reminder.course
+    - message.template.lms_messages_course_reminder
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: message.lms_messages_course_reminder.mail_body
+targetEntityType: message
+bundle: lms_messages_course_reminder
+mode: mail_body
+content:
+  partial_1:
+    weight: 0
+    region: content
+hidden:
+  course: true
+  partial_0: true

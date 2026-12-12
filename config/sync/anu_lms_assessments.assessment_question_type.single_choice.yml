@@ -1,8 +1,0 @@
-uuid: 734852aa-f2e0-4c40-b361-55164824a16d
-langcode: en-gb
-status: true
-dependencies: {  }
-_core:
-  default_config_hash: ED4WADNKaIYoyzGqLWMUp0iSWDHW9Ef9gCJSYgLcP3Q
-id: single_choice
-label: 'Single choice'

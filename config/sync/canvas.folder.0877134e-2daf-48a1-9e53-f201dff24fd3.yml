@@ -3,7 +3,11 @@ langcode: ar
 status: true
 dependencies:
   config:
+    - canvas.component.marker.empty_slot
     - canvas.component.marker.page_content
+    - canvas.component.sdc.academy_mercury.author-box
+    - canvas.component.sdc.lms.toolbar_icon
+    - canvas.component.sdc.lms_answer_plugins.lms_drag_and_drop
     - canvas.component.sdc.navigation.message
     - canvas.component.sdc.navigation.title
     - canvas.component.theme_page_template.mercury
@@ -11,7 +15,11 @@ name: Other
 configEntityTypeId: component
 weight: 0
 items:
+  - marker.empty_slot
   - marker.page_content
+  - sdc.academy_mercury.author-box
+  - sdc.lms.toolbar_icon
+  - sdc.lms_answer_plugins.lms_drag_and_drop
   - sdc.navigation.message
   - sdc.navigation.title
   - theme_page_template.mercury

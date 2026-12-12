@@ -1,0 +1,17 @@
+uuid: f1c15f7b-00bd-4a01-8c5b-d002aebff536
+langcode: ar
+status: true
+dependencies:
+  config:
+    - group.type.lms_course
+    - user.role.authenticated
+id: lms_course-outsider
+label: 'Authenticated Outsider'
+weight: 3
+admin: false
+scope: outsider
+global_role: authenticated
+group_type: lms_course
+permissions:
+  - 'join group'
+  - 'view group'

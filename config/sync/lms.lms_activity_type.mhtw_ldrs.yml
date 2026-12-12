@@ -1,0 +1,10 @@
+uuid: 02ebddc4-86a6-4bf0-9c84-31fe3e2d68cc
+langcode: ar
+status: true
+dependencies: {  }
+id: mhtw_ldrs
+name: 'محتوى الدرس'
+description: 'شريحة شرح نصية للدرس بدون درجات'
+pluginId: no_answer
+pluginConfiguration: {  }
+defaultMaxScore: 0

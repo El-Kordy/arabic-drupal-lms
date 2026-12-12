@@ -1,0 +1,87 @@
+uuid: f7a92718-46ce-42eb-a343-3443b846fa3b
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.field.lms_lesson.lesson.field_duration_minutes
+  module:
+    - lms
+    - text
+id: lms_lesson.lesson.default
+targetEntityType: lms_lesson
+bundle: lesson
+mode: default
+content:
+  activities:
+    type: lms_reference_table
+    weight: 6
+    region: content
+    settings:
+      view_data: activities_selection.default
+    third_party_settings: {  }
+  backwards_navigation:
+    type: boolean_checkbox
+    weight: 2
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  created:
+    type: datetime_timestamp
+    weight: 10
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  description:
+    type: text_textarea
+    weight: 3
+    region: content
+    settings:
+      rows: 5
+      placeholder: ''
+    third_party_settings: {  }
+  field_duration_minutes:
+    type: number
+    weight: 4
+    region: content
+    settings:
+      placeholder: ''
+    third_party_settings: {  }
+  name:
+    type: string_textfield
+    weight: -4
+    region: content
+    settings:
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  random_activities:
+    type: options_buttons
+    weight: 4
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  randomization:
+    type: options_buttons
+    weight: 3
+    region: content
+    settings: {  }
+    third_party_settings: {  }
+  status:
+    type: boolean_checkbox
+    weight: 26
+    region: content
+    settings:
+      display_label: true
+    third_party_settings: {  }
+  uid:
+    type: entity_reference_autocomplete
+    weight: 5
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

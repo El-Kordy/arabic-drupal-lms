@@ -1,0 +1,29 @@
+uuid: 177b09df-a30c-4973-8d55-671972cf0041
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.course
+    - message.template.lms_messages_new_request
+_core:
+  default_config_hash: 5H6w7wBPxOTN-uUk_5KhAeWiUkECt8z2h6euXv7JlMk
+id: message.lms_messages_new_request.course
+field_name: course
+entity_type: message
+bundle: lms_messages_new_request
+label: Course
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:group'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

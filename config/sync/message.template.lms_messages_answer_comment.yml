@@ -1,0 +1,24 @@
+uuid: 6f49995c-55c0-4d54-acb2-5b46fe10deb5
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: q_SZwOj1ysPwDkSGrZkwEZBiy3VD_lYIfO0OP1rrtsQ
+template: lms_messages_answer_comment
+label: 'Answer comment notification'
+description: 'Created for the student and earlier commenters when someone comments on a student answer.'
+text:
+  -
+    value: '[message:comment:entity:author:display-name] commented on [message:user:entity:display-name]''s answer on the "[message:course:entity:title]" course'
+    format: plain_text
+  -
+    value: "[message:comment:entity:author:display-name] commented on [message:user:entity:display-name]'s answer to the \"[message:activity:entity:label]\" activity of the \"[message:course:entity:title]\" course.\r\n[message:comment:entity:body]\r\nCourse URL: [site:base-url]/group/[message:course:target_id]"
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

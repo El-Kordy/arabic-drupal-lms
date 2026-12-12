@@ -1,0 +1,20 @@
+uuid: 3a779e55-cc90-4fa4-a9f4-6c039df958f4
+langcode: ar
+status: true
+dependencies:
+  config:
+    - field.storage.user.field_mobile_number
+  module:
+    - user
+id: user.user.field_mobile_number
+field_name: field_mobile_number
+entity_type: user
+bundle: user
+label: 'رقم الجوال'
+description: 'يمكنك الكتابة بالأرقام العربية أو الإنجليزية (مع كود الدولة اختيارياً).'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

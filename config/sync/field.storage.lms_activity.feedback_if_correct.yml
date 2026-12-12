@@ -1,0 +1,21 @@
+uuid: f4e60ff5-1624-4385-8bf2-7e984c6cc09b
+langcode: en
+status: true
+dependencies:
+  module:
+    - lms
+    - text
+_core:
+  default_config_hash: 8qudPxWsUJtmt0obufneXE382qHWX1KIGLP9_zVXihw
+id: lms_activity.feedback_if_correct
+field_name: feedback_if_correct
+entity_type: lms_activity
+type: text_long
+settings: {  }
+module: text
+locked: true
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

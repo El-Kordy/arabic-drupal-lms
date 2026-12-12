@@ -1,0 +1,25 @@
+uuid: 1778f751-6d38-497e-b8ec-aaacab7bcf30
+langcode: ar
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_body
+    - field.field.message.lms_messages_course_passed.course
+    - message.template.lms_messages_course_passed
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: message.lms_messages_course_passed.mail_body
+targetEntityType: message
+bundle: lms_messages_course_passed
+mode: mail_body
+content:
+  partial_1:
+    weight: 0
+    region: content
+hidden:
+  course: true
+  partial_0: true

@@ -1,0 +1,30 @@
+uuid: 61a5b718-d16f-4480-a817-d4df1ac4a282
+langcode: ar
+status: true
+dependencies:
+  module:
+    - group
+    - options
+id: group.field_course_level
+field_name: field_course_level
+entity_type: group
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: beginner
+      label: مبتدئ
+    -
+      value: intermediate
+      label: متوسط
+    -
+      value: advanced
+      label: متقدم
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

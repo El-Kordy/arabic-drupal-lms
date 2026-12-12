@@ -1,0 +1,18 @@
+uuid: 5f80d1b3-d0e9-4b26-ad8d-6ce38b6e0fb2
+langcode: en
+status: true
+dependencies:
+  config:
+    - group.type.lms_course
+  module:
+    - lms
+    - lms_classes
+_core:
+  default_config_hash: oD9LgT7Z43FCX10tePnGMw-kYtbm0oTw_0oBUar-Guc
+id: lms_course-lms_classes
+group_type: lms_course
+content_plugin: lms_classes
+plugin_config:
+  group_cardinality: 0
+  entity_cardinality: 1
+  use_creation_wizard: false

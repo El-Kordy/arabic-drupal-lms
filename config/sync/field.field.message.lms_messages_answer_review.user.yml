@@ -1,0 +1,31 @@
+uuid: 2a7aec11-4047-4d8a-9c43-a81593b82500
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.user
+    - message.template.lms_messages_answer_review
+_core:
+  default_config_hash: _hfk0-6EAr01ouDgIJDT0NKfGRNRnW-JamfJ3tq85rQ
+id: message.lms_messages_answer_review.user
+field_name: user
+entity_type: message
+bundle: lms_messages_answer_review
+label: User
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:user'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    filter:
+      type: _none
+    include_anonymous: false
+field_type: entity_reference

@@ -1,0 +1,20 @@
+uuid: 3d10cba5-0b95-4155-9782-57690589f7a1
+langcode: ar
+status: true
+dependencies:
+  module:
+    - group
+    - media
+id: group.field_course_cover
+field_name: field_course_cover
+entity_type: group
+type: entity_reference
+settings:
+  target_type: media
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

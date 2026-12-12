@@ -1,0 +1,24 @@
+uuid: 60f8899b-b416-4980-ac35-530093df94f6
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: PmtJFqLfQ2rFnzoP6h3vAm_yd7yE4rnf423A9RSaN4Q
+template: lms_messages_course_passed
+label: 'Course passed'
+description: 'Created when a student passes a course.'
+text:
+  -
+    value: 'You have passed the "[message:course:entity:title]" course'
+    format: plain_text
+  -
+    value: "Congratulations on completing the \"[message:course:entity:title]\" course.\r\nYour results: [site:base-url]/group/[message:course:target_id]/course-results"
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

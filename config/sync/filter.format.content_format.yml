@@ -5,6 +5,7 @@ dependencies:
   config:
     - core.entity_view_mode.media.16_9_medium
     - core.entity_view_mode.media.16_9_small
+    - core.entity_view_mode.media.16_9_wide
     - core.entity_view_mode.media.1_1_square_medium
     - core.entity_view_mode.media.1_1_square_small
     - core.entity_view_mode.media.3_4_medium
@@ -13,6 +14,7 @@ dependencies:
     - core.entity_view_mode.media.4_3_small
     - core.entity_view_mode.media.9_16_medium
     - core.entity_view_mode.media.9_16_small
+    - core.entity_view_mode.media.hero
     - core.entity_view_mode.media.medium
     - core.entity_view_mode.media.small
   module:
@@ -48,9 +50,15 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<a href data-entity-type data-entity-uuid data-entity-substitution> <blockquote> <br> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-caption data-align> <em> <h2 class="text-align-left text-align-center text-align-right text-align-justify"> <h3 class="text-align-left text-align-center text-align-right text-align-justify"> <h4 class="text-align-left text-align-center text-align-right text-align-justify"> <h5 class="text-align-left text-align-center text-align-right text-align-justify"> <h6 class="text-align-left text-align-center text-align-right text-align-justify"> <li> <ol reversed start> <p class="text-align-left text-align-center text-align-right text-align-justify"> <strong> <table> <tbody> <td rowspan colspan> <tfoot> <th rowspan colspan> <thead> <tr> <ul> <code> <pre class="language-*">'
+      allowed_html: '<br> <p class="msg-neutral msg-primary msg-success msg-warning msg-danger text-align-left text-align-center text-align-right text-align-justify"> <h2 class="text-align-left text-align-center text-align-right text-align-justify"> <h3 class="text-align-left text-align-center text-align-right text-align-justify"> <h4 class="text-align-left text-align-center text-align-right text-align-justify"> <h5 class="text-align-left text-align-center text-align-right text-align-justify"> <h6 class="text-align-left text-align-center text-align-right text-align-justify"> <span class contenteditable> <a class href target rel title id download hreflang type data-* aria-*> <strong> <em> <u> <code class="language-*"> <pre class="text-align-left text-align-center text-align-right text-align-justify"> <s> <sub> <sup> <blockquote> <ul type class> <ol type reversed start> <li> <hr> <table> <tr> <td rowspan colspan> <th rowspan colspan> <thead> <tbody> <tfoot> <caption> <drupal-media data-entity-type data-entity-uuid alt data-view-mode data-caption data-align> <mark class> <div class> <label class> <input type tabindex disabled checked> <dl class> <dt> <dd> <details> <summary>'
       filter_html_help: false
       filter_html_nofollow: false
+  filter_html_image_secure:
+    id: filter_html_image_secure
+    provider: filter
+    status: true
+    weight: 9
+    settings: {  }
   filter_htmlcorrector:
     id: filter_htmlcorrector
     provider: filter
@@ -88,6 +96,7 @@ filters:
       allowed_view_modes:
         16_9_medium: 16_9_medium
         16_9_small: 16_9_small
+        16_9_wide: 16_9_wide
         1_1_square_medium: 1_1_square_medium
         1_1_square_small: 1_1_square_small
         3_4_medium: 3_4_medium
@@ -96,6 +105,11 @@ filters:
         4_3_small: 4_3_small
         9_16_medium: 9_16_medium
         9_16_small: 9_16_small
+        hero: hero
         medium: medium
         small: small
-      allowed_media_types: {  }
+      allowed_media_types:
+        image: image
+        remote_video: remote_video
+        svg_image: svg_image
+        video: video

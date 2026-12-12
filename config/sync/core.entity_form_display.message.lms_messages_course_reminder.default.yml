@@ -1,0 +1,25 @@
+uuid: 6b15c7e5-b7fa-4ef9-b4e5-a3b7aea638e8
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_reminder.course
+    - message.template.lms_messages_course_reminder
+_core:
+  default_config_hash: JtcM-Xtdf7XnVS_Ni-aAZyDNPBeeYafHkVecd67h07I
+id: message.lms_messages_course_reminder.default
+targetEntityType: message
+bundle: lms_messages_course_reminder
+mode: default
+content:
+  course:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

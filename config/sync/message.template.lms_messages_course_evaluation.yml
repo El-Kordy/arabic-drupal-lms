@@ -1,0 +1,24 @@
+uuid: 10a1a1e7-e4d6-4cc1-910b-d5dde913f3d9
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: QnEg4VdywQPnhmzi3vHd-FL02T4q89WMSOOxLqP3RoQ
+template: lms_messages_course_evaluation
+label: 'Course needs evaluation'
+description: 'Created when a course containing activities that need manual evaluation is finished by a student.'
+text:
+  -
+    value: 'Student [message:user:entity:display-name] needs evaluating on [message:course:entity:title].'
+    format: plain_text
+  -
+    value: 'Evaluation URL: [site:base-url]/group/[message:course:target_id]/course-results/[message:user:target_id]'
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

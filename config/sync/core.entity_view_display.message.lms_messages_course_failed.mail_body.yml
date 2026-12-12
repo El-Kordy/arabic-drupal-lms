@@ -1,0 +1,25 @@
+uuid: c5959d5c-e236-4ccb-9f8b-54e4c0304582
+langcode: ar
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_body
+    - field.field.message.lms_messages_course_failed.course
+    - message.template.lms_messages_course_failed
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: message.lms_messages_course_failed.mail_body
+targetEntityType: message
+bundle: lms_messages_course_failed
+mode: mail_body
+content:
+  partial_1:
+    weight: 0
+    region: content
+hidden:
+  course: true
+  partial_0: true

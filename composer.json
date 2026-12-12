@@ -175,21 +175,9 @@
             "composer/composer": false
         },
         "patches": {
-            "drupal/entity_reference_revisions": {
-                "Do not resave field item (#3431223 rerolled for 1.15.0)": "patches/err-dontsave-1.15.patch"
-            },
             "drupal/core": {
                 "Make exposed filter values available as tokens for text areas": "https://www.drupal.org/files/issues/2022-10-30/2761273-50.patch"
-            },
-            "drupal/paragraphs_browser": {
-                "#3275985 FIx fieldsets overlapping when using Gin admin theme": "https://www.drupal.org/files/issues/2023-11-06/fieldset-overlap-gin-theme-3275985-13.patch",
-                "#3307156 Support custom paragraph bundle filtering widgets (rerolled for 1.5.0)": "patches/pb-3307156-1.5.patch"
             }
-        },
-        "composer-patches": {
-            "ignore-dependency-patches": [
-                "drupal/anu_lms"
-            ]
         }
     },
     "scripts": {

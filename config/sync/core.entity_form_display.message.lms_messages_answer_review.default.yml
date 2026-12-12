@@ -1,0 +1,58 @@
+uuid: 6da2eaa3-2054-475a-b118-33a3cb320c5d
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_answer_review.activity
+    - field.field.message.lms_messages_answer_review.answer
+    - field.field.message.lms_messages_answer_review.course
+    - field.field.message.lms_messages_answer_review.user
+    - message.template.lms_messages_answer_review
+_core:
+  default_config_hash: Kw-cx4XOIGHkfQbQZWg-i2FmWy9oqKP1xJrbUedU3Xc
+id: message.lms_messages_answer_review.default
+targetEntityType: message
+bundle: lms_messages_answer_review
+mode: default
+content:
+  activity:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  answer:
+    type: entity_reference_autocomplete
+    weight: 1
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  course:
+    type: entity_reference_autocomplete
+    weight: 2
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+  user:
+    type: entity_reference_autocomplete
+    weight: 3
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

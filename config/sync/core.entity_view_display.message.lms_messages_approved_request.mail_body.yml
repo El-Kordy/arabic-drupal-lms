@@ -1,0 +1,25 @@
+uuid: 5eaee0f1-f6d0-47ba-8a66-1ed5c4accfb3
+langcode: ar
+status: true
+dependencies:
+  config:
+    - core.entity_view_mode.message.mail_body
+    - field.field.message.lms_messages_approved_request.course
+    - message.template.lms_messages_approved_request
+  module:
+    - layout_builder
+third_party_settings:
+  layout_builder:
+    enabled: false
+    allow_custom: false
+id: message.lms_messages_approved_request.mail_body
+targetEntityType: message
+bundle: lms_messages_approved_request
+mode: mail_body
+content:
+  partial_1:
+    weight: 0
+    region: content
+hidden:
+  course: true
+  partial_0: true

@@ -1,0 +1,16 @@
+uuid: c04fd8bb-d3c1-40ff-a638-6f19db935f6e
+langcode: ar
+status: true
+dependencies:
+  config:
+    - group.type.lms_course
+    - user.role.anonymous
+id: lms_course-anonymous
+label: 'Anonymous Viewer'
+weight: 2
+admin: false
+scope: outsider
+global_role: anonymous
+group_type: lms_course
+permissions:
+  - 'view group'

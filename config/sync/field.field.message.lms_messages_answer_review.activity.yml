@@ -1,0 +1,29 @@
+uuid: be7def0c-90b3-4dcd-88ed-81a4d4a96dd4
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.activity
+    - message.template.lms_messages_answer_review
+_core:
+  default_config_hash: v4pImq-nZwOUf4nch1x96iFdMakYuST3afUsrzmLJPA
+id: message.lms_messages_answer_review.activity
+field_name: activity
+entity_type: message
+bundle: lms_messages_answer_review
+label: Activity
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:lms_activity'
+  handler_settings:
+    target_bundles: {  }
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

@@ -1,0 +1,25 @@
+uuid: 355ec225-19a1-4e16-a8c2-0313f74fc0d3
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_approved_request.course
+    - message.template.lms_messages_approved_request
+_core:
+  default_config_hash: s8O57cZrnGDeQuMK4BjpQWYf_nmg5GjrTiuEYJTROIk
+id: message.lms_messages_approved_request.default
+targetEntityType: message
+bundle: lms_messages_approved_request
+mode: default
+content:
+  course:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

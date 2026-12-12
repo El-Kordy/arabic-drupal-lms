@@ -1,0 +1,33 @@
+uuid: d4a4d08b-4735-46b5-951c-b13a218a99e7
+langcode: ar
+status: true
+dependencies:
+  module:
+    - lms
+    - options
+id: lms_activity.field_activity_format
+field_name: field_activity_format
+entity_type: lms_activity
+type: list_string
+settings:
+  allowed_values:
+    -
+      value: video
+      label: فيديو
+    -
+      value: reading
+      label: 'مادة قراءة'
+    -
+      value: quiz
+      label: اختبار
+    -
+      value: assignment
+      label: 'تطبيق عملي'
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

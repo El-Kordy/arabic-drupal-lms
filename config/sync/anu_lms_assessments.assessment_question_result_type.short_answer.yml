@@ -1,8 +1,0 @@
-uuid: db7cffbb-fe37-4093-91f9-dac2d560254a
-langcode: en-gb
-status: true
-dependencies: {  }
-_core:
-  default_config_hash: tqFZ0b41oj02PRuL31C-Obd_i76YE2JIfQ7Vv9gZqHg
-id: short_answer
-label: 'Short answer'

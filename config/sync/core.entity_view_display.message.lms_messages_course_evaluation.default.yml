@@ -1,0 +1,42 @@
+uuid: 8aad0396-8872-452f-8ae7-e19374da4875
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_course_evaluation.course
+    - field.field.message.lms_messages_course_evaluation.user
+    - message.template.lms_messages_course_evaluation
+_core:
+  default_config_hash: t3pt2FUZ-711qLYm3YOPp85Pwdq_imxMu8l47Sqo_5A
+id: message.lms_messages_course_evaluation.default
+targetEntityType: message
+bundle: lms_messages_course_evaluation
+mode: default
+content:
+  course:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_0:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  partial_1:
+    settings: {  }
+    third_party_settings: {  }
+    weight: 0
+    region: content
+  user:
+    type: entity_reference_label
+    label: above
+    settings:
+      link: true
+    third_party_settings: {  }
+    weight: 1
+    region: content
+hidden: {  }

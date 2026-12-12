@@ -1,0 +1,24 @@
+uuid: 6db5a5a4-928d-4b02-881a-da65975db7ac
+langcode: en
+status: true
+dependencies:
+  config:
+    - filter.format.plain_text
+_core:
+  default_config_hash: uLe16xxenkWhYDdj275KTqbtmIVikO55NogPZfFOUno
+template: lms_messages_answer_review
+label: 'Answer needs evaluation'
+description: 'Created when a student submits an answer that needs manual evaluation.'
+text:
+  -
+    value: 'Student [message:user:entity:display-name] submitted an answer on [message:course:entity:title]'
+    format: plain_text
+  -
+    value: "Student [message:user:entity:display-name] submitted an answer to the \"[message:activity:entity:label]\" activity of the \"[message:course:entity:title]\" course.\r\nEvaluation URL: [site:base-url]/answer/[message:answer:target_id]/evaluate"
+    format: plain_text
+settings:
+  'token options':
+    clear: false
+    'token replace': true
+  purge_override: false
+  purge_methods: {  }

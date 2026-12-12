@@ -1,0 +1,20 @@
+uuid: a9cbdd2b-53c0-4556-829d-6dac88cc1e93
+langcode: ar
+status: true
+dependencies:
+  module:
+    - lms
+id: lms_lesson.field_duration_minutes
+field_name: field_duration_minutes
+entity_type: lms_lesson
+type: integer
+settings:
+  unsigned: false
+  size: normal
+module: core
+locked: false
+cardinality: 1
+translatable: true
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

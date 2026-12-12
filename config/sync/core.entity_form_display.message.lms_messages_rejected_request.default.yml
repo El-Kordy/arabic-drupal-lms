@@ -1,0 +1,25 @@
+uuid: 679d773e-838f-47c1-8d85-ded44c6c1721
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.field.message.lms_messages_rejected_request.course
+    - message.template.lms_messages_rejected_request
+_core:
+  default_config_hash: GHDkjOzsmEOaiVzQZbVW8x6G38TPz90UVDcDT418EiE
+id: message.lms_messages_rejected_request.default
+targetEntityType: message
+bundle: lms_messages_rejected_request
+mode: default
+content:
+  course:
+    type: entity_reference_autocomplete
+    weight: 0
+    region: content
+    settings:
+      match_operator: CONTAINS
+      match_limit: 10
+      size: 60
+      placeholder: ''
+    third_party_settings: {  }
+hidden: {  }

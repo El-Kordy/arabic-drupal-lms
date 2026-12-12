@@ -1,0 +1,29 @@
+uuid: ac30f27b-60fa-4970-9b35-1e7d63564ccc
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.message.answer
+    - message.template.lms_messages_answer_review
+_core:
+  default_config_hash: ZgBt07RxQipNWwk8mKLlc6nM7vSOBRxJ5S3W77iezX8
+id: message.lms_messages_answer_review.answer
+field_name: answer
+entity_type: message
+bundle: lms_messages_answer_review
+label: Answer
+description: ''
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  handler: 'default:lms_answer'
+  handler_settings:
+    target_bundles: null
+    sort:
+      field: _none
+      direction: ASC
+    auto_create: false
+    auto_create_bundle: ''
+field_type: entity_reference

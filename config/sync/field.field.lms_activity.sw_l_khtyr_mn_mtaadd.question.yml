@@ -1,0 +1,24 @@
+uuid: 247ec925-386d-4b2b-bcd7-54e0a975bc4a
+langcode: en
+status: true
+dependencies:
+  config:
+    - field.storage.lms_activity.question
+    - lms.lms_activity_type.sw_l_khtyr_mn_mtaadd
+  module:
+    - text
+_core:
+  default_config_hash: LBJtOXgLRO9LRh_OZhPrxM8901JOwbXXJxptXdLYvSI
+id: lms_activity.sw_l_khtyr_mn_mtaadd.question
+field_name: question
+entity_type: lms_activity
+bundle: sw_l_khtyr_mn_mtaadd
+label: Question
+description: 'The learning content and question the student will respond to.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  allowed_formats: {  }
+field_type: text_long
