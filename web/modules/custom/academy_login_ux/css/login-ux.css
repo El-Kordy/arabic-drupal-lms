@@ -265,46 +265,76 @@ input[name="name"][dir="rtl"] {
 }
 
 /* 6. Split Mobile Input: Flag + Dial Picker (LEFT) + Numeric Local Input (RIGHT) */
-/* 7. .btn-sweep style & 550ms right-to-left sweep animation for إنشاء حساب جديد */
-.user-register-form .form-actions input[type="submit"],
-.user-login-form a.register-button {
+/* 7. .btn-sweep primary CTA style (solid #18181b black -> sweeps to #f2f2f2 over 550ms) */
+body.gin-login .user-register-form .form-actions input[type="submit"],
+body.gin-login .user-login-form .form-actions input[type="submit"],
+body.gin-login .user-pass .form-actions input[type="submit"] {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
-  padding: 14px 20px 12px 20px !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  padding: 13px 20px 11px 20px !important;
   height: auto !important;
   min-height: 0 !important;
   font-size: 14px !important;
   font-weight: 500 !important;
   line-height: 1 !important;
   border-radius: 8px !important;
-  border: 0 !important;
+  border: 1px solid #18181b !important;
   white-space: nowrap !important;
   text-decoration: none !important;
   cursor: pointer !important;
-  color: #0f172a !important;
-  background-color: #f2f2f2 !important;
-  background-image: linear-gradient(to left, #18181b 50%, #f2f2f2 50%) !important;
+  color: #ffffff !important;
+  background-color: #18181b !important;
+  background-image: linear-gradient(to left, #f2f2f2 50%, #18181b 50%) !important;
   background-size: 200% 100% !important;
   background-position: 0% 0% !important;
   box-shadow: none !important;
-  transition: background-position 550ms cubic-bezier(0.22, 1, 0.36, 1), color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+  transition: background-position 550ms cubic-bezier(0.22, 1, 0.36, 1), color 550ms cubic-bezier(0.22, 1, 0.36, 1), border-color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-.user-register-form .form-actions input[type="submit"]:hover,
-.user-register-form .form-actions input[type="submit"]:focus-visible,
-.user-register-form .form-actions input[type="submit"]:active,
-.user-login-form a.register-button:hover,
-.user-login-form a.register-button:focus-visible,
-.user-login-form a.register-button:active {
+body.gin-login .user-register-form .form-actions input[type="submit"]:hover,
+body.gin-login .user-register-form .form-actions input[type="submit"]:focus-visible,
+body.gin-login .user-register-form .form-actions input[type="submit"]:active,
+body.gin-login .user-login-form .form-actions input[type="submit"]:hover,
+body.gin-login .user-login-form .form-actions input[type="submit"]:focus-visible,
+body.gin-login .user-login-form .form-actions input[type="submit"]:active,
+body.gin-login .user-pass .form-actions input[type="submit"]:hover,
+body.gin-login .user-pass .form-actions input[type="submit"]:focus-visible,
+body.gin-login .user-pass .form-actions input[type="submit"]:active {
   background-position: 100% 0% !important;
-  color: #ffffff !important;
+  border-color: #d4d4d8 !important;
+  color: #18181b !important;
 }
 
-.user-register-form .form-actions input[type="submit"]:focus-visible,
-.user-login-form a.register-button:focus-visible {
+body.gin-login .user-register-form .form-actions input[type="submit"]:focus-visible,
+body.gin-login .user-login-form .form-actions input[type="submit"]:focus-visible,
+body.gin-login .user-pass .form-actions input[type="submit"]:focus-visible {
   outline: 2px solid #18181b !important;
   outline-offset: 2px !important;
+}
+
+html.gin--dark-mode body.gin-login .user-register-form .form-actions input[type="submit"],
+html[data-ac-theme="dark"] body.gin-login .user-register-form .form-actions input[type="submit"],
+html.gin--dark-mode body.gin-login .user-login-form .form-actions input[type="submit"],
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions input[type="submit"],
+html.gin--dark-mode body.gin-login .user-pass .form-actions input[type="submit"],
+html[data-ac-theme="dark"] body.gin-login .user-pass .form-actions input[type="submit"] {
+  color: #18181b !important;
+  background-color: #f4f4f5 !important;
+  border-color: #f4f4f5 !important;
+  background-image: linear-gradient(to left, #353535 50%, #f4f4f5 50%) !important;
+}
+
+html.gin--dark-mode body.gin-login .user-register-form .form-actions input[type="submit"]:hover,
+html[data-ac-theme="dark"] body.gin-login .user-register-form .form-actions input[type="submit"]:hover,
+html.gin--dark-mode body.gin-login .user-login-form .form-actions input[type="submit"]:hover,
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions input[type="submit"]:hover,
+html.gin--dark-mode body.gin-login .user-pass .form-actions input[type="submit"]:hover,
+html[data-ac-theme="dark"] body.gin-login .user-pass .form-actions input[type="submit"]:hover {
+  border-color: #ffffff38 !important;
+  color: #ffffff !important;
 }
 
 /* 8. Terms & Privacy agreement row (checkbox on LEFT, Arabic text RTL on RIGHT) */
@@ -705,6 +735,7 @@ html[data-ac-theme="dark"] .ac-pass-meter[data-level="4"] .ac-pass-meter__label 
 
 @media (prefers-reduced-motion: reduce) {
   .user-register-form .form-actions input[type="submit"],
+  .user-login-form .form-actions input[type="submit"],
   .user-login-form a.register-button,
   .ac-pass-tip__popover,
   .ac-pass-meter__bar {
@@ -723,7 +754,7 @@ html[data-ac-theme="dark"] .ac-pass-meter[data-level="4"] .ac-pass-meter__label 
   direction: rtl;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: stretch;
   gap: 8px;
   width: 100%;
   margin-block: 0 18px;
@@ -734,18 +765,19 @@ html[data-ac-theme="dark"] .ac-pass-meter[data-level="4"] .ac-pass-meter__label 
   width: 100%;
   height: 1px;
   margin-top: 8px;
-  background: #e4e4e7;
+  background-color: #e4e4e7 !important;
 }
 
 html.gin--dark-mode .ac-social-auth__divider,
 html[data-ac-theme="dark"] .ac-social-auth__divider {
-  background: rgba(255, 255, 255, 0.14);
+  background-color: rgba(255, 255, 255, 0.14) !important;
 }
 
 .ac-social-auth__row {
   display: flex;
+  width: 100%;
   align-items: center;
-  justify-content: flex-start;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 8px;
 }
@@ -843,25 +875,73 @@ html[data-ac-theme="dark"] .ac-social-auth__notice {
 .ac-social-btn--apple {}
 .ac-social-btn--linkedin {}
 
-.user-form-page header.content-header .layout-container.ac-header-layout {
-  display: flex;
-  align-items: center;
-  justify-content: flex-start;
-  gap: 14px;
-  flex-wrap: nowrap;
+/* Full-page Light-mode #fafafa canvas on login, register, and reset password */
+html:not(.gin--dark-mode):not([data-ac-theme="dark"]) body.gin-login,
+html:not(.gin--dark-mode):not([data-ac-theme="dark"]) body.gin-login .user-form-page,
+html:not(.gin--dark-mode):not([data-ac-theme="dark"]) body.gin-login .user-form-page__user-form {
+  background-color: #fafafa !important;
 }
 
-.user-form-page header.content-header .layout-container.ac-header-layout .toolbar-logo {
-  flex-shrink: 0;
+/* Decouple header.content-header from form .layout-container on login/register/password (all viewports) */
+body.gin-login .user-form-page__user-form {
+  display: flex !important;
+  flex-direction: column !important;
+  flex-wrap: nowrap !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+}
+
+/* Zone A: Independent Auth Header (customize --ac-header-* here without touching the form container) */
+body.gin-login .user-form-page__user-form > header.content-header {
+  --ac-header-max-width: none;
+  --ac-header-padding-block: 20px;
+  --ac-header-padding-inline: 24px;
+  --ac-header-bg: transparent;
+  --ac-header-border-bottom: 0 none;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: var(--ac-header-bg) !important;
+  border-bottom: var(--ac-header-border-bottom) !important;
+  box-sizing: border-box !important;
+}
+
+body.gin-login .user-form-page__user-form > header.content-header > .layout-container {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 14px !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  max-width: var(--ac-header-max-width) !important;
+  margin: 0 auto !important;
+  padding: var(--ac-header-padding-block) var(--ac-header-padding-inline) !important;
+  box-sizing: border-box !important;
+}
+
+body.gin-login .user-form-page__user-form > header.content-header .toolbar-logo {
+  display: inline-flex !important;
+  align-items: center !important;
+  line-height: 1 !important;
+  flex-shrink: 0 !important;
+}
+
+body.gin-login .user-form-page__user-form > header.content-header .toolbar-logo img {
+  display: block !important;
 }
 
 .ac-header-quote {
   margin: 0 !important;
+  padding: 0 !important;
+  padding-inline-start: 16px !important;
   min-width: 0;
-  font-size: 13px !important;
-  font-weight: 600 !important;
-  line-height: 1.55 !important;
-  color: #71717a !important;
+  font-size: clamp(15px, 1.25vw, 18px) !important;
+  font-weight: 500 !important;
+  line-height: 1.35 !important;
+  color: #18181b8c !important;
+  transform: translateY(2px);
 }
 
 html.gin--dark-mode .ac-header-quote,
@@ -869,34 +949,86 @@ html[data-ac-theme="dark"] .ac-header-quote {
   color: #a1a1aa !important;
 }
 
-@media (max-width: 520px) {
-  .user-form-page header.content-header .layout-container.ac-header-layout {
-    flex-wrap: wrap;
-    gap: 8px;
+/* Zone B: Independent Main Auth Form Container (strictly direct child > .layout-container) */
+body.gin-login .user-form-page__user-form > .layout-container {
+  width: 100% !important;
+  max-width: 560px !important;
+  margin: 16px auto 0 !important;
+  padding: 0 24px 36px !important;
+  box-sizing: border-box !important;
+}
+
+@media (min-width: 800px) {
+  body.gin-login .user-form-page__user-form {
+    min-height: 100vh !important;
+    min-height: 100dvh !important;
+  }
+
+  body.gin-login .user-form-page__user-form > header.content-header {
+    --ac-header-padding-block: 24px;
+    --ac-header-padding-inline: 36px;
+  }
+
+  body.gin-login .user-form-page__user-form > .layout-container {
+    margin: auto !important;
+    padding: 16px 48px 40px !important;
   }
 }
 
-.user-register-form .form-actions.ac-actions-row,
-.user-pass .form-actions.ac-actions-row {
+@media (max-width: 520px) {
+  body.gin-login .user-form-page__user-form > header.content-header > .layout-container {
+    flex-wrap: wrap !important;
+    justify-content: center !important;
+    text-align: center !important;
+    gap: 8px !important;
+  }
+
+  .ac-header-quote {
+    padding-inline-start: 0 !important;
+    transform: none !important;
+  }
+}
+
+body.gin-login .user-register-form .form-actions.ac-actions-row,
+body.gin-login .user-pass .form-actions.ac-actions-row,
+body.gin-login .user-login-form .form-actions.ac-actions-row {
   display: flex !important;
+  flex-direction: row !important;
   flex-wrap: wrap !important;
   align-items: center !important;
+  justify-content: flex-start !important;
   gap: 10px !important;
+  width: 100% !important;
   margin-top: 18px !important;
+}
+
+body.gin-login .user-login-form .more-links {
+  margin-top: 12px !important;
+}
+
+body.gin-login .user-login-form .form-actions.ac-actions-row {
+  gap: 8px !important;
 }
 
 .user-register-form .form-actions.ac-actions-row input[type="submit"],
 .user-register-form .form-actions.ac-actions-row a.link--more,
 .user-pass .form-actions.ac-actions-row input[type="submit"],
-.user-pass .form-actions.ac-actions-row a.link--more {
+.user-pass .form-actions.ac-actions-row a.link--more,
+.user-login-form .form-actions.ac-actions-row input[type="submit"],
+.user-login-form .form-actions.ac-actions-row a.register-button,
+.user-login-form .form-actions.ac-actions-row a.link--more {
   margin: 0 !important;
 }
 
-.user-register-form .form-actions.ac-actions-row a.link--more,
-.user-pass .form-actions.ac-actions-row a.link--more {
+body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more,
+body.gin-login .user-pass .form-actions.ac-actions-row a.link--more,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more {
   display: inline-flex !important;
   align-items: center !important;
   justify-content: center !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
   padding: 13px 18px 11px 18px !important;
   height: auto !important;
   min-height: 0 !important;
@@ -917,45 +1049,83 @@ html[data-ac-theme="dark"] .ac-header-quote {
   transition: background-position 550ms cubic-bezier(0.22, 1, 0.36, 1), color 550ms cubic-bezier(0.22, 1, 0.36, 1), border-color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
 }
 
-.user-register-form .form-actions.ac-actions-row a.link--more:hover,
-.user-register-form .form-actions.ac-actions-row a.link--more:focus-visible,
-.user-register-form .form-actions.ac-actions-row a.link--more:active,
-.user-pass .form-actions.ac-actions-row a.link--more:hover,
-.user-pass .form-actions.ac-actions-row a.link--more:focus-visible,
-.user-pass .form-actions.ac-actions-row a.link--more:active {
+/* Login 3-button row: compact horizontal padding so all 3 fit cleanly on 1 desktop row */
+body.gin-login .user-login-form .form-actions.ac-actions-row input[type="submit"],
+body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more {
+  padding: 13px 14px 11px 14px !important;
+}
+
+/* Login forgot-password button: #0550e6 ink & zero underline */
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more {
+  color: #0550e6 !important;
+  text-decoration: none !important;
+}
+
+body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more:hover,
+body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more:focus-visible,
+body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more:active,
+body.gin-login .user-pass .form-actions.ac-actions-row a.link--more:hover,
+body.gin-login .user-pass .form-actions.ac-actions-row a.link--more:focus-visible,
+body.gin-login .user-pass .form-actions.ac-actions-row a.link--more:active,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button:hover,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button:focus-visible,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button:active,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more:hover,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more:focus-visible,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more:active {
   background-position: 100% 0% !important;
   border-color: #18181b !important;
   color: #ffffff !important;
+  text-decoration: none !important;
 }
 
-.user-register-form .form-actions.ac-actions-row a.link--more:focus-visible,
-.user-pass .form-actions.ac-actions-row a.link--more:focus-visible {
+body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more:focus-visible,
+body.gin-login .user-pass .form-actions.ac-actions-row a.link--more:focus-visible,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button:focus-visible,
+body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more:focus-visible {
   outline: 2px solid #18181b !important;
   outline-offset: 2px !important;
 }
 
-html.gin--dark-mode .user-register-form .form-actions.ac-actions-row a.link--more,
-html[data-ac-theme="dark"] .user-register-form .form-actions.ac-actions-row a.link--more,
-html.gin--dark-mode .user-pass .form-actions.ac-actions-row a.link--more,
-html[data-ac-theme="dark"] .user-pass .form-actions.ac-actions-row a.link--more {
+html.gin--dark-mode body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more,
+html[data-ac-theme="dark"] body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more,
+html.gin--dark-mode body.gin-login .user-pass .form-actions.ac-actions-row a.link--more,
+html[data-ac-theme="dark"] body.gin-login .user-pass .form-actions.ac-actions-row a.link--more,
+html.gin--dark-mode body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button,
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button,
+html.gin--dark-mode body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more,
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more {
   border-color: #ffffff38 !important;
   color: #f4f4f5 !important;
   background-image: linear-gradient(to left, #353535 50%, transparent 50%) !important;
 }
 
-html.gin--dark-mode .user-register-form .form-actions.ac-actions-row a.link--more:hover,
-html[data-ac-theme="dark"] .user-register-form .form-actions.ac-actions-row a.link--more:hover,
-html.gin--dark-mode .user-pass .form-actions.ac-actions-row a.link--more:hover,
-html[data-ac-theme="dark"] .user-pass .form-actions.ac-actions-row a.link--more:hover {
+html.gin--dark-mode body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more,
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more {
+  color: #60a5fa !important;
+}
+
+html.gin--dark-mode body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more:hover,
+html[data-ac-theme="dark"] body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more:hover,
+html.gin--dark-mode body.gin-login .user-pass .form-actions.ac-actions-row a.link--more:hover,
+html[data-ac-theme="dark"] body.gin-login .user-pass .form-actions.ac-actions-row a.link--more:hover,
+html.gin--dark-mode body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button:hover,
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button:hover,
+html.gin--dark-mode body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more:hover,
+html[data-ac-theme="dark"] body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more:hover {
   border-color: #ffffff38 !important;
   color: #ffffff !important;
 }
 
 @media (max-width: 520px) {
-  .user-register-form .form-actions.ac-actions-row input[type="submit"],
-  .user-register-form .form-actions.ac-actions-row a.link--more,
-  .user-pass .form-actions.ac-actions-row input[type="submit"],
-  .user-pass .form-actions.ac-actions-row a.link--more {
+  body.gin-login .user-register-form .form-actions.ac-actions-row input[type="submit"],
+  body.gin-login .user-register-form .form-actions.ac-actions-row a.link--more,
+  body.gin-login .user-pass .form-actions.ac-actions-row input[type="submit"],
+  body.gin-login .user-pass .form-actions.ac-actions-row a.link--more,
+  body.gin-login .user-login-form .form-actions.ac-actions-row input[type="submit"],
+  body.gin-login .user-login-form .form-actions.ac-actions-row a.register-button,
+  body.gin-login .user-login-form .form-actions.ac-actions-row a.link--more {
     flex: 1 1 100% !important;
     width: 100% !important;
   }

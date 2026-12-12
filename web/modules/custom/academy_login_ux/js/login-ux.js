@@ -93,9 +93,9 @@
   var DIGIT_ONLY_RE = /[0-9\u0660-\u0669\u06F0-\u06F9]/g;
 
   function bindEmailGuard() {
-    var EMAIL_CHAR_RE = /^[A-Za-z0-9._%+\-@]$/;
-    var EMAIL_STRIP_RE = /[^A-Za-z0-9._%+\-@]/g;
-    var EMAIL_FULL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
+    var EMAIL_CHAR_RE = /^[A-Za-z0-9._+\-@]$/;
+    var EMAIL_STRIP_RE = /[^A-Za-z0-9._+\-@]/g;
+    var EMAIL_FULL_RE = /^[A-Za-z0-9_+\-]+(?:\.[A-Za-z0-9_+\-]+)*@[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?(?:\.[A-Za-z0-9](?:[A-Za-z0-9\-]{0,61}[A-Za-z0-9])?)*\.[A-Za-z]{2,}$/;
     var ARABIC_EMAIL_MSG = 'أنت تحاول الكتابة بالعربية';
     var INVALID_EMAIL_MSG = 'يرجى إدخال بريد إلكتروني صحيح (مثل: name@example.com)';
 
@@ -867,17 +867,19 @@
   }
 
   function enhanceAuthActionRow() {
-    var form = document.querySelector('form.user-register-form, form.user-pass');
+    var form = document.querySelector('form.user-register-form, form.user-pass, form.user-login-form');
     if (!form) return;
     var actions = form.querySelector('.form-actions');
     var moreWrap = form.querySelector('.more-links');
     if (!actions || !moreWrap) return;
-    var moreLink = moreWrap.querySelector('a.link--more');
-    if (!moreLink) return;
+    var secondaryBtns = moreWrap.querySelectorAll('a.register-button, a.link--more');
+    if (!secondaryBtns.length) return;
     actions.classList.add('ac-actions-row');
-    if (moreLink.parentElement !== actions) {
-      actions.appendChild(moreLink);
-    }
+    secondaryBtns.forEach(function (btn) {
+      if (btn.parentElement !== actions) {
+        actions.appendChild(btn);
+      }
+    });
     if (!moreWrap.querySelector('a, button, input')) {
       moreWrap.remove();
     }
