@@ -92,294 +92,6 @@
 
   var DIGIT_ONLY_RE = /[0-9\u0660-\u0669\u06F0-\u06F9]/g;
 
-  function filterDigitsOnly(str) {
-    var m = String(str || '').match(DIGIT_ONLY_RE);
-    return m ? m.join('') : '';
-  }
-
-  function toAsciiDigits(str) {
-    var arabic = '٠١٢٣٤٥٦٧٨٩';
-    var persian = '۰۱۲۳۴۵۶۷۸۹';
-    return String(str || '').replace(/[٠-٩]/g, function (d) {
-      return String(arabic.indexOf(d));
-    }).replace(/[۰-۹]/g, function (d) {
-      return String(persian.indexOf(d));
-    });
-  }
-
-  function normalizeMobileDigits(raw) {
-    var out = toAsciiDigits(raw);
-    out = out.replace(/[\u200E\u200F\u202A-\u202E\u2066-\u2069\u061C\uFEFF]/g, '');
-    out = out.replace(/[\s\-\.\(\)\/]+/g, '');
-    return out.trim();
-  }
-
-  function matchCountryByFullValue(fullValue, countries) {
-    var norm = normalizeMobileDigits(fullValue);
-    if (!norm) return null;
-    if (norm.indexOf('00') === 0) norm = '+' + norm.slice(2);
-    if (norm.charAt(0) !== '+') return null;
-
-    var sorted = countries.slice().sort(function (a, b) {
-      return b.dial.length - a.dial.length;
-    });
-    for (var i = 0; i < sorted.length; i++) {
-      if (norm.indexOf(sorted[i].dial) === 0) {
-        return { country: sorted[i], local: norm.slice(sorted[i].dial.length) };
-      }
-    }
-    return null;
-  }
-
-  function enhanceMobileSplitField() {
-    var countries = window.AC_COUNTRY_CODES || [
-      { iso: 'EG', flag: '🇪🇬', dial: '+20', ar: 'مصر', en: 'Egypt', min: 10, max: 11, stripZero: true, isArab: true }
-    ];
-
-    document.querySelectorAll('[data-ac-mobile-input]').forEach(function (hiddenSource) {
-      if (hiddenSource.dataset.acMobileSplitReady) return;
-      hiddenSource.dataset.acMobileSplitReady = '1';
-
-      var formItem = hiddenSource.closest('.form-item, .js-form-item') || hiddenSource.parentElement;
-      if (formItem) {
-        formItem.querySelectorAll('.form-item__description, .description').forEach(function (d) { d.remove(); });
-      }
-      var selected = countries[0]; // Default Egypt (+20)
-      var initialLocal = '';
-
-      if (hiddenSource.value) {
-        var matched = matchCountryByFullValue(hiddenSource.value, countries);
-        if (matched) {
-          selected = matched.country;
-          initialLocal = filterDigitsOnly(matched.local);
-        } else {
-          initialLocal = filterDigitsOnly(hiddenSource.value);
-        }
-      }
-
-      // Hide original Drupal input (kept in DOM for native form submission)
-      hiddenSource.classList.add('ac-mobile-source-hidden');
-      hiddenSource.setAttribute('tabindex', '-1');
-      hiddenSource.setAttribute('aria-hidden', 'true');
-      hiddenSource.removeAttribute('required');
-
-      // Split row: LTR so [Flag + Dial] is on LEFT, numeric local input on RIGHT in same row
-      var row = document.createElement('div');
-      row.className = 'ac-mobile-row';
-      row.setAttribute('dir', 'ltr');
-
-      var pickerWrap = document.createElement('div');
-      pickerWrap.className = 'ac-country-picker';
-
-      var trigger = document.createElement('button');
-      trigger.type = 'button';
-      trigger.className = 'ac-country-picker__trigger';
-      trigger.setAttribute('aria-haspopup', 'listbox');
-      trigger.setAttribute('aria-expanded', 'false');
-
-      var panel = document.createElement('div');
-      panel.className = 'ac-country-picker__panel';
-      panel.setAttribute('dir', 'rtl');
-      panel.hidden = true;
-
-      var searchInput = document.createElement('input');
-      searchInput.type = 'text';
-      searchInput.className = 'ac-country-picker__search';
-      searchInput.placeholder = 'ابحث عن الدولة أو الكود (مثل: مصر، 966)...';
-      searchInput.setAttribute('autocomplete', 'off');
-
-      var list = document.createElement('div');
-      list.className = 'ac-country-picker__list';
-      list.setAttribute('role', 'listbox');
-
-      panel.appendChild(searchInput);
-      panel.appendChild(list);
-      pickerWrap.appendChild(trigger);
-      pickerWrap.appendChild(panel);
-
-      var localInput = document.createElement('input');
-      localInput.type = 'text';
-      localInput.className = 'ac-mobile-local form-text form-element form-element--type-text';
-      localInput.setAttribute('inputmode', 'numeric');
-      localInput.setAttribute('autocomplete', 'tel-national');
-      localInput.setAttribute('dir', 'ltr');
-      localInput.required = true;
-      localInput.value = initialLocal;
-
-      row.appendChild(pickerWrap);
-      row.appendChild(localInput);
-      hiddenSource.parentNode.insertBefore(row, hiddenSource.nextSibling);
-
-      function updateTriggerAndConstraints() {
-        trigger.innerHTML =
-          '<span class="ac-country-picker__flag">' + selected.flag + '</span>' +
-          '<span class="ac-country-picker__dial">' + selected.dial + '</span>' +
-          '<span class="ac-country-picker__caret" aria-hidden="true">▾</span>';
-        trigger.setAttribute('title', selected.ar + ' (' + selected.dial + ')');
-
-        localInput.maxLength = selected.max;
-        localInput.placeholder = selected.iso === 'EG' ? '1001234567' : (selected.iso === 'SA' ? '551234567' : '123456789');
-
-        syncToHidden();
-      }
-
-      function syncToHidden() {
-        var filtered = filterDigitsOnly(localInput.value);
-        if (filtered.length > selected.max) {
-          filtered = filtered.slice(0, selected.max);
-        }
-        if (localInput.value !== filtered) {
-          localInput.value = filtered;
-        }
-
-        var ascii = toAsciiDigits(filtered);
-        if (!ascii) {
-          hiddenSource.value = '';
-          localInput.setCustomValidity('يرجى إدخال رقم الجوال.');
-          return;
-        }
-
-        var effective = ascii;
-        if (selected.stripZero && effective.charAt(0) === '0' && effective.length > selected.min) {
-          effective = effective.replace(/^0+/, '');
-        }
-
-        if (ascii.length < selected.min || ascii.length > selected.max) {
-          var rangeTxt = selected.min === selected.max
-            ? (selected.min + ' أرقام')
-            : ('بين ' + selected.min + ' و' + selected.max + ' رقماً');
-          localInput.setCustomValidity('يرجى إدخال رقم جوال صحيح (' + rangeTxt + ').');
-        } else {
-          localInput.setCustomValidity('');
-        }
-
-        hiddenSource.value = selected.dial + effective;
-      }
-
-      function renderCountryList(query) {
-        var q = String(query || '').trim().toLowerCase();
-        var qAscii = toAsciiDigits(q);
-        list.innerHTML = '';
-        var frag = document.createDocumentFragment();
-        var addedOtherDivider = false;
-        var count = 0;
-
-        countries.forEach(function (c) {
-          if (q) {
-            var hay = (c.ar + ' ' + c.en + ' ' + c.dial + ' ' + c.iso).toLowerCase();
-            if (hay.indexOf(q) === -1 && hay.indexOf(qAscii) === -1) return;
-          } else if (!c.isArab && !addedOtherDivider) {
-            addedOtherDivider = true;
-            var div = document.createElement('div');
-            div.className = 'ac-country-picker__divider';
-            div.textContent = 'باقي دول العالم';
-            frag.appendChild(div);
-          }
-
-          var btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = 'ac-country-picker__option' + (c.iso === selected.iso && c.dial === selected.dial ? ' is-selected' : '');
-          btn.setAttribute('role', 'option');
-          btn.innerHTML =
-            '<span class="ac-country-picker__opt-flag">' + c.flag + '</span>' +
-            '<span class="ac-country-picker__opt-name">' + c.ar + '</span>' +
-            '<span class="ac-country-picker__opt-dial" dir="ltr">' + c.dial + '</span>';
-          btn.addEventListener('click', function () {
-            selected = c;
-            closePanel();
-            updateTriggerAndConstraints();
-            localInput.focus();
-          });
-          frag.appendChild(btn);
-          count++;
-        });
-
-        if (!count) {
-          var empty = document.createElement('div');
-          empty.className = 'ac-country-picker__empty';
-          empty.textContent = 'لا توجد دولة مطابقة';
-          frag.appendChild(empty);
-        }
-        list.appendChild(frag);
-      }
-
-      function openPanel() {
-        panel.hidden = false;
-        trigger.setAttribute('aria-expanded', 'true');
-        searchInput.value = '';
-        renderCountryList('');
-        setTimeout(function () { searchInput.focus(); }, 10);
-      }
-
-      function closePanel() {
-        panel.hidden = true;
-        trigger.setAttribute('aria-expanded', 'false');
-      }
-
-      trigger.addEventListener('click', function (e) {
-        e.preventDefault();
-        e.stopPropagation();
-        if (panel.hidden) openPanel();
-        else closePanel();
-      });
-
-      searchInput.addEventListener('input', function () {
-        renderCountryList(searchInput.value);
-      });
-
-      document.addEventListener('click', function (e) {
-        if (!panel.hidden && !pickerWrap.contains(e.target)) {
-          closePanel();
-        }
-      });
-
-      document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape' && !panel.hidden) {
-          closePanel();
-          trigger.focus();
-        }
-      });
-
-      // Strict numeric-only guard: blocks letters/symbols immediately; allows 0-9 & Arabic/Persian digits
-      localInput.addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var allowedKeys = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown', 'Home', 'End'];
-        if (allowedKeys.indexOf(e.key) !== -1) return;
-        if (!/^[0-9\u0660-\u0669\u06F0-\u06F9]$/.test(e.key)) {
-          e.preventDefault();
-        }
-      });
-
-      localInput.addEventListener('paste', function (e) {
-        var clip = e.clipboardData || window.clipboardData;
-        var pasted = clip ? clip.getData('text') : '';
-        if (!pasted) return;
-        e.preventDefault();
-        var matched = matchCountryByFullValue(pasted, countries);
-        if (matched) {
-          selected = matched.country;
-          localInput.value = filterDigitsOnly(matched.local).slice(0, selected.max);
-          updateTriggerAndConstraints();
-        } else {
-          localInput.value = filterDigitsOnly(pasted).slice(0, selected.max);
-          syncToHidden();
-        }
-      });
-
-      localInput.addEventListener('input', syncToHidden);
-      localInput.addEventListener('blur', syncToHidden);
-
-      var form = hiddenSource.closest('form');
-      if (form) {
-        form.addEventListener('submit', function () {
-          syncToHidden();
-        });
-      }
-
-      updateTriggerAndConstraints();
-    });
-  }
-
   function bindEmailGuard() {
     var EMAIL_CHAR_RE = /^[A-Za-z0-9._%+\-@]$/;
     var EMAIL_STRIP_RE = /[^A-Za-z0-9._%+\-@]/g;
@@ -547,7 +259,8 @@
       '<svg viewBox="0 0 16 16" width="11" height="11" aria-hidden="true" focusable="false">' +
       '<path d="M8 3.5v5.4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>' +
       '<circle cx="8" cy="11.9" r="1.15" fill="currentColor"/>' +
-      '</svg>';
+      '</svg>' +
+      '<span class="ac-name-error__trigger-label">معرفة المزيد</span>';
 
     var pop = document.createElement('span');
     pop.className = 'ac-pass-tip__popover ac-name-error__popover';
@@ -565,8 +278,21 @@
     trigger.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      var open = help.classList.toggle('is-open');
-      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+      if (!isTouch) {
+        trigger.blur();
+        return;
+      }
+      var willOpen = !help.classList.contains('is-open');
+      document.querySelectorAll('.ac-pass-tip__help.is-open, .ac-name-error__help.is-open').forEach(function (el) {
+        el.classList.remove('is-open');
+        var b = el.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        help.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
     });
 
     document.addEventListener('click', function (e) {
@@ -680,9 +406,9 @@
   }
 
   function enhanceRegisterPasswordTip() {
-    var pass1 = document.querySelector('form.user-register-form input[name="pass[pass1]"]');
+    var pass1 = document.querySelector('form.user-register-form input[name="pass"], form.user-register-form input[name="pass[pass1]"]');
     if (!pass1) return;
-    var formItem = pass1.closest('.form-item--pass-pass1, .js-form-type-password, .form-item');
+    var formItem = pass1.closest('.form-item--pass, .form-item--pass-pass1, .js-form-type-password, .form-item');
     if (!formItem || formItem.querySelector('.ac-pass-label-row')) return;
     var label = formItem.querySelector('label[for="' + pass1.id + '"], label.form-item__label');
     if (!label) return;
@@ -722,8 +448,21 @@
     trigger.addEventListener('click', function (e) {
       e.preventDefault();
       e.stopPropagation();
-      var open = help.classList.toggle('is-open');
-      trigger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      var isTouch = window.matchMedia && window.matchMedia('(hover: none)').matches;
+      if (!isTouch) {
+        trigger.blur();
+        return;
+      }
+      var willOpen = !help.classList.contains('is-open');
+      document.querySelectorAll('.ac-pass-tip__help.is-open, .ac-name-error__help.is-open').forEach(function (el) {
+        el.classList.remove('is-open');
+        var b = el.querySelector('button');
+        if (b) b.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        help.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
     });
 
     document.addEventListener('click', function (e) {
@@ -751,33 +490,235 @@
   function enhanceRegisterPasswordPolicy() {
     var form = document.querySelector('form.user-register-form');
     if (!form) return;
-    var pass1 = form.querySelector('input[name="pass[pass1]"]');
-    var pass2 = form.querySelector('input[name="pass[pass2]"]');
+    var pass1 = form.querySelector('input[name="pass"], input[name="pass[pass1]"]');
     if (!pass1) return;
+
+    var item1 = pass1.closest('.form-item--pass, .form-item--pass-pass1, .js-form-type-password, .form-item');
+    if (!item1 || item1.querySelector('.ac-pass-meter')) return;
 
     var AR_LETTER_RE = /[\u0621-\u064A\u0671-\u06D3]/;
     var DIGIT_RE = /[0-9\u0660-\u0669\u06F0-\u06F9]/;
-    var SYMBOL_RE = /[^A-Za-z0-9\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF\s]/;
-    var MIXED_MSG =
-      'لا يمكن خلط الحروف العربية والإنجليزية في كلمة المرور — يمكنك استخدام العربية مع الأرقام والرموز فقط، أو الإنجليزية مع الأرقام والرموز فقط.';
-    var SPACE_MSG = 'كلمة المرور لا تقبل المسافات.';
+    var COMMON_SET = {
+      'password123': 1, 'password1234': 1, '1234567890': 1, '12345678901': 1,
+      '0123456789': 1, '9876543210': 1, 'qwerty12345': 1, 'qwertyuiop': 1,
+      'admin12345': 1, 'welcome123': 1, 'iloveyou123': 1, 'letmein123': 1,
+      'football123': 1, 'abc1234567': 1, '0000000000': 1, '1111111111': 1,
+      'كلمهاالمرور': 1, 'كلمهالمرور': 1, 'الرقمالسري': 1, 'باسورد1234': 1,
+      'محمد123456': 1, 'احمد123456': 1, 'ضصثقفغعهخح': 1
+    };
+    var COMMON_DOMAINS = {
+      'gmail': 1, 'yahoo': 1, 'outlook': 1, 'hotmail': 1,
+      'icloud': 1, 'live': 1, 'proton': 1, 'protonmail': 1
+    };
+    var KB_ROWS = [
+      'qwertyuiop', 'asdfghjkl', 'zxcvbnm',
+      'ضصثقفغعهخحج', 'شسيبلاتنمك', 'ئءؤرلاىةوزظ'
+    ];
 
-    var CHECK_SVG =
-      '<svg viewBox="0 0 16 16" fill="none" aria-hidden="true">' +
-      '<path d="M4.2 8.3L6.8 10.9L11.8 5.2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
-      '</svg>';
+    function normalizeToken(str) {
+      return String(str || '')
+        .trim()
+        .toLowerCase()
+        .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/[٠-٩]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+        .replace(/[۰-۹]/g, function (d) { return String(d.charCodeAt(0) - 0x06F0); })
+        .replace(/[\s\-_.]+/g, '');
+    }
 
-    var item1 = pass1.closest('.form-item--pass-pass1, .js-form-type-password, .form-item');
-    if (!item1 || item1.querySelector('.ac-pass-meter')) return;
+    function getPersonalTokens() {
+      var tokens = [];
+      var seen = {};
+      function add(raw, minLen) {
+        var t = normalizeToken(raw);
+        if (t.length >= minLen && !seen[t]) {
+          seen[t] = 1;
+          tokens.push(t);
+        }
+      }
+      var firstEl = form.querySelector('input[name="field_first_name[0][value]"]');
+      var lastEl = form.querySelector('input[name="field_last_name[0][value]"]');
+      var mailEl = form.querySelector('input[name="mail"]');
 
-    var policyWarn1 = document.createElement('div');
-    policyWarn1.className = 'ac-pass-policy-warning';
-    policyWarn1.setAttribute('role', 'alert');
-    policyWarn1.hidden = true;
+      [firstEl, lastEl].forEach(function (el) {
+        if (!el || !el.value) return;
+        add(el.value, 3);
+        String(el.value).trim().split(/\s+/).forEach(function (p) { add(p, 3); });
+      });
+
+      if (mailEl && mailEl.value && mailEl.value.indexOf('@') !== -1) {
+        var parts = String(mailEl.value).trim().split('@');
+        var local = parts[0] || '';
+        var domMain = (parts[1] || '').split('.')[0] || '';
+        add(local, 3);
+        local.split(/[._+\-]+/).forEach(function (p) { add(p, 3); });
+        var normDom = normalizeToken(domMain);
+        if (normDom.length >= 4 && !COMMON_DOMAINS[normDom]) {
+          add(normDom, 4);
+        }
+      }
+      return tokens;
+    }
+
+    function evaluateNist(val) {
+      var chars = Array.from(String(val || ''));
+      var len = chars.length;
+      if (len === 0) {
+        return { level: 0, label: '', tip: '', valid: false, error: '' };
+      }
+      if (!String(val).trim()) {
+        return {
+          level: 1,
+          label: 'ضعيفة جداً',
+          tip: 'لا يمكن أن تتكون كلمة المرور من مسافات فقط',
+          valid: false,
+          error: 'لا يمكن أن تتكون كلمة المرور من مسافات فقط.'
+        };
+      }
+      if (len > 64) {
+        return {
+          level: 1,
+          label: 'ضعيفة جداً',
+          tip: 'الحد الأقصى 64 حرفاً',
+          valid: false,
+          error: 'الحد الأقصى لكلمة المرور هو 64 حرفاً.'
+        };
+      }
+      if (len < 10) {
+        var rem = 10 - len;
+        return {
+          level: 1,
+          label: 'ضعيفة جداً',
+          tip: 'أضف ' + rem + (rem === 1 ? ' حرفاً إضافياً' : (rem === 2 ? ' حرفين إضافيين' : ' أحرف أخرى')) + ' (10 على الأقل)',
+          valid: false,
+          error: 'يجب أن تتكون كلمة المرور من 10 أحرف على الأقل.'
+        };
+      }
+
+      var normPass = normalizeToken(val);
+      var personal = getPersonalTokens();
+      for (var i = 0; i < personal.length; i++) {
+        if (normPass.indexOf(personal[i]) !== -1) {
+          return {
+            level: 1,
+            label: 'ضعيفة جداً',
+            tip: 'تجنّب تضمين اسمك أو بريدك الإلكتروني',
+            valid: false,
+            error: 'تجنّب تضمين اسمك أو بريدك الإلكتروني داخل كلمة المرور.'
+          };
+        }
+      }
+
+      if (COMMON_SET[normPass]) {
+        return {
+          level: 1,
+          label: 'ضعيفة جداً',
+          tip: 'كلمة شائعة — اختر عبارة فريدة وأقوى',
+          valid: false,
+          error: 'كلمة المرور شائعة جداً وسهلة التخمين — اختر عبارة أقوى وفريدة.'
+        };
+      }
+
+      var freq = {};
+      var uniqueCount = 0;
+      chars.forEach(function (c) {
+        if (!freq[c]) {
+          freq[c] = 0;
+          uniqueCount++;
+        }
+        freq[c]++;
+      });
+
+      if (uniqueCount < 5) {
+        return {
+          level: 1,
+          label: 'ضعيفة جداً',
+          tip: 'أضف أحرفاً أو كلمات أكثر تنوّعاً',
+          valid: false,
+          error: 'كلمة المرور قليلة التنوّع — استخدم أحرفاً أو كلمات أكثر تنوّعاً.'
+        };
+      }
+
+      var pool = 0;
+      if (AR_LETTER_RE.test(val)) pool += 36;
+      if (/[a-z]/.test(val)) pool += 26;
+      if (/[A-Z]/.test(val)) pool += 26;
+      if (DIGIT_RE.test(val)) pool += 10;
+      if (/[^A-Za-z0-9\u0621-\u064A\u0660-\u0669\u0671-\u06D3\u06F0-\u06F9]/.test(val)) pool += 33;
+      if (pool < 10) pool = 10;
+
+      var penalty = 0;
+      var ords = chars.map(function (c) { return c.toLowerCase().codePointAt(0); });
+      for (var j = 1; j < len; j++) {
+        if (chars[j] === chars[j - 1]) {
+          penalty++;
+        } else if (j >= 2) {
+          var d1 = ords[j - 1] - ords[j - 2];
+          var d2 = ords[j] - ords[j - 1];
+          if ((d1 === 1 && d2 === 1) || (d1 === -1 && d2 === -1)) {
+            penalty++;
+          }
+        }
+      }
+      KB_ROWS.forEach(function (row) {
+        var rChars = Array.from(row);
+        for (var k = 0; k <= rChars.length - 4; k++) {
+          var sub = rChars.slice(k, k + 4).join('');
+          if (normPass.indexOf(sub) !== -1) penalty += 2;
+        }
+      });
+
+      var effLen = Math.max(1, len - penalty);
+      var shannon = 0;
+      Object.keys(freq).forEach(function (ch) {
+        var p = freq[ch] / len;
+        shannon -= p * (Math.log(p) / Math.LN2);
+      });
+      var poolBits = effLen * (Math.log(pool) / Math.LN2);
+      var entropy = Math.min(poolBits, effLen * shannon * 2.1);
+
+      if (entropy < 36) {
+        return {
+          level: 1,
+          label: 'ضعيفة جداً',
+          tip: 'سهلة التخمين — استخدم عبارة أطول أو حروفاً عربية',
+          valid: false,
+          error: 'كلمة المرور ضعيفة أو سهلة التخمين — استخدم عبارة أطول أو ادمج حروفاً عربية مع أرقام ورموز.'
+        };
+      }
+      if (entropy < 45) {
+        return {
+          level: 2,
+          label: 'ضعيفة',
+          tip: 'أضف كلمة أو رقماً أو رمزاً لتقويتها',
+          valid: false,
+          error: 'كلمة المرور ضعيفة أو سهلة التخمين — استخدم عبارة أطول أو ادمج حروفاً عربية مع أرقام ورموز.'
+        };
+      }
+      if (entropy < 65) {
+        return {
+          level: 3,
+          label: 'جيدة',
+          tip: 'جيدة — إضافة حرف أو رمز مثل (\u2066! @ # $ % & * +\u2069) ترفعها إلى قوية جداً',
+          valid: true,
+          error: ''
+        };
+      }
+      return {
+        level: 4,
+        label: 'قوية جداً',
+        tip: 'ممتازة ومقاومة للتخمين',
+        valid: true,
+        error: ''
+      };
+    }
 
     var meter = document.createElement('div');
     meter.className = 'ac-pass-meter';
     meter.dataset.level = '0';
+    meter.hidden = true;
     meter.innerHTML =
       '<div class="ac-pass-meter__bars" aria-hidden="true">' +
       '<span class="ac-pass-meter__bar"></span>' +
@@ -785,186 +726,52 @@
       '<span class="ac-pass-meter__bar"></span>' +
       '<span class="ac-pass-meter__bar"></span>' +
       '</div>' +
-      '<div class="ac-pass-meter__label" aria-live="polite">قوة كلمة المرور</div>';
+      '<div class="ac-pass-meter__meta" aria-live="polite">' +
+      '<span class="ac-pass-meter__tip"></span>' +
+      '<span class="ac-pass-meter__label"></span>' +
+      '</div>';
 
+    var meterTip = meter.querySelector('.ac-pass-meter__tip');
     var meterLabel = meter.querySelector('.ac-pass-meter__label');
 
-    var rulesList = document.createElement('ul');
-    rulesList.className = 'ac-pass-rules';
-
-    var ruleDefs = [
-      { id: 'len', text: '8 أحرف على الأقل', mode: 'all' },
-      { id: 'ar', text: 'حروف عربية (حماية مضاعفة ضد هجمات القاموس)', mode: 'ar' },
-      { id: 'upper', text: 'حرف إنجليزي كبير (A–Z)', mode: 'en' },
-      { id: 'lower', text: 'حرف إنجليزي صغير (a–z)', mode: 'en' },
-      { id: 'digit', text: 'رقم (0–9)', mode: 'all' },
-      { id: 'symbol', text: 'رمز خاص (مثل: !@#$%-_)', mode: 'all' }
-    ];
-
-    var ruleEls = {};
-    ruleDefs.forEach(function (r) {
-      var li = document.createElement('li');
-      li.className = 'ac-pass-rules__item';
-      li.dataset.mode = r.mode;
-      li.innerHTML =
-        '<span class="ac-pass-rules__icon">' + CHECK_SVG + '</span>' +
-        '<span class="ac-pass-rules__text">' + r.text + '</span>';
-      rulesList.appendChild(li);
-      ruleEls[r.id] = li;
-    });
-
     var anchor = item1.querySelector('.ac-caps-warning') || item1.querySelector('.ac-pass-field-wrap') || pass1;
-    anchor.insertAdjacentElement('afterend', policyWarn1);
-    policyWarn1.insertAdjacentElement('afterend', meter);
-    meter.insertAdjacentElement('afterend', rulesList);
+    anchor.insertAdjacentElement('afterend', meter);
 
-    function showWarn(el, msg) {
-      if (!msg) {
-        el.hidden = true;
-        el.textContent = '';
-      } else {
-        el.textContent = msg;
-        el.hidden = false;
-      }
-    }
-
-    function updateStrengthAndChecklist() {
+    function syncMeter() {
       var val = String(pass1.value || '');
-      var hasAr = AR_LETTER_RE.test(val);
-      var hasEn = LATIN_LETTER_RE.test(val);
-      var isArabicMode = hasAr && !hasEn;
-
-      var checks = {
-        len: val.length >= 8,
-        ar: hasAr,
-        upper: /[A-Z]/.test(val),
-        lower: /[a-z]/.test(val),
-        digit: DIGIT_RE.test(val),
-        symbol: SYMBOL_RE.test(val)
-      };
-
-      ruleDefs.forEach(function (r) {
-        var li = ruleEls[r.id];
-        var visible = r.mode === 'all' || (isArabicMode ? r.mode === 'ar' : r.mode === 'en');
-        li.hidden = !visible;
-        li.classList.toggle('is-met', !!checks[r.id]);
-      });
-
-      var level = 0;
-      var label = 'قوة كلمة المرور';
-
-      if (val.length > 0) {
-        if (isArabicMode) {
-          var arScore =
-            (checks.len ? 1 : 0) +
-            (checks.ar ? 1 : 0) +
-            (checks.digit ? 1 : 0) +
-            (checks.symbol ? 1 : 0) +
-            (val.length >= 12 ? 1 : 0);
-          if (val.length < 6) level = 1;
-          else if (!checks.len || arScore <= 2) level = 2;
-          else if (arScore === 3) level = 3;
-          else level = 4;
-        } else {
-          var enScore =
-            (checks.len ? 1 : 0) +
-            (checks.upper ? 1 : 0) +
-            (checks.lower ? 1 : 0) +
-            (checks.digit ? 1 : 0) +
-            (checks.symbol ? 1 : 0);
-          if (val.length < 6) level = 1;
-          else if (!checks.len) level = enScore <= 2 ? 1 : 2;
-          else if (enScore <= 2) level = 2;
-          else if (enScore <= 4 && !(val.length >= 12 && enScore >= 4)) level = 3;
-          else level = 4;
-        }
-
-        var labels = ['', 'ضعيفة جداً', 'ضعيفة', 'جيدة', 'قوية'];
-        label = labels[level];
+      if (!val.length) {
+        meter.hidden = true;
+        meter.dataset.level = '0';
+        meterTip.textContent = '';
+        meterLabel.textContent = '';
+        pass1.setCustomValidity('');
+        return;
       }
-
-      meter.dataset.level = String(level);
-      meterLabel.textContent = label;
+      var res = evaluateNist(val);
+      meter.hidden = false;
+      meter.dataset.level = String(res.level);
+      meterTip.textContent = res.tip;
+      meterLabel.textContent = res.label;
+      pass1.setCustomValidity(res.valid ? '' : res.error);
     }
 
-    function attachPolicyGuards(inputEl, warnEl, onUpdate) {
-      if (!inputEl || inputEl.dataset.acPassPolicyBound) return;
-      inputEl.dataset.acPassPolicyBound = '1';
+    if (!pass1.dataset.acPassPolicyBound) {
+      pass1.dataset.acPassPolicyBound = '1';
+      pass1.addEventListener('input', syncMeter);
+      pass1.addEventListener('blur', syncMeter);
 
-      inputEl.addEventListener('keydown', function (e) {
-        if (e.ctrlKey || e.metaKey || e.altKey) return;
-        var nav = ['Backspace', 'Delete', 'Tab', 'Enter', 'Escape', 'ArrowLeft', 'ArrowRight', 'Home', 'End'];
-        if (nav.indexOf(e.key) !== -1) return;
-
-        if (e.key === ' ') {
-          e.preventDefault();
-          showWarn(warnEl, SPACE_MSG);
-          return;
-        }
-
-        if (e.key && e.key.length === 1) {
-          var cur = String(inputEl.value || '');
-          var curHasAr = AR_LETTER_RE.test(cur);
-          var curHasEn = LATIN_LETTER_RE.test(cur);
-          var keyIsAr = AR_LETTER_RE.test(e.key);
-          var keyIsEn = LATIN_LETTER_RE.test(e.key);
-
-          if ((curHasAr && keyIsEn) || (curHasEn && keyIsAr)) {
-            e.preventDefault();
-            showWarn(warnEl, MIXED_MSG);
-            return;
-          }
-          showWarn(warnEl, '');
-        }
-      });
-
-      inputEl.addEventListener('input', function () {
-        var raw = String(inputEl.value || '');
-        var warnMsg = '';
-
-        if (/\s/.test(raw)) {
-          raw = raw.replace(/\s+/g, '');
-          inputEl.value = raw;
-          warnMsg = SPACE_MSG;
-        }
-
-        var hasAr = AR_LETTER_RE.test(raw);
-        var hasEn = LATIN_LETTER_RE.test(raw);
-        if (hasAr && hasEn) {
-          warnMsg = MIXED_MSG;
-          inputEl.setCustomValidity(MIXED_MSG);
-        } else {
-          inputEl.setCustomValidity('');
-        }
-
-        showWarn(warnEl, warnMsg);
-        if (onUpdate) onUpdate();
-      });
-
-      inputEl.addEventListener('blur', function () {
-        var raw = String(inputEl.value || '');
-        if (!(AR_LETTER_RE.test(raw) && LATIN_LETTER_RE.test(raw))) {
-          showWarn(warnEl, '');
+      // Re-check personal-info block if user edits name or email after typing password
+      ['input[name="field_first_name[0][value]"]', 'input[name="field_last_name[0][value]"]', 'input[name="mail"]'].forEach(function (sel) {
+        var el = form.querySelector(sel);
+        if (el) {
+          el.addEventListener('input', function () {
+            if (pass1.value) syncMeter();
+          });
         }
       });
     }
 
-    attachPolicyGuards(pass1, policyWarn1, updateStrengthAndChecklist);
-
-    if (pass2) {
-      var item2 = pass2.closest('.form-item--pass-pass2, .js-form-type-password, .form-item');
-      if (item2 && !item2.querySelector('.ac-pass-policy-warning')) {
-        var policyWarn2 = document.createElement('div');
-        policyWarn2.className = 'ac-pass-policy-warning';
-        policyWarn2.setAttribute('role', 'alert');
-        policyWarn2.hidden = true;
-        var anchor2 = item2.querySelector('.ac-caps-warning') || item2.querySelector('.ac-pass-field-wrap') || pass2;
-        anchor2.insertAdjacentElement('afterend', policyWarn2);
-        attachPolicyGuards(pass2, policyWarn2, null);
-      }
-    }
-
-    updateStrengthAndChecklist();
+    syncMeter();
   }
 
   function wrapAndStylePasswordToggle() {
@@ -1049,6 +856,33 @@
     });
   }
 
+  function enhanceHeaderQuote() {
+    var container = document.querySelector('.user-form-page header.content-header .layout-container');
+    if (!container || container.querySelector('.ac-header-quote')) return;
+    container.classList.add('ac-header-layout');
+    var quote = document.createElement('p');
+    quote.className = 'ac-header-quote';
+    quote.textContent = 'ما لا تُغيّره في حياتك فقد اخترتَ بقاءه، فلا تَلُم إلا نفسك؛ اختر طريقك.';
+    container.appendChild(quote);
+  }
+
+  function enhanceAuthActionRow() {
+    var form = document.querySelector('form.user-register-form, form.user-pass');
+    if (!form) return;
+    var actions = form.querySelector('.form-actions');
+    var moreWrap = form.querySelector('.more-links');
+    if (!actions || !moreWrap) return;
+    var moreLink = moreWrap.querySelector('a.link--more');
+    if (!moreLink) return;
+    actions.classList.add('ac-actions-row');
+    if (moreLink.parentElement !== actions) {
+      actions.appendChild(moreLink);
+    }
+    if (!moreWrap.querySelector('a, button, input')) {
+      moreWrap.remove();
+    }
+  }
+
   function enhanceLoginPage() {
     document.querySelectorAll('input[type="password"], input[name="pass"], input[name^="pass["], #edit-pass, #edit-name, input[name="name"]').forEach(function (el) {
       syncField(el, '');
@@ -1056,7 +890,6 @@
 
     bindNamePartGuards();
     bindEmailGuard();
-    enhanceMobileSplitField();
 
     var path = window.location.pathname || '';
     var isRegisterPage = path.indexOf('/user/register') !== -1 || !!document.querySelector('form.user-register-form');
@@ -1070,6 +903,8 @@
 
     var logoUrl = (window.drupalSettings && window.drupalSettings.academyLoginUx && window.drupalSettings.academyLoginUx.logoUrl) || '/themes/custom/academy_mercury/images/logo-transparent.png';
     replaceLoginBrandLogo(logoUrl);
+    enhanceHeaderQuote();
+    enhanceAuthActionRow();
     wrapAndStylePasswordToggle();
     if (isRegisterPage) {
       enhanceRegisterPasswordTip();
@@ -1159,6 +994,16 @@
         id: 'x',
         name: 'X',
         path: 'M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z'
+      },
+      {
+        id: 'apple',
+        name: 'Apple',
+        path: 'M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701'
+      },
+      {
+        id: 'linkedin',
+        name: 'LinkedIn',
+        path: 'M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z'
       }
     ];
 
@@ -1212,8 +1057,14 @@
       row.appendChild(btn);
     });
 
+    var divider = document.createElement('div');
+    divider.className = 'ac-social-auth__divider';
+    divider.setAttribute('aria-hidden', 'true');
+    divider.innerHTML = '';
+
     wrap.appendChild(row);
     wrap.appendChild(notice);
+    wrap.appendChild(divider);
     titleEl.insertAdjacentElement('afterend', wrap);
   }
 

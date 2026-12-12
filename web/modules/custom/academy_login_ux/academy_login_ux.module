@@ -215,18 +215,34 @@ function _academy_login_ux_enhance_mobile_field(array &$form): void {
   if (isset($form['field_mobile_number']['widget'][0]['value'])) {
     $el = &$form['field_mobile_number']['widget'][0]['value'];
     $el['#title'] = t('رقم الجوال');
-    $el['#description'] = '';
+    $el['#description'] = t('اختياري — اكتب رقم الجوال مع كود الدولة (مثل: +201001234567).');
     $el['#attributes']['inputmode'] = 'tel';
     $el['#attributes']['autocomplete'] = 'tel';
     $el['#attributes']['dir'] = 'ltr';
     $el['#attributes']['placeholder'] = '+20 100 123 4567';
-    $el['#attributes']['data-ac-mobile-input'] = '1';
   }
   array_unshift($form['#validate'], '_academy_login_ux_validate_mobile_number');
 }
 
 /**
- * Enforces registration password policy: min 8 chars, no spaces, single script, letters + numbers.
+ * Normalizes a string for NIST 800-63B personal-info and common-password checks.
+ */
+function _academy_login_ux_normalize_pass_token(string $value): string {
+  $s = mb_strtolower(trim($value), 'UTF-8');
+  $s = preg_replace('/[\x{064B}-\x{065F}\x{0670}\x{0640}]/u', '', $s);
+  $s = strtr((string) $s, [
+    'أ' => 'ا', 'إ' => 'ا', 'آ' => 'ا', 'ة' => 'ه', 'ى' => 'ي',
+    '٠' => '0', '١' => '1', '٢' => '2', '٣' => '3', '٤' => '4',
+    '٥' => '5', '٦' => '6', '٧' => '7', '٨' => '8', '٩' => '9',
+    '۰' => '0', '۱' => '1', '۲' => '2', '۳' => '3', '۴' => '4',
+    '۵' => '5', '۶' => '6', '۷' => '7', '۸' => '8', '۹' => '9',
+  ]);
+  return (string) preg_replace('/[\s\-_\.]+/u', '', $s);
+}
+
+/**
+ * Enforces NIST SP 800-63B registration password policy: 10-64 chars,
+ * personal-info block, weak/common block, and real entropy check.
  */
 function _academy_login_ux_validate_register_password(array &$form, FormStateInterface $form_state): void {
   $raw = $form_state->getValue('pass');
@@ -235,26 +251,148 @@ function _academy_login_ux_validate_register_password(array &$form, FormStateInt
     return;
   }
 
-  if (preg_match('/\s/u', $pass)) {
-    $form_state->setErrorByName('pass', t('كلمة المرور لا تقبل المسافات.'));
+  if (trim($pass) === '') {
+    $form_state->setErrorByName('pass', t('لا يمكن أن تتكون كلمة المرور من مسافات فقط.'));
     return;
   }
 
-  $has_ar = (bool) preg_match('/[\x{0621}-\x{064A}\x{0671}-\x{06D3}]/u', $pass);
-  $has_en = (bool) preg_match('/[A-Za-z]/', $pass);
-  if ($has_ar && $has_en) {
-    $form_state->setErrorByName('pass', t('لا يمكن خلط الحروف العربية والإنجليزية في كلمة المرور — استخدم العربية مع الأرقام والرموز، أو الإنجليزية مع الأرقام والرموز.'));
+  preg_match_all('/./u', $pass, $m);
+  $chars = $m[0] ?? [];
+  $len = count($chars);
+
+  if ($len < 10) {
+    $form_state->setErrorByName('pass', t('يجب أن تتكون كلمة المرور من 10 أحرف على الأقل.'));
+    return;
+  }
+  if ($len > 64) {
+    $form_state->setErrorByName('pass', t('الحد الأقصى لكلمة المرور هو 64 حرفاً.'));
     return;
   }
 
-  if (mb_strlen($pass, 'UTF-8') < 8) {
-    $form_state->setErrorByName('pass', t('يجب أن تتكون كلمة المرور من 8 أحرف على الأقل.'));
+  // Personal-info block (first name, last name, email local & domain)
+  $norm_pass = _academy_login_ux_normalize_pass_token($pass);
+  $first = (string) ($form_state->getValue(['field_first_name', 0, 'value']) ?? '');
+  $last  = (string) ($form_state->getValue(['field_last_name', 0, 'value']) ?? '');
+  $mail  = (string) ($form_state->getValue('mail') ?? '');
+
+  $personal_tokens = [];
+  foreach ([$first, $last] as $name_val) {
+    $full = _academy_login_ux_normalize_pass_token($name_val);
+    if (mb_strlen($full, 'UTF-8') >= 3) {
+      $personal_tokens[] = $full;
+    }
+    foreach (preg_split('/\s+/u', trim($name_val)) ?: [] as $part) {
+      $tok = _academy_login_ux_normalize_pass_token($part);
+      if (mb_strlen($tok, 'UTF-8') >= 3) {
+        $personal_tokens[] = $tok;
+      }
+    }
+  }
+  if ($mail !== '' && str_contains($mail, '@')) {
+    [$local, $domain] = explode('@', $mail, 2);
+    $norm_local = _academy_login_ux_normalize_pass_token($local);
+    if (mb_strlen($norm_local, 'UTF-8') >= 3) {
+      $personal_tokens[] = $norm_local;
+    }
+    foreach (preg_split('/[._+\-]+/', $local) ?: [] as $part) {
+      $tok = _academy_login_ux_normalize_pass_token($part);
+      if (mb_strlen($tok, 'UTF-8') >= 3) {
+        $personal_tokens[] = $tok;
+      }
+    }
+    $domain_main = explode('.', $domain)[0] ?? '';
+    $norm_dom = _academy_login_ux_normalize_pass_token($domain_main);
+    if (mb_strlen($norm_dom, 'UTF-8') >= 4 && !in_array($norm_dom, ['gmail', 'yahoo', 'outlook', 'hotmail', 'icloud', 'live', 'proton', 'protonmail'], TRUE)) {
+      $personal_tokens[] = $norm_dom;
+    }
+  }
+
+  foreach (array_unique($personal_tokens) as $tok) {
+    if ($tok !== '' && mb_stripos($norm_pass, $tok, 0, 'UTF-8') !== FALSE) {
+      $form_state->setErrorByName('pass', t('تجنّب تضمين اسمك أو بريدك الإلكتروني داخل كلمة المرور.'));
+      return;
+    }
+  }
+
+  // Common / breached password check
+  $common = [
+    'password123', 'password1234', '1234567890', '12345678901', '0123456789',
+    '9876543210', 'qwerty12345', 'qwertyuiop', 'admin12345', 'welcome123',
+    'iloveyou123', 'letmein123', 'football123', 'abc1234567', '0000000000',
+    '1111111111', 'كلمهاالمرور', 'كلمهالمرور', 'الرقمالسري', 'باسورد1234',
+    'محمد123456', 'احمد123456', 'ضصثقفغعهخح',
+  ];
+  if (in_array($norm_pass, $common, TRUE)) {
+    $form_state->setErrorByName('pass', t('كلمة المرور شائعة جداً وسهلة التخمين — اختر عبارة أقوى وفريدة.'));
     return;
   }
 
-  $has_digit = (bool) preg_match('/[0-9\x{0660}-\x{0669}\x{06F0}-\x{06F9}]/u', $pass);
-  if (!($has_ar || $has_en) || !$has_digit) {
-    $form_state->setErrorByName('pass', t('يجب أن تحتوي كلمة المرور على حروف وأرقام معاً.'));
+  // Real entropy + sequence/repeat penalties
+  $freq = array_count_values($chars);
+  $unique_count = count($freq);
+  if ($unique_count < 5) {
+    $form_state->setErrorByName('pass', t('كلمة المرور قليلة التنوّع — استخدم أحرفاً أو كلمات أكثر تنوّعاً.'));
+    return;
+  }
+
+  $pool = 0;
+  if (preg_match('/[\x{0621}-\x{064A}\x{0671}-\x{06D3}]/u', $pass)) {
+    $pool += 36;
+  }
+  if (preg_match('/[a-z]/', $pass)) {
+    $pool += 26;
+  }
+  if (preg_match('/[A-Z]/', $pass)) {
+    $pool += 26;
+  }
+  if (preg_match('/[0-9\x{0660}-\x{0669}\x{06F0}-\x{06F9}]/u', $pass)) {
+    $pool += 10;
+  }
+  if (preg_match('/[^A-Za-z0-9\x{0621}-\x{064A}\x{0660}-\x{0669}\x{0671}-\x{06D3}\x{06F0}-\x{06F9}]/u', $pass)) {
+    $pool += 33;
+  }
+  $pool = max($pool, 10);
+
+  $penalty = 0;
+  $ords = array_map(static fn($c) => mb_ord(mb_strtolower($c, 'UTF-8'), 'UTF-8'), $chars);
+  for ($i = 1; $i < $len; $i++) {
+    if ($chars[$i] === $chars[$i - 1]) {
+      $penalty++;
+    }
+    elseif ($i >= 2) {
+      $d1 = $ords[$i - 1] - $ords[$i - 2];
+      $d2 = $ords[$i] - $ords[$i - 1];
+      if (($d1 === 1 && $d2 === 1) || ($d1 === -1 && $d2 === -1)) {
+        $penalty++;
+      }
+    }
+  }
+
+  $kb_rows = [
+    'qwertyuiop', 'asdfghjkl', 'zxcvbnm',
+    'ضصثقفغعهخحج', 'شسيبلاتنمك', 'ئءؤرلاىةوزظ',
+  ];
+  foreach ($kb_rows as $row) {
+    $row_len = mb_strlen($row, 'UTF-8');
+    for ($i = 0; $i <= $row_len - 4; $i++) {
+      $sub = mb_substr($row, $i, 4, 'UTF-8');
+      if (mb_stripos($norm_pass, $sub, 0, 'UTF-8') !== FALSE) {
+        $penalty += 2;
+      }
+    }
+  }
+
+  $effective_len = max(1, $len - $penalty);
+  $shannon = 0.0;
+  foreach ($freq as $count) {
+    $p = $count / $len;
+    $shannon -= $p * log($p, 2);
+  }
+  $pool_bits = $effective_len * log($pool, 2);
+  $entropy = min($pool_bits, $effective_len * $shannon * 2.1);
+
+  if ($entropy < 45.0) {
+    $form_state->setErrorByName('pass', t('كلمة المرور ضعيفة أو سهلة التخمين — استخدم عبارة أطول أو ادمج حروفاً عربية مع أرقام ورموز.'));
   }
 }
 
@@ -376,13 +514,29 @@ function academy_login_ux_form_user_register_form_alter(array &$form, FormStateI
   }
 
   if (isset($form['account']['pass'])) {
-    $default_process = \Drupal::service('element_info')->getInfoProperty('password_confirm', '#process', []);
-    $form['account']['pass']['#required'] = TRUE;
-    $form['account']['pass']['#description'] = '';
-    $form['account']['pass']['#process'] = array_merge($default_process, ['_academy_login_ux_process_password_confirm']);
+    $pass_access = $form['account']['pass']['#access'] ?? TRUE;
+    $pass_weight = $form['account']['pass']['#weight'] ?? 0;
+    $form['account']['pass'] = [
+      '#type' => 'password',
+      '#title' => t('كلمة المرور'),
+      '#required' => TRUE,
+      '#size' => 25,
+      '#maxlength' => 64,
+      '#description' => '',
+      '#access' => $pass_access,
+      '#weight' => $pass_weight,
+      '#attributes' => [
+        'autocomplete' => 'new-password',
+        'maxlength' => '64',
+        'data-ac-bidi' => '1',
+        'data-ac-nist-pass' => '1',
+      ],
+    ];
   }
 
-  _academy_login_ux_enhance_mobile_field($form);
+  if (isset($form['field_mobile_number'])) {
+    $form['field_mobile_number']['#access'] = FALSE;
+  }
   array_unshift($form['#validate'], '_academy_login_ux_validate_register_password');
   array_unshift($form['#validate'], '_academy_login_ux_validate_register_email');
   array_unshift($form['#validate'], '_academy_login_ux_validate_register_names');

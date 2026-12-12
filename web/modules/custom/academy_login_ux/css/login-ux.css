@@ -265,175 +265,6 @@ input[name="name"][dir="rtl"] {
 }
 
 /* 6. Split Mobile Input: Flag + Dial Picker (LEFT) + Numeric Local Input (RIGHT) */
-.ac-mobile-source-hidden {
-  display: none !important;
-}
-
-.ac-mobile-row {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  direction: ltr;
-}
-
-.ac-country-picker {
-  position: relative;
-  flex: 0 0 auto;
-  height: 36px;
-  min-height: 36px;
-}
-
-.ac-country-picker__trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  height: 36px;
-  min-height: 36px;
-  min-width: 100px;
-  padding: 0 0.7rem;
-  border: 1px solid var(--ac-border, #e5e7eb);
-  border-radius: 9px;
-  background: var(--ac-surface, #ffffff);
-  color: var(--ac-ink, #18181b);
-  font-size: 0.82rem;
-  font-weight: 500;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: border-color 0.15s ease, background-color 0.15s ease;
-}
-
-.ac-country-picker__trigger:hover {
-  border-color: #18181b;
-  background: #f4f5f5;
-}
-
-.ac-country-picker__flag {
-  font-size: 17px;
-  line-height: 1;
-}
-
-.ac-country-picker__dial {
-  font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
-}
-
-.ac-country-picker__caret {
-  font-size: 11px;
-  opacity: 0.65;
-}
-
-.ac-country-picker__panel {
-  position: absolute;
-  top: calc(100% + 6px);
-  left: 0;
-  width: 280px;
-  max-width: calc(100vw - 32px);
-  background: #ffffff;
-  border: 1px solid #d4d4d8;
-  border-radius: 10px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.14);
-  z-index: 9999;
-  overflow: hidden;
-}
-
-.ac-country-picker__panel[hidden] {
-  display: none !important;
-}
-
-.ac-country-picker__search {
-  display: block;
-  width: 100%;
-  height: 38px;
-  min-height: 38px;
-  box-sizing: border-box;
-  padding: 0 12px;
-  border: 0;
-  border-bottom: 1px solid #e4e4e7;
-  border-radius: 0;
-  background: #fafafa;
-  color: #18181b;
-  font-size: 13px;
-}
-
-.ac-country-picker__list {
-  max-height: 240px;
-  overflow-y: auto;
-  padding: 4px;
-}
-
-.ac-country-picker__divider {
-  padding: 6px 10px 4px;
-  margin-top: 4px;
-  border-top: 1px solid #e4e4e7;
-  font-size: 11px;
-  font-weight: 700;
-  color: #71717a;
-}
-
-.ac-country-picker__option {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  padding: 8px 10px;
-  border: 0;
-  border-radius: 7px;
-  background: transparent;
-  color: #18181b;
-  font-size: 13.5px;
-  text-align: right;
-  cursor: pointer;
-  transition: background-color 120ms ease;
-}
-
-.ac-country-picker__option:hover,
-.ac-country-picker__option.is-selected {
-  background: #f4f5f5;
-}
-
-.ac-country-picker__option.is-selected {
-  font-weight: 700;
-}
-
-.ac-country-picker__opt-flag {
-  font-size: 17px;
-  line-height: 1;
-  flex: 0 0 auto;
-}
-
-.ac-country-picker__opt-name {
-  flex: 1 1 auto;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.ac-country-picker__opt-dial {
-  flex: 0 0 auto;
-  font-size: 12.5px;
-  color: #52525b;
-  font-variant-numeric: tabular-nums;
-}
-
-.ac-country-picker__empty {
-  padding: 14px 10px;
-  text-align: center;
-  font-size: 13px;
-  color: #71717a;
-}
-
-.ac-mobile-local {
-  flex: 1 1 auto;
-  min-width: 0;
-  margin-block: 0 !important;
-  direction: ltr !important;
-  text-align: left !important;
-  font-variant-numeric: tabular-nums;
-}
-
 /* 7. .btn-sweep style & 550ms right-to-left sweep animation for إنشاء حساب جديد */
 .user-register-form .form-actions input[type="submit"],
 .user-login-form a.register-button {
@@ -517,8 +348,8 @@ input[name="name"][dir="rtl"] {
 }
 
 .user-register-form .ac-terms-item input[type="checkbox"]:checked {
-  background-color: #16a34a !important;
-  border-color: #16a34a !important;
+  background-color: #18181b !important;
+  border-color: #18181b !important;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none'%3E%3Cpath d='M3.5 8.5L6.5 11.5L12.5 4.8' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") !important;
   background-repeat: no-repeat !important;
   background-position: center !important;
@@ -527,14 +358,20 @@ input[name="name"][dir="rtl"] {
 }
 
 .user-register-form .ac-terms-item input[type="checkbox"]:checked:hover {
-  background-color: #15803d !important;
-  border-color: #15803d !important;
+  background-color: #27272a !important;
+  border-color: #27272a !important;
   box-shadow: none !important;
 }
 
 .user-register-form .ac-terms-item input[type="checkbox"]:focus-visible {
-  outline: 2px solid #16a34a !important;
+  outline: 2px solid #18181b !important;
   outline-offset: 2px !important;
+}
+
+html.gin--dark-mode .user-register-form .ac-terms-item input[type="checkbox"]:checked,
+html[data-ac-theme="dark"] .user-register-form .ac-terms-item input[type="checkbox"]:checked {
+  background-color: #353535 !important;
+  border-color: #ffffff38 !important;
 }
 
 .user-register-form .ac-terms-item label {
@@ -670,20 +507,20 @@ input[name="name"][dir="rtl"] {
 }
 
 .ac-pass-tip__help:hover .ac-pass-tip__popover,
-.ac-pass-tip__help:focus-within .ac-pass-tip__popover,
+.ac-pass-tip__trigger:focus-visible + .ac-pass-tip__popover,
 .ac-pass-tip__help.is-open .ac-pass-tip__popover,
 .ac-name-error__help:hover .ac-pass-tip__popover,
-.ac-name-error__help:focus-within .ac-pass-tip__popover,
+.ac-name-error__trigger:focus-visible + .ac-pass-tip__popover,
 .ac-name-error__help.is-open .ac-pass-tip__popover {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-/* 9b. First/Last name hint & live alert + solid-red 22px ؟ trigger (reuses .ac-pass-tip__* DRY styles) */
+/* 9b. First/Last name hint & live alert + "معرفة المزيد" pill trigger */
 .ac-name-hint,
 .ac-name-error {
-  margin-top: -8px;
+  margin-top: 8px;
   margin-bottom: 14px;
 }
 
@@ -715,9 +552,25 @@ input[name="name"][dir="rtl"] {
 }
 
 .ac-name-error__trigger {
+  width: auto !important;
+  min-width: 0 !important;
+  height: 22px !important;
+  min-height: 22px !important;
+  padding: 0 7px 0 9px !important;
+  gap: 4px !important;
+  border-radius: 999px !important;
   border: 1px solid #dc2626 !important;
   background: #dc2626 !important;
   color: #ffffff !important;
+  font-size: 11.5px !important;
+  font-weight: 600 !important;
+  line-height: 1 !important;
+  white-space: nowrap !important;
+}
+
+.ac-name-error__trigger-label {
+  display: inline-block;
+  line-height: 1;
 }
 
 .ac-name-error__trigger:hover,
@@ -731,24 +584,33 @@ input[name="name"][dir="rtl"] {
   outline-offset: 2px !important;
 }
 
-/* 10. 4-Segment Password Strength Meter & Live Requirements Checklist */
+/* 10. Minimal NIST 800-63B 4-Segment Password Strength Bar + 1-Line Tip */
 .ac-pass-meter {
   margin-top: 8px;
+}
+
+.ac-pass-meter[hidden] {
+  display: none !important;
 }
 
 .ac-pass-meter__bars {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 6px;
+  gap: 5px;
   width: 100%;
 }
 
 .ac-pass-meter__bar {
   display: block;
-  height: 4px;
+  height: 3px;
   border-radius: 999px;
   background: #e4e4e7;
   transition: background-color 180ms ease;
+}
+
+html.gin--dark-mode .ac-pass-meter__bar,
+html[data-ac-theme="dark"] .ac-pass-meter__bar {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .ac-pass-meter[data-level="1"] .ac-pass-meter__bar:nth-child(1) {
@@ -764,13 +626,34 @@ input[name="name"][dir="rtl"] {
   background: #16a34a;
 }
 
-.ac-pass-meter__label {
+.ac-pass-meter__meta {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
   margin-top: 5px;
+  line-height: 1.35;
+}
+
+.ac-pass-meter__tip {
+  min-width: 0;
   font-size: 12px !important;
-  font-weight: 500 !important;
+  font-weight: 400 !important;
+  color: #52525b !important;
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+
+html.gin--dark-mode .ac-pass-meter__tip,
+html[data-ac-theme="dark"] .ac-pass-meter__tip {
+  color: #a1a1aa !important;
+}
+
+.ac-pass-meter__label {
+  flex-shrink: 0;
+  font-size: 12px !important;
+  font-weight: 600 !important;
   color: #71717a !important;
-  text-align: left;
-  line-height: 1.3;
 }
 
 .ac-pass-meter[data-level="1"] .ac-pass-meter__label {
@@ -786,62 +669,21 @@ input[name="name"][dir="rtl"] {
   color: #15803d !important;
 }
 
-.ac-pass-rules {
-  list-style: none !important;
-  margin: 8px 0 2px !important;
-  padding: 0 !important;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
+html.gin--dark-mode .ac-pass-meter[data-level="1"] .ac-pass-meter__label,
+html[data-ac-theme="dark"] .ac-pass-meter[data-level="1"] .ac-pass-meter__label {
+  color: #f87171 !important;
 }
 
-.ac-pass-rules__item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 !important;
-  padding: 0 !important;
-  font-size: 12.5px !important;
-  font-weight: 400 !important;
-  color: #71717a !important;
-  line-height: 1.4 !important;
-  transition: color 150ms ease;
+html.gin--dark-mode .ac-pass-meter[data-level="2"] .ac-pass-meter__label,
+html[data-ac-theme="dark"] .ac-pass-meter[data-level="2"] .ac-pass-meter__label {
+  color: #fbbf24 !important;
 }
 
-.ac-pass-rules__item[hidden] {
-  display: none !important;
-}
-
-.ac-pass-rules__icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 0 0 16px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  border: 1.5px solid #d4d4d8;
-  background: transparent;
-  color: #a1a1aa;
-  box-sizing: border-box;
-  transition: background-color 150ms ease, border-color 150ms ease, color 150ms ease;
-}
-
-.ac-pass-rules__icon svg {
-  width: 11px;
-  height: 11px;
-  display: block;
-}
-
-.ac-pass-rules__item.is-met {
-  color: #18181b !important;
-  font-weight: 500 !important;
-}
-
-.ac-pass-rules__item.is-met .ac-pass-rules__icon {
-  background: #18181b;
-  border-color: #18181b;
-  color: #ffffff;
+html.gin--dark-mode .ac-pass-meter[data-level="3"] .ac-pass-meter__label,
+html.gin--dark-mode .ac-pass-meter[data-level="4"] .ac-pass-meter__label,
+html[data-ac-theme="dark"] .ac-pass-meter[data-level="3"] .ac-pass-meter__label,
+html[data-ac-theme="dark"] .ac-pass-meter[data-level="4"] .ac-pass-meter__label {
+  color: #4ade80 !important;
 }
 
 /* 11. Lock Gin Login desktop wallpaper to viewport height (prevents re-crop on form height changes) */
@@ -865,8 +707,7 @@ input[name="name"][dir="rtl"] {
   .user-register-form .form-actions input[type="submit"],
   .user-login-form a.register-button,
   .ac-pass-tip__popover,
-  .ac-pass-meter__bar,
-  .ac-pass-rules__icon {
+  .ac-pass-meter__bar {
     transition-duration: 0.01ms !important;
   }
 }
@@ -884,7 +725,21 @@ input[name="name"][dir="rtl"] {
   flex-direction: column;
   align-items: flex-start;
   gap: 8px;
-  margin-block: 0 20px;
+  width: 100%;
+  margin-block: 0 18px;
+}
+
+.ac-social-auth__divider {
+  display: block;
+  width: 100%;
+  height: 1px;
+  margin-top: 8px;
+  background: #e4e4e7;
+}
+
+html.gin--dark-mode .ac-social-auth__divider,
+html[data-ac-theme="dark"] .ac-social-auth__divider {
+  background: rgba(255, 255, 255, 0.14);
 }
 
 .ac-social-auth__row {
@@ -980,4 +835,128 @@ html[data-ac-theme="dark"] .ac-social-btn:focus-visible {
 html.gin--dark-mode .ac-social-auth__notice,
 html[data-ac-theme="dark"] .ac-social-auth__notice {
   color: #a1a1aa;
+}
+
+/* ==========================================================================
+   Step 3 Polish — Header Quote, 7 Social Icons, Same-Row Responsive Actions
+   ========================================================================== */
+.ac-social-btn--apple {}
+.ac-social-btn--linkedin {}
+
+.user-form-page header.content-header .layout-container.ac-header-layout {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 14px;
+  flex-wrap: nowrap;
+}
+
+.user-form-page header.content-header .layout-container.ac-header-layout .toolbar-logo {
+  flex-shrink: 0;
+}
+
+.ac-header-quote {
+  margin: 0 !important;
+  min-width: 0;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  color: #71717a !important;
+}
+
+html.gin--dark-mode .ac-header-quote,
+html[data-ac-theme="dark"] .ac-header-quote {
+  color: #a1a1aa !important;
+}
+
+@media (max-width: 520px) {
+  .user-form-page header.content-header .layout-container.ac-header-layout {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
+
+.user-register-form .form-actions.ac-actions-row,
+.user-pass .form-actions.ac-actions-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-top: 18px !important;
+}
+
+.user-register-form .form-actions.ac-actions-row input[type="submit"],
+.user-register-form .form-actions.ac-actions-row a.link--more,
+.user-pass .form-actions.ac-actions-row input[type="submit"],
+.user-pass .form-actions.ac-actions-row a.link--more {
+  margin: 0 !important;
+}
+
+.user-register-form .form-actions.ac-actions-row a.link--more,
+.user-pass .form-actions.ac-actions-row a.link--more {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 13px 18px 11px 18px !important;
+  height: auto !important;
+  min-height: 0 !important;
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  line-height: 1 !important;
+  border-radius: 8px !important;
+  border: 1px solid #d4d4d8 !important;
+  white-space: nowrap !important;
+  text-decoration: none !important;
+  cursor: pointer !important;
+  color: #18181b !important;
+  background-color: transparent !important;
+  background-image: linear-gradient(to left, #18181b 50%, transparent 50%) !important;
+  background-size: 200% 100% !important;
+  background-position: 0% 0% !important;
+  box-shadow: none !important;
+  transition: background-position 550ms cubic-bezier(0.22, 1, 0.36, 1), color 550ms cubic-bezier(0.22, 1, 0.36, 1), border-color 550ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+.user-register-form .form-actions.ac-actions-row a.link--more:hover,
+.user-register-form .form-actions.ac-actions-row a.link--more:focus-visible,
+.user-register-form .form-actions.ac-actions-row a.link--more:active,
+.user-pass .form-actions.ac-actions-row a.link--more:hover,
+.user-pass .form-actions.ac-actions-row a.link--more:focus-visible,
+.user-pass .form-actions.ac-actions-row a.link--more:active {
+  background-position: 100% 0% !important;
+  border-color: #18181b !important;
+  color: #ffffff !important;
+}
+
+.user-register-form .form-actions.ac-actions-row a.link--more:focus-visible,
+.user-pass .form-actions.ac-actions-row a.link--more:focus-visible {
+  outline: 2px solid #18181b !important;
+  outline-offset: 2px !important;
+}
+
+html.gin--dark-mode .user-register-form .form-actions.ac-actions-row a.link--more,
+html[data-ac-theme="dark"] .user-register-form .form-actions.ac-actions-row a.link--more,
+html.gin--dark-mode .user-pass .form-actions.ac-actions-row a.link--more,
+html[data-ac-theme="dark"] .user-pass .form-actions.ac-actions-row a.link--more {
+  border-color: #ffffff38 !important;
+  color: #f4f4f5 !important;
+  background-image: linear-gradient(to left, #353535 50%, transparent 50%) !important;
+}
+
+html.gin--dark-mode .user-register-form .form-actions.ac-actions-row a.link--more:hover,
+html[data-ac-theme="dark"] .user-register-form .form-actions.ac-actions-row a.link--more:hover,
+html.gin--dark-mode .user-pass .form-actions.ac-actions-row a.link--more:hover,
+html[data-ac-theme="dark"] .user-pass .form-actions.ac-actions-row a.link--more:hover {
+  border-color: #ffffff38 !important;
+  color: #ffffff !important;
+}
+
+@media (max-width: 520px) {
+  .user-register-form .form-actions.ac-actions-row input[type="submit"],
+  .user-register-form .form-actions.ac-actions-row a.link--more,
+  .user-pass .form-actions.ac-actions-row input[type="submit"],
+  .user-pass .form-actions.ac-actions-row a.link--more {
+    flex: 1 1 100% !important;
+    width: 100% !important;
+  }
 }

@@ -12,7 +12,7 @@ entity_type: user
 bundle: user
 label: 'رقم الجوال'
 description: 'يمكنك الكتابة بالأرقام العربية أو الإنجليزية (مع كود الدولة اختيارياً).'
-required: true
+required: false
 translatable: true
 default_value: {  }
 default_value_callback: ''
